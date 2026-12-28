@@ -1,24 +1,33 @@
 # Common tiling complements in cyclic groups of order $4p^a q^b$
 
-Supplementary Lean 4 proofs for Jiahui Liang, *Common tiling complements for spectra of size 2 modulo 4 in cyclic groups of order $4p^a q^b$* (preprint, 2026).
+Supplementary Lean 4 proofs for Jiahui Liang, *Common tiling complements for spectra of size 2 modulo 4 in cyclic groups of order $4p^a q^b$* ([Zenodo preprint](https://doi.org/10.5281/zenodo.25732070), 2026).
 
-The paper considers distinct odd primes $p,q$, positive exponents $a,b$, and a fixed spectrum $Y$ with $|Y| \equiv 2 \pmod 4$. It constructs one tiling complement for **every** spectral partner of $Y$. The Lean code checks selected steps. The full theorem and the real-line application have not been formalized.
+The paper considers distinct odd primes $p,q$, positive exponents $a,b$, and a fixed spectrum $Y$ with $|Y| \equiv 2 \pmod 4$. It constructs one tiling complement for **every** spectral partner of $Y$. The Lean development proves the reduction from the first-difference property to every conclusion of Theorem 1.1 and the periodic-spectrum consequence. **The general first-difference property remains open in this formalization.** The original supplementary files cited in the paper remain available at [v1.0.0](https://github.com/LingYi-Liang/four-cyclic-checks/tree/v1.0.0).
+
+## Status of the main argument
+
+1. [Spectral](OrderFour/Spectral.lean) defines the spectral pair by column orthogonality of actual complex characters in `ZMod N` and proves row orthogonality. [Pure](OrderFour/Pure.lean) defines the zero positions by actual character sums and proves their prime-power divisibility bound by cyclotomic factorization.
+2. [Capacity](OrderFour/Capacity.lean) defines `canonical h B` directly from the zeros of `B`. The hypothesis `Hits h A B` means each nonzero difference in `A` first differs on some axis at the reflection of a zero of `B`. It implies the exact size and the unique tiling, without an input divisibility condition.
+3. [Reflection](OrderFour/Reflection.lean) uses an alternative argument for the mirror conclusion. A zero digit in the complement makes its reduced polynomial too short to vanish at that order. The tiling identity forces the partner to vanish there. [Endpoint](OrderFour/Endpoint.lean) assembles the conclusions in `FirstDifference.result` and gives the uniform quantifier order in `FirstDifference.common`. Both take `FirstDifference h a b` as an explicit hypothesis.
+4. [Harmonic](OrderFour/Harmonic.lean), [Window](OrderFour/Window.lean), [Periodic](OrderFour/Periodic.lean) and [Fibre](OrderFour/Fibre.lean) derive the finite spectral pairs on almost all fibres by Parseval, interval integration and the square Gram identity. [Lift](OrderFour/Lift.lean) proves `OrderFour.Line.of_common` for any finite common complement, then specializes to `OrderFour.Line.periodic` under the same finite hypothesis. Orthogonality of the prescribed frequencies suffices, so the argument applies in particular to a spectrum. The base interval is open on the left and shifted below the bounded set to use nonnegative fibre indices.
+
+The earlier local results below do not yet supply a proof of `FirstDifference` from `Spectral`. In particular, neither the analytic reduction nor an axiom audit discharges that finite implication.
 
 ## Reproduce the checks
 
 Use Lean 4.33.1 through [elan](https://github.com/leanprover/elan) and Git. The toolchain and Mathlib commit are pinned in this repository. From a fresh checkout run the following commands.
 
 ```sh
-git clone --branch v1.0.0 https://github.com/LingYi-Liang/four-cyclic-checks.git
+git clone https://github.com/LingYi-Liang/four-cyclic-checks.git
 cd four-cyclic-checks
 lake exe cache get
 lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 78 public theorem declarations across 15 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 142 public theorem declarations across 25 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
-## Guide to the proofs
+## Guide to the original local proofs
 
 All links below point to source files. The declarations are in the `OrderFour` namespace.
 
@@ -42,6 +51,6 @@ All links below point to source files. The declarations are in the `OrderFour` n
 - `Atoms.Model.present` describes a single orientation. Each low stop has an odd number of rows of low bit zero. In each high stop the low bit is fixed or the two marginals prevent further reading and every remaining target produces two outputs with equal low bit. `Uniform.Paired` records the common multiplicity and the two disjoint output sets. `Atoms.oneType` combines the model and its transpose.
 - Positions in `Digits` start at zero. `Tiling.crt` takes coprimality proofs for the three factors. In `Tiling.common` the sets `S`, `T` and `U` are already the reflected positions inferred from the spectrum. The complement is defined before the partner `X` is quantified.
 
-The derivation of these inputs from spectral orthogonality remains in the paper. In particular, the construction in Appendices A–E, the filtering of the matrices, the construction of the projections and the analytic fibre argument are outside this formalization. The Lean statements make no claim about the unrestricted one-dimensional Fuglede conjecture.
+The derivation of these inputs from spectral orthogonality remains in the paper. In particular, the construction in Appendices A–E, the filtering of the matrices, and the construction of the projections remain outside the formalization. The Lean statements make no claim about the unrestricted one-dimensional Fuglede conjecture.
 
 OpenAI Codex assisted with the mathematical arguments, implementation and checks. The code is released under the [MIT license](LICENSE).

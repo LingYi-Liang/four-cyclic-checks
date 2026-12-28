@@ -28,12 +28,37 @@ import OrderFour
 #print axioms OrderFour.Bridge.restore
 #print axioms OrderFour.Bridge.orthogonalOfCross
 
+-- Capacity
+#print axioms OrderFour.Primes.cp
+#print axioms OrderFour.Primes.cq
+#print axioms OrderFour.Primes.pq
+#print axioms OrderFour.mass_dvd
+#print axioms OrderFour.mass_coverage
+#print axioms OrderFour.Hits.lower
+#print axioms OrderFour.Hits.exact
+#print axioms OrderFour.Hits.bijective
+#print axioms OrderFour.Hits.tiles
+
 -- Digits
 #print axioms OrderFour.Digits.split_letter
 #print axioms OrderFour.Digits.hit_ne
 #print axioms OrderFour.Digits.noCollision
 #print axioms OrderFour.Digits.memZero
 #print axioms OrderFour.Digits.size
+
+-- Endpoint
+#print axioms OrderFour.Hits.dvd
+#print axioms OrderFour.Hits.inclusions
+#print axioms OrderFour.Hits.valuations
+#print axioms OrderFour.Hits.mirror
+#print axioms OrderFour.Hits.exponents
+#print axioms OrderFour.FirstDifference.result
+#print axioms OrderFour.FirstDifference.common
+
+-- Fibre
+#print axioms OrderFour.Line.gram.card
+#print axioms OrderFour.Line.gram.injective
+#print axioms OrderFour.Line.gram.spectral
 
 -- Grid
 #print axioms OrderFour.Grid.uniform
@@ -46,6 +71,20 @@ import OrderFour
 #print axioms OrderFour.Halves.uniqueRoot
 #print axioms OrderFour.Halves.noBranch
 #print axioms OrderFour.Halves.commonRoot
+
+-- Harmonic
+#print axioms OrderFour.Line.wave_ne
+#print axioms OrderFour.Line.norm_wave
+#print axioms OrderFour.Line.wave_zero
+#print axioms OrderFour.Line.continuous_wave
+#print axioms OrderFour.Line.add_freq
+#print axioms OrderFour.Line.add_space
+#print axioms OrderFour.Line.inner_wave
+#print axioms OrderFour.Line.to_fourier
+#print axioms OrderFour.Line.coeff_shift
+#print axioms OrderFour.Line.coeff_integral
+#print axioms OrderFour.Line.uniqueness
+#print axioms OrderFour.Line.recover_constant
 
 -- Histories
 #print axioms OrderFour.Histories.digits_cons
@@ -69,6 +108,32 @@ import OrderFour
 #print axioms OrderFour.Histories.Readings.good
 #print axioms OrderFour.Histories.Readings.intersection
 
+-- Lift
+#print axioms OrderFour.Line.integers
+#print axioms OrderFour.Line.lift_at
+#print axioms OrderFour.Line.of_common
+#print axioms OrderFour.Line.periodic
+
+-- Periodic
+#print axioms OrderFour.Line.freq_inj
+#print axioms OrderFour.Line.char_wave
+#print axioms OrderFour.Line.offset
+#print axioms OrderFour.Line.moments
+#print axioms OrderFour.Line.fibres
+
+-- Pure
+#print axioms OrderFour.Pure.primitive
+#print axioms OrderFour.Pure.mem_flip
+#print axioms OrderFour.Pure.flip_flip
+#print axioms OrderFour.Pure.card_flip
+#print axioms OrderFour.Pure.mem_iff
+#print axioms OrderFour.Pure.value
+#print axioms OrderFour.Pure.factor
+#print axioms OrderFour.Pure.at_root
+#print axioms OrderFour.Pure.transfer
+#print axioms OrderFour.Pure.budget
+#print axioms OrderFour.Pure.divides
+
 -- Quarter
 #print axioms OrderFour.Quarter.integralQuarter
 #print axioms OrderFour.Quarter.balance
@@ -80,9 +145,19 @@ import OrderFour
 #print axioms OrderFour.Readout.oddClass
 #print axioms OrderFour.Readout.halfObstruction
 
+-- Reflection
+#print axioms OrderFour.Pure.period
+#print axioms OrderFour.Pure.fixed_nonzero
+#print axioms OrderFour.Pure.total_zero
+#print axioms OrderFour.Pure.tile_zero
+#print axioms OrderFour.Pure.vanish
+
 -- Roots
 #print axioms OrderFour.Roots.Rules.center
 #print axioms OrderFour.Roots.Rules.choose
+
+-- Spectral
+#print axioms OrderFour.Spectral.symm
 
 -- Stops
 #print axioms OrderFour.Histories.Readings.leftConsistent
@@ -109,3 +184,12 @@ import OrderFour
 #print axioms OrderFour.Uniform.Stops.highEven
 #print axioms OrderFour.Uniform.Stops.allLow
 #print axioms OrderFour.Uniform.homogeneous
+
+-- Window
+#print axioms OrderFour.Line.window
+#print axioms OrderFour.Line.slice_iff
+#print axioms OrderFour.Line.int_slice
+#print axioms OrderFour.Line.shifted_L2
+#print axioms OrderFour.Line.periodize_L2
+#print axioms OrderFour.Line.unfold_integral
+#print axioms OrderFour.Line.periodize_coeff
