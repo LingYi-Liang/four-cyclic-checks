@@ -2,6 +2,16 @@ import OrderFour
 
 /- Inspect the transitive axiom dependencies of every public theorem. -/
 
+-- Arithmetic
+#print axioms OrderFour.Contrast.tally_char
+#print axioms OrderFour.Contrast.mask_iff
+#print axioms OrderFour.Contrast.pair_iff
+#print axioms OrderFour.Contrast.canonical_step
+#print axioms OrderFour.Contrast.rectangle
+#print axioms OrderFour.Contrast.three_steps
+#print axioms OrderFour.Contrast.integer_iff
+#print axioms OrderFour.Contrast.IntegerCase.first
+
 -- Atoms
 #print axioms OrderFour.Atoms.memBucket
 #print axioms OrderFour.Atoms.Model.words
@@ -11,6 +21,11 @@ import OrderFour
 #print axioms OrderFour.Atoms.Model.wholeAtom
 #print axioms OrderFour.Atoms.Model.stops
 #print axioms OrderFour.Atoms.oneType
+
+-- AxisOnly
+#print axioms OrderFour.remove_constant
+#print axioms OrderFour.remove_phase
+#print axioms OrderFour.strip_constant
 
 -- Balance
 #print axioms OrderFour.Balance.Complete.bijective
@@ -38,6 +53,40 @@ import OrderFour
 #print axioms OrderFour.Hits.exact
 #print axioms OrderFour.Hits.bijective
 #print axioms OrderFour.Hits.tiles
+
+-- Character
+#print axioms OrderFour.primitiveChar
+#print axioms OrderFour.char_eval
+#print axioms OrderFour.at_order
+#print axioms OrderFour.unit_invariance
+#print axioms OrderFour.order_mod
+#print axioms OrderFour.order_difference
+#print axioms OrderFour.component_hit
+
+-- Components
+#print axioms OrderFour.cofactor_kernel
+#print axioms OrderFour.cofactor_order
+#print axioms OrderFour.cofactor_hit
+#print axioms OrderFour.Strip.hits
+#print axioms OrderFour.two_terms
+#print axioms OrderFour.size_two_hit
+#print axioms OrderFour.size_two
+
+-- Contrast
+#print axioms OrderFour.Contrast.ext_zero
+#print axioms OrderFour.Contrast.coeff_diff
+#print axioms OrderFour.Contrast.zero_differences
+#print axioms OrderFour.Contrast.galois
+#print axioms OrderFour.Contrast.compare
+#print axioms OrderFour.Contrast.table
+
+-- Deformation
+#print axioms OrderFour.weighted_zero
+#print axioms OrderFour.star_char
+#print axioms OrderFour.Spectral.twistRows
+#print axioms OrderFour.Spectral.twistBoth
+#print axioms OrderFour.phase_unit
+#print axioms OrderFour.Spectral.shears
 
 -- Digits
 #print axioms OrderFour.Digits.split_letter
@@ -114,6 +163,17 @@ import OrderFour
 #print axioms OrderFour.Line.of_common
 #print axioms OrderFour.Line.periodic
 
+-- Marking
+#print axioms OrderFour.marked_zero
+#print axioms OrderFour.Digits.Hit.weaken
+#print axioms OrderFour.reflected_subset
+#print axioms OrderFour.hit_from_uniform
+
+-- Mixed
+#print axioms OrderFour.single_axis
+#print axioms OrderFour.mixed_order
+#print axioms OrderFour.MixedCase.first
+
 -- Periodic
 #print axioms OrderFour.Line.freq_inj
 #print axioms OrderFour.Line.char_wave
@@ -156,6 +216,14 @@ import OrderFour
 #print axioms OrderFour.Roots.Rules.center
 #print axioms OrderFour.Roots.Rules.choose
 
+-- Shears
+#print axioms OrderFour.half_phase
+#print axioms OrderFour.odd_zero
+#print axioms OrderFour.low_map
+#print axioms OrderFour.low_sub
+#print axioms OrderFour.low_mul
+#print axioms OrderFour.separate
+
 -- Spectral
 #print axioms OrderFour.Spectral.symm
 
@@ -165,6 +233,13 @@ import OrderFour
 #print axioms OrderFour.Histories.Readings.leftSame
 #print axioms OrderFour.Histories.Readings.rightSame
 #print axioms OrderFour.Histories.Readings.terminal
+
+-- Synchronized
+#print axioms OrderFour.same_history
+#print axioms OrderFour.Compared.same
+#print axioms OrderFour.Marked.synchronize
+#print axioms OrderFour.Marked.hits
+#print axioms OrderFour.of_markings
 
 -- Targets
 #print axioms OrderFour.Histories.Pass.shorten

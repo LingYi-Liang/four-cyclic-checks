@@ -11,7 +11,14 @@ The paper considers distinct odd primes $p,q$, positive exponents $a,b$, and a f
 3. [Reflection](OrderFour/Reflection.lean) uses an alternative argument for the mirror conclusion. A zero digit in the complement makes its reduced polynomial too short to vanish at that order. The tiling identity forces the partner to vanish there. [Endpoint](OrderFour/Endpoint.lean) assembles the conclusions in `FirstDifference.result` and gives the uniform quantifier order in `FirstDifference.common`. Both take `FirstDifference h a b` as an explicit hypothesis.
 4. [Harmonic](OrderFour/Harmonic.lean), [Window](OrderFour/Window.lean), [Periodic](OrderFour/Periodic.lean) and [Fibre](OrderFour/Fibre.lean) derive the finite spectral pairs on almost all fibres by Parseval, interval integration and the square Gram identity. [Lift](OrderFour/Lift.lean) proves `OrderFour.Line.of_common` for any finite common complement, then specializes to `OrderFour.Line.periodic` under the same finite hypothesis. Orthogonality of the prescribed frequencies suffices, so the argument applies in particular to a spectrum. The base interval is open on the left and shifted below the bounded set to use nonnegative fibre indices.
 
-The earlier local results below do not yet supply a proof of `FirstDifference` from `Spectral`. In particular, neither the analytic reduction nor an axiom audit discharges that finite implication.
+## The open finite implication
+
+[Character](OrderFour/Character.lean) and [Components](OrderFour/Components.lean) pass from a pure-component character zero to the corresponding first differing digit. They also prove **all finite conclusions unconditionally for cardinality two** (`size_two`, with arbitrary exponents). [AxisOnly](OrderFour/AxisOnly.lean) and [Mixed](OrderFour/Mixed.lean) remove components constant up to a phase and eliminate every single-axis difference. There are two ways into the remaining proof.
+
+* [Contrast](OrderFour/Contrast.lean) and [Arithmetic](OrderFour/Arithmetic.lean) prove a signed integral table test by finite Fourier inversion, including the two-prime rectangle identity and the three-prime alternating difference. The test `Contrast.Pair` is equivalent to actual spectral orthogonality. The remaining integer statement `Contrast.IntegerCase` asks for a zero after stripping two factors for mixed differences in sets with at least six elements. It is a proposition to be proved, not an axiom. The checked reduction is `Contrast.IntegerCase.first`.
+* [Shears](OrderFour/Shears.lean) and [Deformation](OrderFour/Deformation.lean) derive separate cancellation on both low bits and both deformed matrix Gram identities from actual orthogonality. [Marking](OrderFour/Marking.lean) and [Synchronized](OrderFour/Synchronized.lean) use the previously checked local results to pass from stopping and path data to constant choices, then actual character zeros. The reduction `of_markings` needs the construction of `Marked` for the spectral pair. Its fields include the individual separation tests, sizes, stopping populations, and availability of complete comparisons after fixing the binary test.
+
+Neither route currently proves the general finite implication. In particular, the paper's local construction, filtering and projection arguments have not been assembled into a source of the required markings.
 
 ## Reproduce the checks
 
@@ -25,7 +32,7 @@ lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 142 public theorem declarations across 25 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 197 public theorem declarations across 35 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 
