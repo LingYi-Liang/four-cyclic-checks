@@ -26,7 +26,19 @@ The current [Atoms](OrderFour/Atoms.lean) uses coordinate streams. Finite digits
 
 [Saturation](OrderFour/Saturation.lean) and [Partitions](OrderFour/Partitions.lean) derive the rank-one area bound, outside cancellation, orthogonality for disjoint rectangles, the initial partition, the weighted partition identity and the saturation test for advancing a family. [Horizontal](OrderFour/Horizontal.lean), [Weights](OrderFour/Weights.lean) and [WaveTable](OrderFour/WaveTable.lean) combine those identities with the exact sign decomposition and finite Fourier inversion. In particular `Rect.local_rectangle` gives the alternating-sum law for a pair of rows of two-prime horizontal order in any saturated partition of a deformed matrix.
 
-Neither route currently proves the general finite implication. In particular, the paper's local construction, filtering and projection arguments have not been assembled into a source of the required markings.
+[LocalTables](OrderFour/LocalTables.lean), [Orbit](OrderFour/Orbit.lean) and [Restore](OrderFour/Restore.lean) classify additive signed tables and prove the half-size and restored-line calculation. [Neighbours](OrderFour/Neighbours.lean), [PrefixPhase](OrderFour/PrefixPhase.lean), [Geometry](OrderFour/Geometry.lean), [Halving](OrderFour/Halving.lean), [Colours](OrderFour/Colours.lean) and [Recovery](OrderFour/Recovery.lean) derive the two-colour recovery theorem `Rect.restore_state` from the prefix and neighbour hypotheses. The proof uses one fixed column to find an odd overlap, so it avoids the squared-overlap argument of Appendix A.
+
+[FilterKernel](OrderFour/FilterKernel.lean), [Circuit](OrderFour/Circuit.lean) and [Blocks](OrderFour/Blocks.lean) give a Gram kernel invariant under local filtered switches, including restorations, and prove the resulting support is a union of two-by-two blocks. [Physical](OrderFour/Physical.lean) and [Edge](OrderFour/Edge.lean) compare actual cyclic characters in two runs ending with the same live columns and deduce the physical digit test. [Population](OrderFour/Population.lean) recovers the population size from a reached node by looking back to the root.
+
+### Current boundary of the formal proof
+
+[Assembly](OrderFour/Assembly.lean) packages the remaining input as `Construction`. Given this input, `Construction.finite` proves the full finite conclusion and `Construction.real` proves the stated real-line tiling. These are **conditional theorems**. The open task is to produce a `Process` from every allowed spectral pair of size at least six. It includes the following obligations.
+
+- Reach the required partitions for both sign matrices. Local table identities and a recovery rule have been proved, but an exhaustive choice of the next operations in all cases of Appendices B–E is still required.
+- Prove the compatibility of the past filters at every restoration, derive the projection and reduction data of Sections 5–6, and show that the two runs retain the same supports.
+- Construct the stopping models, conditional histories and their local data from those operations. Neither the root-count theorem nor the product examples instantiate these data for a general spectral pair.
+
+The open integer target and this structured construction are **alternative** routes. Neither has been assumed as a Lean axiom.
 
 ## Reproduce the checks
 
@@ -40,7 +52,7 @@ lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 252 public theorem declarations across 43 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 326 public theorem declarations across 59 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 
