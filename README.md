@@ -4,6 +4,12 @@ Supplementary Lean 4 proofs for Jiahui Liang, *Common tiling complements for spe
 
 The paper considers distinct odd primes $p,q$, positive exponents $a,b$, and a fixed spectrum $Y$ with $|Y| \equiv 2 \pmod 4$. It constructs one tiling complement for **every** spectral partner of $Y$. The Lean development proves the reduction from the first-difference property to every conclusion of Theorem 1.1 and the periodic-spectrum consequence. **The general first-difference property remains open in this formalization.** The original supplementary files cited in the paper remain available at [v1.0.0](https://github.com/LingYi-Liang/four-cyclic-checks/tree/v1.0.0).
 
+### Correction to the original checks
+
+In the archived version `v1.0.0`, `Atoms.Model` counted finite words by the suffix relation at every depth. That made its hypotheses impossible on a nonempty finite population. A longest word contributed to its own count but to none of its children. This affected the applicability of the atom and one-type lemmas. The abstract crossing theorem takes counts as input and did not have this defect.
+
+The current [Atoms](OrderFour/Atoms.lean) uses coordinate streams. Finite digits can be extended with zeros. [StreamCounts](OrderFour/StreamCounts.lean) proves the all-depth child-count identity and constructs an inhabited model. [ProductPaths](OrderFour/ProductPaths.lean) constructs readings for products of conditional trees. [CrossingExample](OrderFour/CrossingExample.lean) exhibits two crossing partitions on $2pq$ labelled objects and proves each common atom has two elements. Use the current branch for verification. This change is specific to the formal encoding of the finite proof.
+
 ## Status of the main argument
 
 1. [Spectral](OrderFour/Spectral.lean) defines the spectral pair by column orthogonality of actual complex characters in `ZMod N` and proves row orthogonality. [Pure](OrderFour/Pure.lean) defines the zero positions by actual character sums and proves their prime-power divisibility bound by cyclotomic factorization.
@@ -17,6 +23,8 @@ The paper considers distinct odd primes $p,q$, positive exponents $a,b$, and a f
 
 * [Contrast](OrderFour/Contrast.lean) and [Arithmetic](OrderFour/Arithmetic.lean) prove a signed integral table test by finite Fourier inversion, including the two-prime rectangle identity and the three-prime alternating difference. The test `Contrast.Pair` is equivalent to actual spectral orthogonality. The remaining integer statement `Contrast.IntegerCase` asks for a zero after stripping two factors for mixed differences in sets with at least six elements. It is a proposition to be proved, not an axiom. The checked reduction is `Contrast.IntegerCase.first`.
 * [Shears](OrderFour/Shears.lean) and [Deformation](OrderFour/Deformation.lean) derive separate cancellation on both low bits and both deformed matrix Gram identities from actual orthogonality. [Marking](OrderFour/Marking.lean) and [Synchronized](OrderFour/Synchronized.lean) use the previously checked local results to pass from stopping and path data to constant choices, then actual character zeros. The reduction `of_markings` needs the construction of `Marked` for the spectral pair. Its fields include the individual separation tests, sizes, stopping populations, and availability of complete comparisons after fixing the binary test.
+
+[Saturation](OrderFour/Saturation.lean) and [Partitions](OrderFour/Partitions.lean) derive the rank-one area bound, outside cancellation, orthogonality for disjoint rectangles, the initial partition, the weighted partition identity and the saturation test for advancing a family. [Horizontal](OrderFour/Horizontal.lean), [Weights](OrderFour/Weights.lean) and [WaveTable](OrderFour/WaveTable.lean) combine those identities with the exact sign decomposition and finite Fourier inversion. In particular `Rect.local_rectangle` gives the alternating-sum law for a pair of rows of two-prime horizontal order in any saturated partition of a deformed matrix.
 
 Neither route currently proves the general finite implication. In particular, the paper's local construction, filtering and projection arguments have not been assembled into a source of the required markings.
 
@@ -32,7 +40,7 @@ lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 197 public theorem declarations across 35 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 252 public theorem declarations across 43 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 

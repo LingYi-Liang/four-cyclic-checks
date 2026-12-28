@@ -13,6 +13,12 @@ import OrderFour
 #print axioms OrderFour.Contrast.IntegerCase.first
 
 -- Atoms
+#print axioms OrderFour.Atoms.prefix_length
+#print axioms OrderFour.Atoms.prefix_suffix
+#print axioms OrderFour.Atoms.Fits.before
+#print axioms OrderFour.Atoms.Fits.common
+#print axioms OrderFour.Atoms.Fits.shorten
+#print axioms OrderFour.Atoms.fits_cons
 #print axioms OrderFour.Atoms.memBucket
 #print axioms OrderFour.Atoms.Model.words
 #print axioms OrderFour.Atoms.Model.ownWords
@@ -79,6 +85,15 @@ import OrderFour
 #print axioms OrderFour.Contrast.galois
 #print axioms OrderFour.Contrast.compare
 #print axioms OrderFour.Contrast.table
+
+-- CrossingExample
+#print axioms OrderFour.Example.empty_match
+#print axioms OrderFour.Example.next_match
+#print axioms OrderFour.Example.atRoot
+#print axioms OrderFour.Example.atDigit
+#print axioms OrderFour.Example.formula
+#print axioms OrderFour.Example.cut_mem
+#print axioms OrderFour.Example.two_per_atom
 
 -- Deformation
 #print axioms OrderFour.weighted_zero
@@ -152,6 +167,15 @@ import OrderFour
 #print axioms OrderFour.Histories.Axis.consistentAt
 #print axioms OrderFour.Histories.Axis.consistent
 
+-- Horizontal
+#print axioms OrderFour.Rect.odd_kills
+#print axioms OrderFour.Rect.four_horiz
+#print axioms OrderFour.Rect.horiz_order
+#print axioms OrderFour.Rect.vertical_sign
+#print axioms OrderFour.Rect.cast_sign
+#print axioms OrderFour.Rect.decompose
+#print axioms OrderFour.Rect.ratio
+
 -- Intersection
 #print axioms OrderFour.Histories.Readings.pos
 #print axioms OrderFour.Histories.Readings.good
@@ -174,12 +198,30 @@ import OrderFour
 #print axioms OrderFour.mixed_order
 #print axioms OrderFour.MixedCase.first
 
+-- Partitions
+#print axioms OrderFour.Rect.Pairing.reverse
+#print axioms OrderFour.Rect.Pairing.character
+#print axioms OrderFour.Rect.Pairing.signed
+#print axioms OrderFour.Rect.RankOne.reverse
+#print axioms OrderFour.Rect.Saturated.reverse
+#print axioms OrderFour.Rect.Saturated.restrict_sum
+#print axioms OrderFour.Rect.start
+#print axioms OrderFour.Rect.Partition.identity
+#print axioms OrderFour.Rect.advance
+
 -- Periodic
 #print axioms OrderFour.Line.freq_inj
 #print axioms OrderFour.Line.char_wave
 #print axioms OrderFour.Line.offset
 #print axioms OrderFour.Line.moments
 #print axioms OrderFour.Line.fibres
+
+-- ProductPaths
+#print axioms OrderFour.Histories.Path.number
+#print axioms OrderFour.Histories.Path.lookback
+#print axioms OrderFour.Histories.Conditional.sum_children
+#print axioms OrderFour.Histories.productAxis
+#print axioms OrderFour.Histories.productReadings
 
 -- Pure
 #print axioms OrderFour.Pure.primitive
@@ -216,6 +258,19 @@ import OrderFour
 #print axioms OrderFour.Roots.Rules.center
 #print axioms OrderFour.Roots.Rules.choose
 
+-- Saturation
+#print axioms OrderFour.Rect.character_unit
+#print axioms OrderFour.Rect.actual
+#print axioms OrderFour.Rect.deformed
+#print axioms OrderFour.Rect.Flat.normSq
+#print axioms OrderFour.Rect.Flat.pairing
+#print axioms OrderFour.Rect.Flat.energy
+#print axioms OrderFour.Rect.proportional
+#print axioms OrderFour.Rect.inside
+#print axioms OrderFour.Rect.bound
+#print axioms OrderFour.Rect.Saturated.outside
+#print axioms OrderFour.Rect.Saturated.disjoint
+
 -- Shears
 #print axioms OrderFour.half_phase
 #print axioms OrderFour.odd_zero
@@ -233,6 +288,13 @@ import OrderFour
 #print axioms OrderFour.Histories.Readings.leftSame
 #print axioms OrderFour.Histories.Readings.rightSame
 #print axioms OrderFour.Histories.Readings.terminal
+
+-- StreamCounts
+#print axioms OrderFour.Atoms.bucket_sum
+#print axioms OrderFour.Atoms.bucket_swap
+#print axioms OrderFour.Atoms.root_bucket
+#print axioms OrderFour.Atoms.singletonReadings
+#print axioms OrderFour.Atoms.inhabited_model
 
 -- Synchronized
 #print axioms OrderFour.same_history
@@ -259,6 +321,15 @@ import OrderFour
 #print axioms OrderFour.Uniform.Stops.highEven
 #print axioms OrderFour.Uniform.Stops.allLow
 #print axioms OrderFour.Uniform.homogeneous
+
+-- WaveTable
+#print axioms OrderFour.Rect.wave_zero
+#print axioms OrderFour.Rect.local_coeff
+#print axioms OrderFour.Rect.local_contrast
+#print axioms OrderFour.Rect.local_rectangle
+
+-- Weights
+#print axioms OrderFour.Contrast.weighted
 
 -- Window
 #print axioms OrderFour.Line.window

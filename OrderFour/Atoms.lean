@@ -11,14 +11,63 @@ open Histories Uniform Finset
 variable {p q u v : ℕ}
 variable {X Y : Type*} [Fintype X]
 
-def bucket (α : X → Word p) (β : X → Word q) (i : Word p) (j : Word q) : Finset X :=
-  univ.filter (fun x => i <:+ α x ∧ j <:+ β x)
+/-- Coordinate streams. A word of finite physical length may be
+continued by the fixed digit zero. Thus the total of its child counts
+equals the parent count even beyond the last physical position. -/
+abbrev Stream (p : ℕ) := ℕ → Fin p
+
+def prefixOf (s : Stream p) : ℕ → Word p
+  | 0 => []
+  | n+1 => s n :: prefixOf s n
+
+@[simp] theorem prefix_length (s : Stream p) (n : ℕ) : (prefixOf s n).length = n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [prefixOf,ih]
+
+theorem prefix_suffix (s : Stream p) {m n : ℕ} (h : m ≤ n) :
+    prefixOf s m <:+ prefixOf s n := by
+  induction n with
+  | zero => rw [show m = 0 by omega]
+  | succ n ih =>
+    rcases lt_or_eq_of_le h with lt|rfl
+    · exact (ih (by omega)).trans (List.suffix_cons _ _)
+    · exact List.suffix_rfl
+
+def Fits (i : Word p) (s : Stream p) := i = prefixOf s i.length
+
+theorem Fits.before {i j : Word p} {s : Stream p} (hi : Fits i s)
+    (hj : Fits j s) (le : i.length ≤ j.length) : i <:+ j := by
+  have h := prefix_suffix s le
+  rwa [← (show i = _ from hi), ← (show j = _ from hj)] at h
+
+theorem Fits.common {i j : Word p} {s : Stream p} (hi : Fits i s)
+    (hj : Fits j s) : ∃ w, i <:+ w ∧ j <:+ w := by
+  rcases Nat.le_total i.length j.length with l|l
+  · exact ⟨j,hi.before hj l,List.suffix_rfl⟩
+  · exact ⟨i,List.suffix_rfl,hj.before hi l⟩
+
+theorem Fits.shorten {i j : Word p} {s : Stream p} (hj : Fits j s)
+    (h : i <:+ j) : Fits i s := by
+  have t := prefix_suffix s h.length_le
+  rw [← (show j = _ from hj)] at t
+  unfold Fits
+  exact (List.suffix_iff_eq_drop.mp h).trans (by
+    simpa only [prefix_length] using (List.suffix_iff_eq_drop.mp t).symm)
+
+theorem fits_cons {i : Word p} {s : Stream p} {j : Fin p} :
+    Fits (j::i) s ↔ Fits i s ∧ s i.length = j := by
+  simp only [Fits,List.length_cons,prefixOf,List.cons.injEq]
+  exact ⟨fun a => ⟨a.2,a.1.symm⟩,fun a => ⟨a.2.symm,a.1⟩⟩
+
+def bucket (α : X → Stream p) (β : X → Stream q) (i : Word p) (j : Word q) : Finset X :=
+  univ.filter (fun x => i = prefixOf (α x) i.length ∧ j = prefixOf (β x) j.length)
 
 /-- Stops of each column on the same word populations. There is
 no assumption about how stops in different columns intersect. -/
 structure Model (p q u v : ℕ) (P : Cuts X Y) where
-  α : X → Word p
-  β : X → Word q
+  α : X → Stream p
+  β : X → Stream q
   a : X → Y → Trace p
   b : X → Y → Trace q
   H : Trace p → Trace q → Prop
@@ -30,16 +79,16 @@ structure Model (p q u v : ℕ) (P : Cuts X Y) where
 
 variable {P : Cuts X Y} (r : Model p q u v P)
 
-theorem memBucket {α : X → Word p} {β : X → Word q} {i : Word p} {j : Word q} {x : X} :
-    x ∈ bucket α β i j ↔ i <:+ α x ∧ j <:+ β x := by
-  simp [bucket]
+theorem memBucket {α : X → Stream p} {β : X → Stream q} {i : Word p} {j : Word q} {x : X} :
+    x ∈ bucket α β i j ↔ Fits i (α x) ∧ Fits j (β x) := by
+  simp [bucket,Fits]
 
 theorem Model.words (x : X) (y : Y) (z : X) :
-    z ∈ P y x ↔ digits (r.a x y) <:+ r.α z ∧ digits (r.b x y) <:+ r.β z := by
+    z ∈ P y x ↔ Fits (digits (r.a x y)) (r.α z) ∧ Fits (digits (r.b x y)) (r.β z) := by
   rw [r.whole,memBucket]
 
 theorem Model.ownWords (x : X) (y : Y) :
-    digits (r.a x y) <:+ r.α x ∧ digits (r.b x y) <:+ r.β x :=
+    Fits (digits (r.a x y)) (r.α x) ∧ Fits (digits (r.b x y)) (r.β x) :=
   (r.words x y x).mp (r.own x y)
 
 variable [DecidableEq X] [Fintype Y]
@@ -62,9 +111,9 @@ theorem Model.atom [Nonempty Y] (x : X) :
   obtain ⟨t,_,ht⟩ := exists_max_image univ (fun j => (digits (r.b x j)).length)
     univ_nonempty
   have ax (j : Y) : Before (r.a x j) (r.a x y) :=
-    suffix_order (r.ownWords x j).1 (r.ownWords x y).1 (hy j (mem_univ j))
+    (r.ownWords x j).1.before (r.ownWords x y).1 (hy j (mem_univ j))
   have bx (j : Y) : Before (r.b x j) (r.b x t) :=
-    suffix_order (r.ownWords x j).2 (r.ownWords x t).2 (ht j (mem_univ j))
+    (r.ownWords x j).2.before (r.ownWords x t).2 (ht j (mem_univ j))
   have e : part P x = bucket r.α r.β (digits (r.a x y)) (digits (r.b x t)) := by
     ext z
     rw [r.memPart,memBucket]
@@ -72,7 +121,7 @@ theorem Model.atom [Nonempty Y] (x : X) :
     · intro h
       exact ⟨((r.words _ _ _).mp (h y)).1,((r.words _ _ _).mp (h t)).2⟩
     · rintro ⟨ha,hb⟩ j
-      exact (r.words _ _ _).mpr ⟨(ax j).trans ha,(bx j).trans hb⟩
+      exact (r.words _ _ _).mpr ⟨ha.shorten (ax j),hb.shorten (bx j)⟩
   refine ⟨y,t,?_⟩
   rw [e]
   exact (r.data.intersection (r.reached x y) (r.reached x t) (ax t) (bx y)).2.2
@@ -85,11 +134,12 @@ theorem Model.wholeAtom (x : X) (y : Y) (h : r.blocked x y) : P y x = part P x :
   ext z
   rw [r.memPart]
   refine ⟨fun hz t => ?_,fun he => he y⟩
-  have pre := r.data.terminal (r.reached x y) (r.reached x t) h.1 h.2
-    (r.ownWords x y).1 (r.ownWords x t).1 (r.ownWords x y).2 (r.ownWords x t).2
+  obtain ⟨_,i,j⟩ := (r.ownWords x y).1.common (r.ownWords x t).1
+  obtain ⟨_,k,l⟩ := (r.ownWords x y).2.common (r.ownWords x t).2
+  have pre := r.data.terminal (r.reached x y) (r.reached x t) h.1 h.2 i j k l
   obtain ⟨ha,hb⟩ := (r.words _ _ _).mp hz
   exact (r.words _ _ _).mpr
-    ⟨(before_tag pre.1).trans ha,(before_tag pre.2).trans hb⟩
+    ⟨ha.shorten (before_tag pre.1),hb.shorten (before_tag pre.2)⟩
 
 /-- The low and high alternatives are local to a single column.
 The size of an atom and non-refinement are conclusions. -/
