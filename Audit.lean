@@ -285,6 +285,16 @@ import OrderFour
 #print axioms OrderFour.phase_unit
 #print axioms OrderFour.Spectral.shears
 
+-- Dense
+#print axioms OrderFour.Dense.primary
+#print axioms OrderFour.Dense.hits
+#print axioms OrderFour.Dense.pair
+
+-- Diagram
+#print axioms OrderFour.History.Reached.sweep
+#print axioms OrderFour.History.Diagram.reverse_read
+#print axioms OrderFour.History.Diagram.schedule
+
 -- Digits
 #print axioms OrderFour.Digits.split_letter
 #print axioms OrderFour.Digits.hit_ne
@@ -347,6 +357,8 @@ import OrderFour
 #print axioms OrderFour.Hits.exponents
 #print axioms OrderFour.FirstDifference.result
 #print axioms OrderFour.FirstDifference.common
+
+-- Entrance
 
 -- Extension
 #print axioms OrderFour.Selections.combineCuts
@@ -675,6 +687,12 @@ import OrderFour
 #print axioms OrderFour.Selections.Seed.relabel
 #print axioms OrderFour.Selections.Opening.settle
 
+-- OpeningTree
+#print axioms OrderFour.History.Reading.flag
+#print axioms OrderFour.History.Reading.on
+#print axioms OrderFour.History.OpeningTree.follow
+#print axioms OrderFour.History.OpeningTree.from_root
+
 -- Orbit
 #print axioms OrderFour.Tables.Square.symm
 #print axioms OrderFour.Tables.Square.scaled
@@ -711,6 +729,17 @@ import OrderFour
 #print axioms OrderFour.Direct.Panel.rowOff
 #print axioms OrderFour.Direct.Panel.read
 
+-- Paper
+#print axioms OrderFour.Paper.FiniteClaim.common
+#print axioms OrderFour.Paper.FiniteClaim.periodic
+#print axioms OrderFour.Paper.finite_iff
+#print axioms OrderFour.Paper.strict
+#print axioms OrderFour.Paper.outer
+#print axioms OrderFour.Paper.outer_common
+#print axioms OrderFour.Paper.outer_periodic
+#print axioms OrderFour.Paper.recorded
+#print axioms OrderFour.Paper.conditional
+
 -- Partitions
 #print axioms OrderFour.Rect.Pairing.reverse
 #print axioms OrderFour.Rect.Pairing.character
@@ -721,6 +750,12 @@ import OrderFour
 #print axioms OrderFour.Rect.start
 #print axioms OrderFour.Rect.Partition.identity
 #print axioms OrderFour.Rect.advance
+
+-- Passage
+#print axioms OrderFour.Changes.Passage.finish
+#print axioms OrderFour.Changes.Passage.alternating
+#print axioms OrderFour.Changes.Passage.nesting
+#print axioms OrderFour.Changes.Routes.constant
 
 -- Past
 #print axioms OrderFour.History.Past.valid
@@ -1055,6 +1090,17 @@ import OrderFour
 #print axioms OrderFour.History.Track.symm
 #print axioms OrderFour.History.clash_insert
 #print axioms OrderFour.History.Track.line
+
+-- Transit
+#print axioms OrderFour.Changes.Transit.id
+#print axioms OrderFour.Changes.Transit.trans
+#print axioms OrderFour.Changes.Change.half_odd
+#print axioms OrderFour.Changes.Change.full_even
+#print axioms OrderFour.Changes.Change.before_odd
+#print axioms OrderFour.Changes.Change.after_odd
+#print axioms OrderFour.Changes.Between.flip
+#print axioms OrderFour.Changes.sees
+#print axioms OrderFour.Changes.Between.next
 
 -- Transport
 #print axioms OrderFour.Reduction.reduce_transport

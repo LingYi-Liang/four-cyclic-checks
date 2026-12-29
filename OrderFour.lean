@@ -37,6 +37,8 @@ import OrderFour.Cycles
 import OrderFour.CycleSet
 import OrderFour.Cylinder
 import OrderFour.Deformation
+import OrderFour.Dense
+import OrderFour.Diagram
 import OrderFour.Digits
 import OrderFour.Direction
 import OrderFour.DirectMask
@@ -46,6 +48,7 @@ import OrderFour.DualMask
 import OrderFour.Edge
 import OrderFour.EndBatches
 import OrderFour.Endpoint
+import OrderFour.Entrance
 import OrderFour.Extension
 import OrderFour.Fibre
 import OrderFour.FilterBinary
@@ -93,12 +96,15 @@ import OrderFour.OddRing
 import OrderFour.OmitAxis
 import OrderFour.OneAxis
 import OrderFour.Opening
+import OrderFour.OpeningTree
 import OrderFour.Orbit
 import OrderFour.OverlapCycles
 import OrderFour.Packets
 import OrderFour.Pairing
 import OrderFour.Panel
+import OrderFour.Paper
 import OrderFour.Partitions
+import OrderFour.Passage
 import OrderFour.Past
 import OrderFour.Periodic
 import OrderFour.Permutations
@@ -150,6 +156,7 @@ import OrderFour.Thin
 import OrderFour.Tiling
 import OrderFour.Track
 import OrderFour.TrackLine
+import OrderFour.Transit
 import OrderFour.Transport
 import OrderFour.TransportPath
 import OrderFour.Trials

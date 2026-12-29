@@ -2,7 +2,7 @@
 
 Supplementary Lean 4 proofs for Jiahui Liang, *Common tiling complements for spectra of size 2 modulo 4 in cyclic groups of order $4p^a q^b$* ([Zenodo preprint](https://doi.org/10.5281/zenodo.25732070), 2026).
 
-The paper considers distinct odd primes $p,q$, positive exponents $a,b$, and a fixed spectrum $Y$ with $|Y| \equiv 2 \pmod 4$. It constructs one tiling complement for **every** spectral partner of $Y$. **Lean verifies all conclusions for $m<2q$.** The proof for arbitrary $m$ in the stated congruence class still has an explicit construction hypothesis. The original supplementary files cited in the paper remain available at [v1.0.0](https://github.com/LingYi-Liang/four-cyclic-checks/tree/v1.0.0).
+The paper considers distinct odd primes $p,q$, positive exponents $a,b$, and a fixed spectrum $Y$ with $|Y| \equiv 2 \pmod 4$. It constructs one tiling complement for **every** spectral partner of $Y$. **Lean verifies all conclusions for $m<2q$ or $mp\ge N$.** The proof for arbitrary $m$ in the stated congruence class still has an explicit construction hypothesis. The original supplementary files cited in the paper remain available at [v1.0.0](https://github.com/LingYi-Liang/four-cyclic-checks/tree/v1.0.0).
 
 ### Correction to the original checks
 
@@ -17,7 +17,16 @@ The current [Atoms](OrderFour/Atoms.lean) uses coordinate streams. Finite digits
 3. [Reflection](OrderFour/Reflection.lean) uses an alternative argument for the mirror conclusion. A zero digit in the complement makes its reduced polynomial too short to vanish at that order. The tiling identity forces the partner to vanish there. [Endpoint](OrderFour/Endpoint.lean) assembles the conclusions in `FirstDifference.result` and gives the uniform quantifier order in `FirstDifference.common`. Both take `FirstDifference h a b` as an explicit hypothesis.
 4. [Harmonic](OrderFour/Harmonic.lean), [Window](OrderFour/Window.lean), [Periodic](OrderFour/Periodic.lean) and [Fibre](OrderFour/Fibre.lean) derive the finite spectral pairs on almost all fibres by Parseval, interval integration and the square Gram identity. [Lift](OrderFour/Lift.lean) proves `OrderFour.Line.of_common` for any finite common complement, then specializes to `OrderFour.Line.periodic` under the same finite hypothesis. Orthogonality of the prescribed frequencies suffices, so the argument applies in particular to a spectrum. The base interval is open on the left and shifted below the bounded set to use nonnegative fibre indices.
 
-## An unconditional range
+## Verified ranges
+
+Start at [Paper](OrderFour/Paper.lean). The propositions `Paper.FiniteClaim` and `Paper.PeriodicClaim` express the target for a fixed pair of primes and exponents. The finite statement uses the full conjunction [Conclusion](OrderFour/Endpoint.lean), including the first-difference property in both orientations, exact counts, reflection and unique tiling.
+
+The theorems `Paper.outer`, `Paper.outer_common` and `Paper.outer_periodic` verify the claims in the ranges below with just the indicated size condition and the ordinary hypotheses.
+
+* For $mp\ge N$, [Dense](OrderFour/Dense.lean) proves the conclusion by packing translates of the partner. If a nonzero primary character does not vanish, the first prime number of translates by this frequency are disjoint. The large size precludes this on either odd axis. Equality in the bound is excluded by the residue of $m$.
+* For $m<2q$, the proof uses finite differences and overlaps of character cycles. The details follow below.
+
+### The lower range
 
 For $m=|Y|<2q$, start at [BelowTwice](OrderFour/BelowTwice.lean). The endpoints are `OrderFour.Small.below_twice`, `OrderFour.Small.below_twice_common` and `OrderFour.Small.below_twice_periodic`. The [proof guide](RANGE.md) explains the character cycles, the cardinality obstruction, the two order comparisons and the ternary case. This proof does not use the rectangle construction. The comparison of overlapping cycles needs the strict upper bound.
 
@@ -86,13 +95,17 @@ The [direct direction proof](DIRECTION.md) replaces the paper's global projectio
 
 [FirstChange](OrderFour/FirstChange.lean) derives a single system of filters from the first binary changes, the odd paths leading to them and the unfiltered operations. [Schedule](OrderFour/Schedule.lean) proves the last-gate prefixes by applying the cut calculation to the reverse permutations. It constructs the input of [Certification](OrderFour/Certification.lean) for each sign.
 
-The current endpoints are `History.Schedulable.pair`, `History.Schedulable.common` and `History.Schedulable.periodic`. **Their construction hypothesis remains open.** It asks for the following data separately for each sign of each spectral pair with size at least six in the specified congruence class.
+[Transit](OrderFour/Transit.lean) and [Passage](OrderFour/Passage.lean) derive alternation, nesting and the two-half intersection from the local effects of odd steps. [OpeningTree](OrderFour/OpeningTree.lean) and [Entrance](OrderFour/Entrance.lean) derive the initial readings and constancy at the first visit. [Diagram](OrderFour/Diagram.lean) obtains both sweeps from the terminal argument, constructs the ledger and proves that the reverse readings have the opposite polarities.
 
-1. A terminating sequence of unfiltered rectangle operations. A complete proof must in particular justify exhaustive advancement, including the exceptional ternary configuration of the appendices.
-2. Its ordered binary changes, with nesting and half intersections as in `Changes.Ledger`.
-3. Its forward and backward sweeps and first-change descriptions as in `History.Stops`. At a first change these include the geometry of the two prefixes, the unfiltered fragments and their marks. The first-change paths follow skips and complete odd lines.
+The general endpoint `Paper.conditional` still takes the **unproved hypothesis** `Paper.Remaining`. In one orientation it requires diagrams only if $2q\le m$, $mp<N$ and at least one row difference produces a full $q$-cycle of actual character values on the columns. The cycle-free case in that orientation is already handled by `Small.Free.hits`. Applying the reduction to both orientations gives the entire claim.
 
-There are no input test permutations, Gram identities, passing point counts, half-separation tests or last-gate conclusions in `History.Schedule`. The compatibility of two separate signs is also derived.
+The outstanding task is to construct a `History.Diagram` for each sign from an arbitrary spectral pair in the remaining range. The relevant inputs are the following.
+
+1. Reach the last odd depth via legal rectangle operations in both orientations. This needs the exhaustive advancement proof, including the exceptional ternary configuration of the appendices.
+2. Supply the actual cuts, their two fragments, their positions in the initial reading trees, and the matching of the physical labels between the two orientations.
+3. Record the intervening changes in the supports of a cell along its route. This includes the restriction and enlargement laws for the odd steps, their odd multipliers and the incidence list of changes.
+
+There are no input test permutations, Gram identities, postulated first-difference tests, passing point counts, precomputed global directions, half-separation tests or last-gate conclusions in `History.Diagram`. The comparison of two independent signs is also derived.
 
 The integer target and this construction are alternative routes to the same conclusions. Neither is asserted as an axiom. A successful build of the implications does not certify their antecedents.
 
@@ -108,7 +121,7 @@ lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 813 public theorem declarations across 164 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 845 public theorem declarations across 171 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 
