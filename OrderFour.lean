@@ -23,6 +23,7 @@ import OrderFour.BinaryPanel
 import OrderFour.BlockAtCut
 import OrderFour.BlockCommute
 import OrderFour.Blocks
+import OrderFour.BothMarginals
 import OrderFour.BothTrees
 import OrderFour.BoundaryMove
 import OrderFour.Branches
@@ -37,6 +38,7 @@ import OrderFour.ChooseHalf
 import OrderFour.Circuit
 import OrderFour.Close
 import OrderFour.ColourCapacity
+import OrderFour.ColourIndicators
 import OrderFour.Colours
 import OrderFour.ColumnDigit
 import OrderFour.CommonOrder
@@ -66,6 +68,7 @@ import OrderFour.Cylinder
 import OrderFour.Deformation
 import OrderFour.Dense
 import OrderFour.DetectSign
+import OrderFour.DiagonalCounts
 import OrderFour.Diagram
 import OrderFour.DigitOrder
 import OrderFour.Digits
@@ -73,6 +76,8 @@ import OrderFour.Direction
 import OrderFour.DirectMask
 import OrderFour.Divisible
 import OrderFour.Double
+import OrderFour.DoubleLines
+import OrderFour.DoubleWindow
 import OrderFour.DualMask
 import OrderFour.Edge
 import OrderFour.EdgeDepth
@@ -105,6 +110,7 @@ import OrderFour.Gap
 import OrderFour.Geometry
 import OrderFour.Grid
 import OrderFour.GridCounts
+import OrderFour.HalfPeaks
 import OrderFour.Halves
 import OrderFour.Halving
 import OrderFour.Harmonic
@@ -117,6 +123,7 @@ import OrderFour.InteriorEntries
 import OrderFour.InteriorSplit
 import OrderFour.InteriorWeights
 import OrderFour.Intersection
+import OrderFour.Invisible
 import OrderFour.Isolate
 import OrderFour.IsolatedBalance
 import OrderFour.Join
@@ -135,7 +142,9 @@ import OrderFour.Lookback
 import OrderFour.Majority
 import OrderFour.Marking
 import OrderFour.MaskMatrix
+import OrderFour.MatchedGrid
 import OrderFour.Matcher
+import OrderFour.Matching
 import OrderFour.Maximal
 import OrderFour.Mixed
 import OrderFour.Mutual
@@ -145,6 +154,7 @@ import OrderFour.Neighbours
 import OrderFour.NeighbourSign
 import OrderFour.Nested
 import OrderFour.NoGap
+import OrderFour.NonemptyBlock
 import OrderFour.NoSplit
 import OrderFour.Obstruction
 import OrderFour.OddRing
@@ -158,6 +168,7 @@ import OrderFour.OpenHalf
 import OrderFour.Opening
 import OrderFour.OpeningTree
 import OrderFour.OppositePosition
+import OrderFour.OppositeSigns
 import OrderFour.Orbit
 import OrderFour.OrbitLetters
 import OrderFour.OutsideRows
@@ -173,6 +184,8 @@ import OrderFour.ParityWeights
 import OrderFour.Partitions
 import OrderFour.Passage
 import OrderFour.Past
+import OrderFour.Peaks
+import OrderFour.PeakUnion
 import OrderFour.Periodic
 import OrderFour.Permutations
 import OrderFour.Physical
@@ -227,8 +240,10 @@ import OrderFour.Sector
 import OrderFour.SeparateRoots
 import OrderFour.Shears
 import OrderFour.Sheets
+import OrderFour.ShoreCounts
 import OrderFour.ShortSums
 import OrderFour.SignedCover
+import OrderFour.SignedPeak
 import OrderFour.SignedProjection
 import OrderFour.Single
 import OrderFour.SingleMove
@@ -282,4 +297,5 @@ import OrderFour.WholePattern
 import OrderFour.WidePosition
 import OrderFour.Width
 import OrderFour.Window
+import OrderFour.WindowRelation
 import OrderFour.ZeroBlocks

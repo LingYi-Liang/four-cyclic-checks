@@ -165,6 +165,11 @@ import OrderFour
 #print axioms OrderFour.Filtering.Sparse.row
 #print axioms OrderFour.Filtering.Sparse.follow
 
+-- BothMarginals
+#print axioms OrderFour.Advance.Opposite.uniform_p
+#print axioms OrderFour.Advance.moves_in_large
+#print axioms OrderFour.Advance.same_weight_pair
+
 -- BothTrees
 #print axioms OrderFour.Ternary.no_extra
 #print axioms OrderFour.Ternary.ForwardTree.locate
@@ -259,6 +264,13 @@ import OrderFour
 #print axioms OrderFour.Small.Gap.p_nonzero
 #print axioms OrderFour.Small.Gap.physical_digit
 #print axioms OrderFour.Small.Gap.colour_bound
+
+-- ColourIndicators
+#print axioms OrderFour.Advance.extend_rule
+#print axioms OrderFour.Advance.StateAt.colour_only
+#print axioms OrderFour.Advance.OpenCorner.palette
+#print axioms OrderFour.Advance.Window.at_most
+#print axioms OrderFour.Advance.Window.indicators
 
 -- Colours
 #print axioms OrderFour.Rect.colour_val
@@ -452,6 +464,12 @@ import OrderFour
 #print axioms OrderFour.Advance.weighted_split
 #print axioms OrderFour.Advance.detect
 
+-- DiagonalCounts
+#print axioms OrderFour.Advance.OpenCorner.within
+#print axioms OrderFour.Advance.OpenCorner.blank_across
+#print axioms OrderFour.Advance.DoublePattern.separated
+#print axioms OrderFour.Advance.DoublePattern.exact
+
 -- Diagram
 #print axioms OrderFour.History.Reached.sweep
 #print axioms OrderFour.History.Diagram.reverse_read
@@ -492,6 +510,19 @@ import OrderFour
 #print axioms OrderFour.Selections.side_child
 #print axioms OrderFour.Selections.Two.split
 #print axioms OrderFour.Selections.Two.skip
+
+-- DoubleLines
+#print axioms OrderFour.Advance.prepare_colour
+#print axioms OrderFour.Advance.DoublePattern.prepare
+#print axioms OrderFour.Advance.DoublePattern.progress
+
+-- DoubleWindow
+#print axioms OrderFour.Advance.OpenCorner.window
+#print axioms OrderFour.Advance.three_tones
+#print axioms OrderFour.Advance.Window.parts
+#print axioms OrderFour.Advance.Window.column_pair
+#print axioms OrderFour.Advance.Window.tone
+#print axioms OrderFour.Advance.Window.separates
 
 -- DualMask
 #print axioms OrderFour.Direct.turn_entry
@@ -694,6 +725,14 @@ import OrderFour
 #print axioms OrderFour.Ternary.Face.imag_odd
 #print axioms OrderFour.Ternary.Face.two
 
+-- HalfPeaks
+#print axioms OrderFour.Advance.Window.odd
+#print axioms OrderFour.Advance.Window.moves
+#print axioms OrderFour.Advance.Window.fully
+#print axioms OrderFour.Advance.Window.crossing
+#print axioms OrderFour.Advance.Window.peak
+#print axioms OrderFour.Advance.Window.wrong
+
 -- Halves
 #print axioms OrderFour.Halves.independent
 #print axioms OrderFour.Halves.align
@@ -801,6 +840,10 @@ import OrderFour
 #print axioms OrderFour.Histories.Readings.good
 #print axioms OrderFour.Histories.Readings.intersection
 
+-- Invisible
+#print axioms OrderFour.Advance.invisible
+#print axioms OrderFour.Advance.detect_uniform
+
 -- Isolate
 #print axioms OrderFour.Advance.score_values
 #print axioms OrderFour.Advance.flat_score
@@ -901,6 +944,12 @@ import OrderFour
 #print axioms OrderFour.Direct.low_commute
 #print axioms OrderFour.Direct.Cover.forward
 
+-- MatchedGrid
+#print axioms OrderFour.Advance.DoublePattern.crossed
+#print axioms OrderFour.Advance.DoublePattern.additive
+#print axioms OrderFour.Advance.DoublePattern.ray
+#print axioms OrderFour.Advance.DoublePattern.select
+
 -- Matcher
 #print axioms OrderFour.History.inv_inv
 #print axioms OrderFour.History.line_reverse
@@ -908,6 +957,13 @@ import OrderFour
 #print axioms OrderFour.History.asTarget_iff
 #print axioms OrderFour.History.move_row
 #print axioms OrderFour.History.unique_match
+
+-- Matching
+#print axioms OrderFour.Advance.Window.wrong_left
+#print axioms OrderFour.Advance.Window.wrong_right
+#print axioms OrderFour.Advance.Window.if_wrong
+#print axioms OrderFour.Advance.DoublePattern.if_wrong
+#print axioms OrderFour.Advance.Window.matches
 
 -- Maximal
 #print axioms OrderFour.History.initial
@@ -972,6 +1028,11 @@ import OrderFour
 
 -- NoGap
 #print axioms OrderFour.Small.Gap.impossible
+
+-- NonemptyBlock
+#print axioms OrderFour.Advance.Hollow.signs
+#print axioms OrderFour.Advance.DoublePattern.not_hollow
+#print axioms OrderFour.Advance.DoublePattern.corner
 
 -- NoSplit
 #print axioms OrderFour.Selections.Mutual.label_constant
@@ -1059,6 +1120,13 @@ import OrderFour
 #print axioms OrderFour.Advance.OpenCorner.twice
 #print axioms OrderFour.Advance.OpenCorner.none_across
 #print axioms OrderFour.Advance.OpenCorner.other
+
+-- OppositeSigns
+#print axioms OrderFour.Advance.StateAt.cell
+#print axioms OrderFour.Advance.Opposite.same
+#print axioms OrderFour.Advance.repeat_four
+#print axioms OrderFour.Advance.same_label_score
+#print axioms OrderFour.Advance.Opposite.uniform_q
 
 -- Orbit
 #print axioms OrderFour.Tables.Square.symm
@@ -1164,6 +1232,18 @@ import OrderFour
 #print axioms OrderFour.History.restoration_history
 #print axioms OrderFour.History.restore_invariant
 #print axioms OrderFour.History.split_invariant
+
+-- Peaks
+#print axioms OrderFour.Advance.signed_total
+#print axioms OrderFour.Advance.sign_total
+#print axioms OrderFour.Advance.majority_full
+#print axioms OrderFour.Advance.outside_letter
+#print axioms OrderFour.Advance.minority_place
+
+-- PeakUnion
+#print axioms OrderFour.Advance.peak_union
+#print axioms OrderFour.Advance.all_letters
+#print axioms OrderFour.Advance.across_full
 
 -- Periodic
 #print axioms OrderFour.Line.freq_inj
@@ -1492,6 +1572,14 @@ import OrderFour
 #print axioms OrderFour.Selections.Sheet.pass
 #print axioms OrderFour.Selections.Sheet.opening
 
+-- ShoreCounts
+#print axioms OrderFour.Advance.Aligned.swapped
+#print axioms OrderFour.Advance.Measured.equal
+#print axioms OrderFour.Advance.OpenCorner.test_p
+#print axioms OrderFour.Advance.OpenCorner.test_q
+#print axioms OrderFour.Advance.OpenCorner.whole_p
+#print axioms OrderFour.Advance.OpenCorner.whole_q
+
 -- ShortSums
 #print axioms OrderFour.Small.per_q
 #print axioms OrderFour.Small.bin_or_full
@@ -1503,6 +1591,9 @@ import OrderFour
 #print axioms OrderFour.Direct.Cover.rowsZero
 #print axioms OrderFour.Direct.Cover.colsZero
 #print axioms OrderFour.Direct.Cover.direction
+
+-- SignedPeak
+#print axioms OrderFour.Advance.sign_peak
 
 -- SignedProjection
 #print axioms OrderFour.Small.tally_local
@@ -1833,6 +1924,12 @@ import OrderFour
 #print axioms OrderFour.Line.periodize_L2
 #print axioms OrderFour.Line.unfold_integral
 #print axioms OrderFour.Line.periodize_coeff
+
+-- WindowRelation
+#print axioms OrderFour.Advance.Window.equation
+#print axioms OrderFour.Advance.Window.same_half
+#print axioms OrderFour.Advance.Window.across
+#print axioms OrderFour.Advance.Window.invisible
 
 -- ZeroBlocks
 #print axioms OrderFour.Direct.forward_gram
