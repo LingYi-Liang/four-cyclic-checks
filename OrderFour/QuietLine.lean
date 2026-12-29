@@ -60,15 +60,23 @@ theorem compare_sign (u w : ZMod N) :
         _ = _ := by rw [← h,← mul_assoc a,ha,one_mul]
   exact alg _ _ _ _ (sign_square _ _ _ _) (sign_square _ _ _ _)
 
-include v
-omit [Fintype ι] in
-theorem Quiet.rigid {s d : ℕ} (big : 2<s)
+omit [Fintype ι] [NeZero p] [NeZero q] in
+theorem rigid_on (modulus : N=4*M)
+    (hx : x ∈ D) (hz : z ∈ D) (hy : y ∈ D)
+    (different : colour modulus x≠colour modulus y)
+    (covers : ∀ i ∈ D, colour modulus i=colour modulus x ∨ colour modulus i=colour modulus y) {s d : ℕ} (big : 2<s)
     (α : ZMod N → Fin s) (β : ZMod N → Fin d) (βdiff : β x≠β z)
-    (no : ∀ a ∈ colourClass t x, ∀ b ∈ D \ colourClass t x, α a≠α b → β a=β b)
+    (no : ∀ a ∈ (patch modulus D (colour modulus x)), ∀ b ∈ D \ (patch modulus D (colour modulus x)), α a≠α b → β a=β b)
     (r : Fin s → ZMod N)
     (comp : ∀ a b, a≠b → EqualCounts D α
       (fun u => colourSign M e u (r a)*colourSign M e u (r b))) :
     ∀ l m, contrast M e x y (r l)=contrast M e x y (r m) := by
+  have missing : y ∈ D \ patch modulus D (colour modulus x) :=
+    mem_sdiff.mpr ⟨hy,fun h => different (mem_filter.mp h).2.symm⟩
+  have other {a : ZMod N} (h : a ∈ D \ patch modulus D (colour modulus x)) :
+      colour modulus a=colour modulus y :=
+    (covers _ (mem_sdiff.mp h).1).resolve_left fun e =>
+      (mem_sdiff.mp h).2 (mem_filter.mpr ⟨(mem_sdiff.mp h).1,e⟩)
   let F b := contrast M e x y (r b)
   have possibilities (b) : F b=1 ∨ F b= -1 := by
     unfold F contrast colourSign;split_ifs <;> norm_num
@@ -80,7 +88,7 @@ theorem Quiet.rigid {s d : ℕ} (big : 2<s)
     apply equal_plain (comp a b ne) (sign_nonzero e M x (r a) (r b))
     intro i hi
     have k := (compare_sign (x:=x) (y:=y) (M:=M) (e:=e) (r a) (r b)).mp eq
-    rcases v.covers i hi with h|h
+    rcases covers i hi with h|h
     · rw [same_sign _ _ h,same_sign _ _ h]
     · rw [same_sign _ _ h,same_sign _ _ h,← k]
   intro l m
@@ -89,14 +97,25 @@ theorem Quiet.rigid {s d : ℕ} (big : 2<s)
   have n : colourSign M e x (r l)*colourSign M e x (r m) ≠
       colourSign M e y (r l)*colourSign M e y (r m) := by
     exact fun h => diff ((compare_sign _ _).mpr h)
-  have sub : colourClass t x ⊆ D := filter_subset _ _
+  have sub : (patch modulus D (colour modulus x)) ⊆ D := filter_subset _ _
   have un := union_sdiff_of_subset sub
-  have both := classes (S:=colourClass t x) (T:=D \ colourClass t x) balance (comp l m ln)
+  have both := classes (S:=(patch modulus D (colour modulus x))) (T:=D \ (patch modulus D (colour modulus x))) balance (comp l m ln)
     (disjoint_left.mpr (fun _ h1 h2 => (mem_sdiff.mp h2).2 h1)) un.symm n
-    (fun _ ha => by rw [same_sign t.eq e (mem_filter.mp ha).2,same_sign t.eq e (mem_filter.mp ha).2])
-    (fun _ hb => by rw [same_sign t.eq e (v.class_of hb),same_sign t.eq e (v.class_of hb)])
-  obtain ⟨_,fixed⟩ := forced_fixed both.1 both.2 ⟨x,v.left_mem⟩ ⟨y,v.other_mem⟩ big no
+    (fun _ ha => by rw [same_sign modulus e (mem_filter.mp ha).2,same_sign modulus e (mem_filter.mp ha).2])
+    (fun _ hb => by rw [same_sign modulus e (other hb),same_sign modulus e (other hb)])
+  obtain ⟨_,fixed⟩ := forced_fixed both.1 both.2 ⟨x,mem_filter.mpr ⟨hx,rfl⟩⟩ ⟨y,missing⟩ big no
   rw [un] at fixed
-  exact βdiff ((fixed _ v.hx).trans (fixed _ v.hz).symm)
+  exact βdiff ((fixed _ hx).trans (fixed _ hz).symm)
+
+include v
+omit [Fintype ι] in
+theorem Quiet.rigid {s d : ℕ} (big : 2<s)
+    (α : ZMod N → Fin s) (β : ZMod N → Fin d) (βdiff : β x≠β z)
+    (no : ∀ a ∈ colourClass t x, ∀ b ∈ D \ colourClass t x, α a≠α b → β a=β b)
+    (r : Fin s → ZMod N)
+    (comp : ∀ a b, a≠b → EqualCounts D α
+      (fun u => colourSign M e u (r a)*colourSign M e u (r b))) :
+    ∀ l m, contrast M e x y (r l)=contrast M e x y (r m) :=
+  rigid_on t.eq v.hx v.hz v.hy v.diff v.covers big α β βdiff no r comp
 
 end OrderFour.Advance

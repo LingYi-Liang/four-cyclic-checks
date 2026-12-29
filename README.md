@@ -107,6 +107,8 @@ When two coordinates remain, [ParityWeights](OrderFour/ParityWeights.lean) and [
 
 [Aligned](OrderFour/Aligned.lean), [BalanceClass](OrderFour/BalanceClass.lean) and [CompareBands](OrderFour/CompareBands.lean) derive the signed digit counts and their restrictions to colours. [QuietMove](OrderFour/QuietMove.lean) treats the branch with no separated pair across the two colours. [ChooseHalf](OrderFour/ChooseHalf.lean), [Offered](OrderFour/Offered.lean) and [PreparedLine](OrderFour/PreparedLine.lean) select the matching output of each required restoration. [AtMostTwo](OrderFour/AtMostTwo.lean) puts these results together. It produces a local move from the actual partition when the row parent uses at most two colours. A prepared line lists the input rectangles and the necessary restorations. The theorem does not yet construct a global sequence from the local moves.
 
+[Overlapping](OrderFour/Overlapping.lean) and [ProperOverlap](OrderFour/ProperOverlap.lean) compare intersecting proper supports. [ProperCase](OrderFour/ProperCase.lean) leaves just an opposite-block alternative when a group has no whole states. [CornerSupport](OrderFour/CornerSupport.lean), [OffDiagonal](OrderFour/OffDiagonal.lean), [CrossedSupports](OrderFour/CrossedSupports.lean) and [TwoExchanges](OrderFour/TwoExchanges.lean) prove that the two other corners have complementary pairs and admit restorations. The four-colour resolution still needs a consistent decomposition into lines.
+
 ### At full odd depth
 
 [Terminal](OrderFour/Terminal.lean) uses the binary cyclotomic bound to prove that a complete odd label supports at most two rows. [FinalPair](OrderFour/FinalPair.lean) finds the unique mate of every two-row rectangle in an actual saturated partition. [FinishSwitch](OrderFour/FinishSwitch.lean) proves that these pairs admit a binary change and [Close](OrderFour/Close.lean) applies the changes on disjoint supports. [LastGrid](OrderFour/LastGrid.lean) converts arrival at full odd depth into a completed program and recovers the common counts on both axes. The argument is valid at arbitrary allowed cardinalities.
@@ -144,7 +146,7 @@ lake env lean -DwarningAsError=true Statements.lean
 
 Alternatively, after preparing the dependencies, run `python verify.py` with Python 3. For an additional kernel replay use `python verify.py --replay`. The verifier displays the restricted and conditional types, checks every entry of the axiom report and reports the scope separately. [COVERAGE.md](COVERAGE.md) explains the negative control for the unrestricted theorem.
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 1060 public theorem declarations across 229 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 1090 public theorem declarations across 239 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 

@@ -1,4 +1,5 @@
 import OrderFour.Adjacent
+import OrderFour.AdjacentProper
 import OrderFour.AdvanceLine
 import OrderFour.AdvanceRight
 import OrderFour.Aligned
@@ -43,8 +44,11 @@ import OrderFour.Continue
 import OrderFour.Contrast
 import OrderFour.CornerCount
 import OrderFour.CornerNeighbours
+import OrderFour.Corners
+import OrderFour.CornerSupport
 import OrderFour.Cover
 import OrderFour.CoverFromChanges
+import OrderFour.CrossedSupports
 import OrderFour.CrossingExample
 import OrderFour.Cut
 import OrderFour.Cycles
@@ -124,6 +128,7 @@ import OrderFour.NoGap
 import OrderFour.NoSplit
 import OrderFour.Obstruction
 import OrderFour.OddRing
+import OrderFour.OffDiagonal
 import OrderFour.Offered
 import OrderFour.OmitAxis
 import OrderFour.OneAxis
@@ -133,6 +138,7 @@ import OrderFour.OpeningTree
 import OrderFour.Orbit
 import OrderFour.OrbitLetters
 import OrderFour.OverlapCycles
+import OrderFour.Overlapping
 import OrderFour.Packets
 import OrderFour.Pairing
 import OrderFour.Palette
@@ -154,6 +160,9 @@ import OrderFour.PreparedLine
 import OrderFour.PrimeSamples
 import OrderFour.ProductPaths
 import OrderFour.Program
+import OrderFour.ProperCase
+import OrderFour.ProperOverlap
+import OrderFour.ProperQuiet
 import OrderFour.Pure
 import OrderFour.Quarter
 import OrderFour.Quiet
@@ -214,6 +223,7 @@ import OrderFour.TransportPath
 import OrderFour.Trials
 import OrderFour.Twice
 import OrderFour.TwoColours
+import OrderFour.TwoExchanges
 import OrderFour.TwoLevels
 import OrderFour.TwoOrders
 import OrderFour.TwoRows

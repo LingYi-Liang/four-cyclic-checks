@@ -7,6 +7,11 @@ import OrderFour
 #print axioms OrderFour.Advance.Interior.near_p
 #print axioms OrderFour.Advance.Interior.near_q
 
+-- AdjacentProper
+#print axioms OrderFour.Advance.Unseparated.covers
+#print axioms OrderFour.Advance.Unseparated.constancy
+#print axioms OrderFour.Advance.Unseparated.nearby
+
 -- AdvanceLine
 #print axioms OrderFour.Advance.Band.equal
 #print axioms OrderFour.Advance.Band.program
@@ -319,6 +324,16 @@ import OrderFour
 #print axioms OrderFour.Advance.Witness.at_full
 #print axioms OrderFour.Advance.Witness.adjacent
 
+-- Corners
+#print axioms OrderFour.Advance.OppositeBlocks.corners
+#print axioms OrderFour.Advance.Corners.sum
+#print axioms OrderFour.Advance.proper_entry
+
+-- CornerSupport
+#print axioms OrderFour.Advance.Corners.supplied
+#print axioms OrderFour.Advance.Corners.uniform
+#print axioms OrderFour.Advance.outside
+
 -- Cover
 #print axioms OrderFour.Selections.room
 #print axioms OrderFour.Selections.Valid.unique
@@ -329,6 +344,12 @@ import OrderFour
 
 -- CoverFromChanges
 #print axioms OrderFour.Changes.Ledger.agree
+
+-- CrossedSupports
+#print axioms OrderFour.Advance.OppositeBlocks.rich
+#print axioms OrderFour.Advance.four_all
+#print axioms OrderFour.Advance.two_exhaust
+#print axioms OrderFour.Advance.Interior.same_columns
 
 -- CrossingExample
 #print axioms OrderFour.Example.empty_match
@@ -854,6 +875,11 @@ import OrderFour
 #print axioms OrderFour.Reduction.entry_same
 #print axioms OrderFour.Reduction.entry_ne
 
+-- OffDiagonal
+#print axioms OrderFour.Advance.Corners.colour_sub
+#print axioms OrderFour.Advance.Corners.same_off
+#print axioms OrderFour.Advance.Corners.equal_size
+
 -- Offered
 #print axioms OrderFour.Advance.Witness.direct
 #print axioms OrderFour.Advance.Witness.offer
@@ -917,6 +943,11 @@ import OrderFour
 #print axioms OrderFour.Small.Gap.apart
 #print axioms OrderFour.Small.Gap.max_four
 #print axioms OrderFour.Small.Gap.three
+
+-- Overlapping
+#print axioms OrderFour.Advance.corr_parts
+#print axioms OrderFour.Advance.balance_piece
+#print axioms OrderFour.Advance.both_pieces
 
 -- Packets
 #print axioms OrderFour.History.read_flip
@@ -1051,6 +1082,19 @@ import OrderFour
 #print axioms OrderFour.History.source_tracked
 #print axioms OrderFour.History.source_filter
 
+-- ProperCase
+#print axioms OrderFour.Advance.Interior.active
+#print axioms OrderFour.Advance.Interior.only_proper
+
+-- ProperOverlap
+#print axioms OrderFour.Advance.contained_pair
+#print axioms OrderFour.Advance.proper_parts
+#print axioms OrderFour.Advance.proper_uniform
+
+-- ProperQuiet
+#print axioms OrderFour.Advance.Unseparated.support
+#print axioms OrderFour.Advance.Unseparated.move
+
 -- Pure
 #print axioms OrderFour.Pure.primitive
 #print axioms OrderFour.Pure.mem_flip
@@ -1079,11 +1123,13 @@ import OrderFour
 -- QuietLine
 #print axioms OrderFour.Advance.Quiet.occupation
 #print axioms OrderFour.Advance.compare_sign
+#print axioms OrderFour.Advance.rigid_on
 #print axioms OrderFour.Advance.Quiet.rigid
 
 -- QuietMove
-#print axioms OrderFour.Advance.Quiet.selected
-#print axioms OrderFour.Advance.Quiet.compatible
+#print axioms OrderFour.Advance.ConstantSupport.selected
+#print axioms OrderFour.Advance.ConstantSupport.compatible
+#print axioms OrderFour.Advance.ConstantSupport.move
 #print axioms OrderFour.Advance.Quiet.move
 
 -- RankSplit
@@ -1435,6 +1481,10 @@ import OrderFour
 #print axioms OrderFour.Advance.Witness.bigger
 #print axioms OrderFour.Advance.Witness.component
 #print axioms OrderFour.Advance.Witness.not_whole
+
+-- TwoExchanges
+#print axioms OrderFour.Advance.join_across
+#print axioms OrderFour.Advance.Corners.exchange
 
 -- TwoLevels
 #print axioms OrderFour.Advance.crossing
