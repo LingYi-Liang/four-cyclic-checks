@@ -87,6 +87,14 @@ The [direct direction proof](DIRECTION.md) replaces the paper's global projectio
 
 [Cut](OrderFour/Cut.lean) describes two fragments of a process read from opposite ends to the same binary change. [Matcher](OrderFour/Matcher.lean) turns each system of permutations into parent targets. The two fragments have one passing point in each half, and the passing cells at the change are exactly their Cartesian product. [BlockAtCut](OrderFour/BlockAtCut.lean) proves that any other passing point in the same row or column belongs to that change and uses the other half.
 
+### Finding legal moves
+
+[FlatPrefix](OrderFour/FlatPrefix.lean), [Band](OrderFour/Band.lean), [AdvanceLine](OrderFour/AdvanceLine.lean), [AdvanceRight](OrderFour/AdvanceRight.lean) and [ReverseLine](OrderFour/ReverseLine.lean) derive a line operation, its equal widths, all its output saturations and its reverse from the incoming saturated states, complementary prefixes and proportional binary signs. [RankSplit](OrderFour/RankSplit.lean) and [Preliminary](OrderFour/Preliminary.lean) construct a legal binary switch when two whole states occupy the same label.
+
+[BoundaryMove](OrderFour/BoundaryMove.lean) proves the local alternatives when just one odd coordinate remains. Under the stage hypotheses of [EdgeDepth](OrderFour/EdgeDepth.lean), a repeated whole label admits the preliminary split. In its absence, every state either skips a digit or occurs in a complete line of actual states. [LocalPeriod](OrderFour/LocalPeriod.lean), [LastTable](OrderFour/LastTable.lean), [LineSigns](OrderFour/LineSigns.lean), [ColumnDigit](OrderFour/ColumnDigit.lean), [RelativeSigns](OrderFour/RelativeSigns.lean), [DigitOrder](OrderFour/DigitOrder.lean) and [FinalAxis](OrderFour/FinalAxis.lean) derive this from a single differing row pair on the support. The argument propagates from that pair to every row of the support.
+
+When two coordinates remain, [ParityWeights](OrderFour/ParityWeights.lean) and [WholePattern](OrderFour/WholePattern.lean) give the Boolean pattern of whole waves under the group and uniqueness hypotheses. This is the classification preceding the case analysis. It does not yet establish legal advancement of every two-coordinate table.
+
 ### At full odd depth
 
 [Terminal](OrderFour/Terminal.lean) uses the binary cyclotomic bound to prove that a complete odd label supports at most two rows. [FinalPair](OrderFour/FinalPair.lean) finds the unique mate of every two-row rectangle in an actual saturated partition. [FinishSwitch](OrderFour/FinishSwitch.lean) proves that these pairs admit a binary change and [Close](OrderFour/Close.lean) applies the changes on disjoint supports. [LastGrid](OrderFour/LastGrid.lean) converts arrival at full odd depth into a completed program and recovers the common counts on both axes. The argument is valid at arbitrary allowed cardinalities.
@@ -121,7 +129,7 @@ lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 845 public theorem declarations across 171 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 907 public theorem declarations across 189 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 

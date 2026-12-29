@@ -2,6 +2,14 @@ import OrderFour
 
 /- Inspect the transitive axiom dependencies of every public theorem. -/
 
+-- AdvanceLine
+#print axioms OrderFour.Advance.Band.equal
+#print axioms OrderFour.Advance.Band.program
+
+-- AdvanceRight
+#print axioms OrderFour.Advance.Band.program_right
+#print axioms OrderFour.Advance.before_frozen
+
 -- Arithmetic
 #print axioms OrderFour.Contrast.tally_char
 #print axioms OrderFour.Contrast.mask_iff
@@ -52,6 +60,13 @@ import OrderFour
 #print axioms OrderFour.Balance.Complete.equalChildren
 #print axioms OrderFour.Balance.Complete.zero
 
+-- Band
+#print axioms OrderFour.Advance.Band.subset
+#print axioms OrderFour.Advance.Band.width
+#print axioms OrderFour.Advance.Band.rows
+#print axioms OrderFour.Advance.Band.ann
+#print axioms OrderFour.Advance.Band.next
+
 -- BelowSum
 #print axioms OrderFour.Small.Free.bound
 #print axioms OrderFour.Small.Free.hits
@@ -91,6 +106,11 @@ import OrderFour
 #print axioms OrderFour.Filtering.Sparse.column
 #print axioms OrderFour.Filtering.Sparse.row
 #print axioms OrderFour.Filtering.Sparse.follow
+
+-- BoundaryMove
+#print axioms OrderFour.Advance.Boundary.ann
+#print axioms OrderFour.Advance.Boundary.split
+#print axioms OrderFour.Advance.Boundary.move
 
 -- Branches
 #print axioms OrderFour.Small.deeper
@@ -171,6 +191,12 @@ import OrderFour
 #print axioms OrderFour.Rect.RankOne.compatible
 #print axioms OrderFour.Rect.two_colours
 #print axioms OrderFour.Rect.constant_colour
+
+-- ColumnDigit
+#print axioms OrderFour.Advance.accessible
+#print axioms OrderFour.Advance.from_mod
+#print axioms OrderFour.Advance.cast_residue
+#print axioms OrderFour.Advance.address
 
 -- CommonOrder
 #print axioms OrderFour.Small.Gap.no_drop
@@ -295,6 +321,12 @@ import OrderFour
 #print axioms OrderFour.History.Diagram.reverse_read
 #print axioms OrderFour.History.Diagram.schedule
 
+-- DigitOrder
+#print axioms OrderFour.Advance.residue
+#print axioms OrderFour.Advance.common_prefix
+#print axioms OrderFour.Advance.detects
+#print axioms OrderFour.Advance.single_order
+
 -- Digits
 #print axioms OrderFour.Digits.split_letter
 #print axioms OrderFour.Digits.hit_ne
@@ -341,6 +373,15 @@ import OrderFour
 #print axioms OrderFour.Filtering.binary_colour
 #print axioms OrderFour.Filtering.Gate.test
 #print axioms OrderFour.Filtering.Passes.separates
+
+-- EdgeDepth
+#print axioms OrderFour.Advance.Boundary.div
+#print axioms OrderFour.Advance.Boundary.parent
+#print axioms OrderFour.Advance.Boundary.rel
+#print axioms OrderFour.Advance.Boundary.same_col
+#print axioms OrderFour.Advance.Boundary.address
+#print axioms OrderFour.Advance.Boundary.signs
+#print axioms OrderFour.Advance.Boundary.odd_label
 
 -- EndBatches
 #print axioms OrderFour.Terminal.split_inputs
@@ -389,6 +430,11 @@ import OrderFour
 #print axioms OrderFour.History.Line.match
 #print axioms OrderFour.History.Line.run
 
+-- FinalAxis
+#print axioms OrderFour.Advance.equal_address
+#print axioms OrderFour.Advance.Boundary.unique
+#print axioms OrderFour.Advance.Boundary.choose
+
 -- FinalPair
 #print axioms OrderFour.Terminal.LastStage.cap
 #print axioms OrderFour.Terminal.LastStage.whole
@@ -410,6 +456,12 @@ import OrderFour
 #print axioms OrderFour.Selections.Primes_bounds
 #print axioms OrderFour.Selections.from_openings
 #print axioms OrderFour.Selections.openings_agree
+
+-- FlatPrefix
+#print axioms OrderFour.Advance.same_from_digits
+#print axioms OrderFour.Advance.horiz_cancel
+#print axioms OrderFour.Advance.on_label
+#print axioms OrderFour.Advance.rank_iff
 
 -- ForcedHalves
 #print axioms OrderFour.Selections.Trials.half_exact
@@ -538,6 +590,11 @@ import OrderFour
 #print axioms OrderFour.Terminal.replace_all
 #print axioms OrderFour.Terminal.LastStage.complete
 
+-- LastTable
+#print axioms OrderFour.Advance.LastTable.only
+#print axioms OrderFour.Advance.LastTable.forced
+#print axioms OrderFour.Advance.LastTable.propagate
+
 -- Ledger
 #print axioms OrderFour.Changes.Alternates.sum
 #print axioms OrderFour.Changes.along
@@ -549,6 +606,17 @@ import OrderFour
 #print axioms OrderFour.Line.lift_at
 #print axioms OrderFour.Line.of_common
 #print axioms OrderFour.Line.periodic
+
+-- LineSigns
+#print axioms OrderFour.Advance.via_third
+#print axioms OrderFour.Advance.LastTable.same_support
+#print axioms OrderFour.Advance.LastTable.same_sign
+
+-- LocalPeriod
+#print axioms OrderFour.Advance.prime_periodic
+#print axioms OrderFour.Advance.local_step
+#print axioms OrderFour.Advance.sign_square
+#print axioms OrderFour.Advance.weight_abs
 
 -- LocalProjection
 #print axioms OrderFour.Direct.transpose_act
@@ -740,6 +808,13 @@ import OrderFour
 #print axioms OrderFour.Paper.recorded
 #print axioms OrderFour.Paper.conditional
 
+-- ParityWeights
+#print axioms OrderFour.Advance.colour_mod_two
+#print axioms OrderFour.Advance.weight_mod_two
+#print axioms OrderFour.Advance.width_even
+#print axioms OrderFour.Advance.width_odd
+#print axioms OrderFour.Advance.compression
+
 -- Partitions
 #print axioms OrderFour.Rect.Pairing.reverse
 #print axioms OrderFour.Rect.Pairing.character
@@ -807,6 +882,11 @@ import OrderFour
 #print axioms OrderFour.Rect.sign_on_grid
 #print axioms OrderFour.Rect.Saturated.odd_full
 
+-- Preliminary
+#print axioms OrderFour.Advance.preliminary
+#print axioms OrderFour.Advance.complete_label
+#print axioms OrderFour.Advance.preliminary_program
+
 -- ProductPaths
 #print axioms OrderFour.Histories.Path.number
 #print axioms OrderFour.Histories.Path.lookback
@@ -835,6 +915,11 @@ import OrderFour
 -- Quarter
 #print axioms OrderFour.Quarter.integralQuarter
 #print axioms OrderFour.Quarter.balance
+
+-- RankSplit
+#print axioms OrderFour.Advance.cross
+#print axioms OrderFour.Advance.join_rank
+#print axioms OrderFour.Advance.divide_rows
 
 -- RawBinary
 #print axioms OrderFour.History.Preserves.split
@@ -888,6 +973,11 @@ import OrderFour
 #print axioms OrderFour.Pure.tile_zero
 #print axioms OrderFour.Pure.vanish
 
+-- RelativeSigns
+#print axioms OrderFour.Advance.vertical_cross
+#print axioms OrderFour.Advance.LastTable.relative
+#print axioms OrderFour.Advance.LastTable.group_line
+
 -- ResidualCycle
 #print axioms OrderFour.Small.Complete.mono
 #print axioms OrderFour.Small.under_twice
@@ -913,6 +1003,11 @@ import OrderFour
 #print axioms OrderFour.Selections.Sheet.flagR
 #print axioms OrderFour.Selections.skip_back
 #print axioms OrderFour.Selections.Sheet.open_all
+
+-- ReverseLine
+#print axioms OrderFour.Advance.Band.transit
+#print axioms OrderFour.Advance.skipped
+#print axioms OrderFour.Advance.unique_child
 
 -- Roots
 #print axioms OrderFour.Roots.Rules.center
@@ -1160,6 +1255,9 @@ import OrderFour
 
 -- Weights
 #print axioms OrderFour.Contrast.weighted
+
+-- WholePattern
+#print axioms OrderFour.Advance.pattern
 
 -- Width
 #print axioms OrderFour.History.width_swap
