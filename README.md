@@ -36,15 +36,27 @@ The comparison of two complete readings is derived from the hypotheses of Sectio
 
 The inputs `Process.row` and `Process.col` use intersections of the two objects' selected positions. The two comparisons needed by `Marked` now follow inside the proof. They are no longer fields in `Process`.
 
+### From common filters to both conclusions
+
+Start at [FromFilters](OrderFour/FromFilters.lean). The implications `Selections.FilterConstruction.finite` and `Selections.FilterConstruction.real` run through [Assembly](OrderFour/Assembly.lean). The intermediate assertion `Construction` asks for a process with initial counts and local stopping models. The newer reduction **derives** those data from two families of filters.
+
+- [Trials](OrderFour/Trials.lean) and [ForcedHalves](OrderFour/ForcedHalves.lean) use the two filtered Gram equations to get one passing object per physical half, valid two-tree selections in each half, and the population size.
+- [Sheets](OrderFour/Sheets.lean), [Lookback](OrderFour/Lookback.lean) and [Reverse](OrderFour/Reverse.lean) use the initial paths in reverse to deduce simultaneous skipping. The reverse path calculation uses only the two valid halves. It does not require the simultaneous-skip conclusion.
+- [Pool](OrderFour/Pool.lean), [Pairing](OrderFour/Pairing.lean) and [Double](OrderFour/Double.lean) combine the conditional counts from the two halves and establish the target multiplicities.
+- [Mutual](OrderFour/Mutual.lean), [SeparateRoots](OrderFour/SeparateRoots.lean), [NoSplit](OrderFour/NoSplit.lean) and [Obstruction](OrderFour/Obstruction.lean) prove the common-step and nonuniformity arguments for a high stop. [Continue](OrderFour/Continue.lean) and [Extension](OrderFour/Extension.lean) prove termination, including the case when one axis is exhausted.
+- [Opening](OrderFour/Opening.lean), [StopsFromPaths](OrderFour/StopsFromPaths.lean) and [FirstCuts](OrderFour/FirstCuts.lean) turn the first-split paths into the extended stopping partitions and force a constant binary type. The atom sizes and parity follow within the proof.
+
+[SameType](OrderFour/SameType.lean) and [Hybrid](OrderFour/Hybrid.lean) prove the comparison for one side of Lemma 6.2. When types coincide, any two passing paths under common targets meet, so the valid selections can be spliced along the type. Two-tree uniqueness then gives equality of the selected positions on the low part.
+
 ### Current boundary of the formal proof
 
-[Assembly](OrderFour/Assembly.lean) packages the remaining input as `Construction`. Given this input, `Construction.finite` proves the full finite conclusion and `Construction.real` proves the stated real-line tiling. These are **conditional theorems**. The open task is to produce a `Process` from every allowed spectral pair of size at least six. It includes the following obligations.
+The general theorem is **conditional** on `Selections.FilterConstruction`. The remaining task is to construct `Selections.Filters` for every spectral pair of size at least six in the paper's range. These are the precise missing inputs.
 
-- Reach the required partitions for both sign matrices. Local table identities and a recovery rule have been proved, but an exhaustive choice of the next operations in all cases of Appendices B–E is still required.
-- Prove the compatibility of the past filters at every restoration, derive the projection and reduction data of Sections 5–6, and show that the two runs retain the same supports.
-- Construct the stopping models, conditional histories and their local data from those operations. Neither the root-count theorem nor the product examples instantiate these data for a general spectral pair.
+1. Construct the two sign-matrix processes. The table identities, the area and neighbour arguments and some recovery rules have been proved. The exhaustive existence proof covering Appendices B–E has not been formalized.
+2. Supply valid runs of the local filtering relation under every target, in both orientations, with a common surviving support for the two signs. This involves history consistency at restorations and connecting the projections in Sections 5–6 to the actual processes.
+3. Derive the common masks, the initial `Walk` paths and the reversed depth inequalities `Overlap` from these processes.
 
-The open integer target and this structured construction are **alternative** routes. Neither has been assumed as a Lean axiom.
+The integer target and this construction are alternative routes to the same conclusions. Neither is asserted as an axiom. A successful build of the implications does not certify their antecedents.
 
 ## Reproduce the checks
 
@@ -58,7 +70,7 @@ lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 399 public theorem declarations across 71 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 478 public theorem declarations across 91 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 
@@ -84,6 +96,6 @@ All links below point to source files. The declarations are in the `OrderFour` n
 - `Atoms.Model.present` describes a single orientation. Each low stop has an odd number of rows of low bit zero. In each high stop the low bit is fixed or the two marginals prevent further reading and every remaining target produces two outputs with equal low bit. `Uniform.Paired` records the common multiplicity and the two disjoint output sets. `Atoms.oneType` combines the model and its transpose.
 - Positions in `Digits` start at zero. `Tiling.crt` takes coprimality proofs for the three factors. In `Tiling.common` the sets `S`, `T` and `U` are already the reflected positions inferred from the spectrum. The complement is defined before the partner `X` is quantified.
 
-The derivation of these inputs from spectral orthogonality remains in the paper. In particular, the construction in Appendices A–E, the filtering of the matrices, and the construction of the projections remain outside the formalization. The Lean statements make no claim about the unrestricted one-dimensional Fuglede conjecture.
+The open inputs to the conditional theorem are listed above. The Lean statements make no claim about the unrestricted one-dimensional Fuglede conjecture.
 
 OpenAI Codex assisted with the mathematical arguments, implementation and checks. The code is released under the [MIT license](LICENSE).
