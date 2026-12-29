@@ -2,7 +2,7 @@
 
 Supplementary Lean 4 proofs for Jiahui Liang, *Common tiling complements for spectra of size 2 modulo 4 in cyclic groups of order $4p^a q^b$* ([Zenodo preprint](https://doi.org/10.5281/zenodo.25732070), 2026).
 
-The paper considers distinct odd primes $p,q$, positive exponents $a,b$, and a fixed spectrum $Y$ with $|Y| \equiv 2 \pmod 4$. It constructs one tiling complement for **every** spectral partner of $Y$. The Lean development proves the reduction from the first-difference property to every conclusion of Theorem 1.1 and the periodic-spectrum consequence. **The general first-difference property remains open in this formalization.** The original supplementary files cited in the paper remain available at [v1.0.0](https://github.com/LingYi-Liang/four-cyclic-checks/tree/v1.0.0).
+The paper considers distinct odd primes $p,q$, positive exponents $a,b$, and a fixed spectrum $Y$ with $|Y| \equiv 2 \pmod 4$. It constructs one tiling complement for **every** spectral partner of $Y$. **Lean verifies all conclusions for $m<2q$.** The proof for arbitrary $m$ in the stated congruence class still has an explicit construction hypothesis. The original supplementary files cited in the paper remain available at [v1.0.0](https://github.com/LingYi-Liang/four-cyclic-checks/tree/v1.0.0).
 
 ### Correction to the original checks
 
@@ -18,6 +18,8 @@ The current [Atoms](OrderFour/Atoms.lean) uses coordinate streams. Finite digits
 4. [Harmonic](OrderFour/Harmonic.lean), [Window](OrderFour/Window.lean), [Periodic](OrderFour/Periodic.lean) and [Fibre](OrderFour/Fibre.lean) derive the finite spectral pairs on almost all fibres by Parseval, interval integration and the square Gram identity. [Lift](OrderFour/Lift.lean) proves `OrderFour.Line.of_common` for any finite common complement, then specializes to `OrderFour.Line.periodic` under the same finite hypothesis. Orthogonality of the prescribed frequencies suffices, so the argument applies in particular to a spectrum. The base interval is open on the left and shifted below the bounded set to use nonnegative fibre indices.
 
 ## An unconditional range
+
+For $m=|Y|<2q$, start at [BelowTwice](OrderFour/BelowTwice.lean). The endpoints are `OrderFour.Small.below_twice`, `OrderFour.Small.below_twice_common` and `OrderFour.Small.below_twice_periodic`. The [proof guide](RANGE.md) explains the character cycles, the cardinality obstruction, the two order comparisons and the ternary case. This proof does not use the rectangle construction. The comparison of overlapping cycles needs the strict upper bound.
 
 [BelowSum](OrderFour/BelowSum.lean) gives **all finite conclusions, the common complement and the periodic-spectrum consequence** for $m<p+q$ with arbitrary positive exponents. The declarations `OrderFour.Small.below_sum`, `OrderFour.Small.below_sum_common` and `OrderFour.Small.below_sum_periodic` do not depend on the construction hypothesis.
 
@@ -102,7 +104,7 @@ lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 739 public theorem declarations across 148 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 787 public theorem declarations across 158 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 
@@ -128,6 +130,6 @@ All links below point to source files. The declarations are in the `OrderFour` n
 - `Atoms.Model.present` describes a single orientation. Each low stop has an odd number of rows of low bit zero. In each high stop the low bit is fixed or the two marginals prevent further reading and every remaining target produces two outputs with equal low bit. `Uniform.Paired` records the common multiplicity and the two disjoint output sets. `Atoms.oneType` combines the model and its transpose.
 - Positions in `Digits` start at zero. `Tiling.crt` takes coprimality proofs for the three factors. In `Tiling.common` the sets `S`, `T` and `U` are already the reflected positions inferred from the spectrum. The complement is defined before the partner `X` is quantified.
 
-The open inputs to the conditional theorem are listed above. The Lean statements make no claim about the unrestricted one-dimensional Fuglede conjecture.
+The construction for the remaining range is open in this formalization. The Lean statements make no claim about the unrestricted one-dimensional Fuglede conjecture.
 
 OpenAI Codex assisted with the mathematical arguments, implementation and checks. The code is released under the [MIT license](LICENSE).

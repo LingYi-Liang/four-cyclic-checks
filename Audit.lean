@@ -60,6 +60,11 @@ import OrderFour
 #print axioms OrderFour.Small.below_sum_common
 #print axioms OrderFour.Small.below_sum_periodic
 
+-- BelowTwice
+#print axioms OrderFour.Small.below_twice
+#print axioms OrderFour.Small.below_twice_common
+#print axioms OrderFour.Small.below_twice_periodic
+
 -- BinaryPanel
 #print axioms OrderFour.Changes.binary_fibre
 #print axioms OrderFour.Changes.Switch.split_eq
@@ -147,6 +152,12 @@ import OrderFour
 #print axioms OrderFour.Filtering.final_kernel
 #print axioms OrderFour.Filtering.Run.orthogonal
 
+-- ColourCapacity
+#print axioms OrderFour.Small.Gap.same_p
+#print axioms OrderFour.Small.Gap.p_nonzero
+#print axioms OrderFour.Small.Gap.physical_digit
+#print axioms OrderFour.Small.Gap.colour_bound
+
 -- Colours
 #print axioms OrderFour.Rect.colour_val
 #print axioms OrderFour.Rect.colour_low
@@ -154,6 +165,10 @@ import OrderFour
 #print axioms OrderFour.Rect.RankOne.compatible
 #print axioms OrderFour.Rect.two_colours
 #print axioms OrderFour.Rect.constant_colour
+
+-- CommonOrder
+#print axioms OrderFour.Small.Gap.no_drop
+#print axioms OrderFour.Small.Gap.p_height
 
 -- CompleteAxis
 #print axioms OrderFour.Small.Full.bound
@@ -245,6 +260,10 @@ import OrderFour
 #print axioms OrderFour.Small.bin_even
 #print axioms OrderFour.Small.no_cycle
 
+-- CycleSet
+#print axioms OrderFour.Small.Cycle.extract
+#print axioms OrderFour.Small.through
+
 -- Cylinder
 #print axioms OrderFour.Selections.conflict
 #print axioms OrderFour.Selections.parents_card
@@ -275,6 +294,11 @@ import OrderFour
 -- DirectMask
 #print axioms OrderFour.Direct.Cover.readout
 #print axioms OrderFour.Direct.same_type
+
+-- Divisible
+#print axioms OrderFour.Small.colour_bound
+#print axioms OrderFour.Small.divisible_hits
+#print axioms OrderFour.Small.divisible
 
 -- Double
 #print axioms OrderFour.Selections.Two.swap
@@ -367,6 +391,17 @@ import OrderFour
 #print axioms OrderFour.Small.later
 #print axioms OrderFour.Small.Full.forced
 
+-- Gap
+#print axioms OrderFour.Small.colour_collision
+#print axioms OrderFour.Small.Plain.odd
+#print axioms OrderFour.Small.Gap.swap
+#print axioms OrderFour.Small.Gap.letters
+#print axioms OrderFour.Small.Gap.has
+#print axioms OrderFour.Small.Gap.dp
+#print axioms OrderFour.Small.Gap.dq
+#print axioms OrderFour.Small.Gap.long
+#print axioms OrderFour.Small.Gap.both
+
 -- Geometry
 #print axioms OrderFour.Rect.two_neighbours
 
@@ -402,6 +437,16 @@ import OrderFour
 #print axioms OrderFour.Line.coeff_integral
 #print axioms OrderFour.Line.uniqueness
 #print axioms OrderFour.Line.recover_constant
+
+-- Heights
+#print axioms OrderFour.Small.depth
+#print axioms OrderFour.Small.acts
+#print axioms OrderFour.Small.transfer_zero
+#print axioms OrderFour.Small.drop_step
+#print axioms OrderFour.Small.not_killed
+#print axioms OrderFour.Small.killed
+#print axioms OrderFour.Small.same_height
+#print axioms OrderFour.Small.intersect_cycle
 
 -- Histories
 #print axioms OrderFour.Histories.digits_cons
@@ -552,6 +597,9 @@ import OrderFour
 #print axioms OrderFour.Changes.nested
 #print axioms OrderFour.Changes.Switch.unique
 
+-- NoGap
+#print axioms OrderFour.Small.Gap.impossible
+
 -- NoSplit
 #print axioms OrderFour.Selections.Mutual.label_constant
 #print axioms OrderFour.Selections.Mutual.common_or_fixed
@@ -602,6 +650,19 @@ import OrderFour
 #print axioms OrderFour.Tables.Square.all
 #print axioms OrderFour.Tables.signed_additive
 #print axioms OrderFour.Tables.signed_classification
+
+-- OverlapCycles
+#print axioms OrderFour.Small.phase_iff
+#print axioms OrderFour.Small.RingSet.constant
+#print axioms OrderFour.Small.RingSet.separate
+#print axioms OrderFour.Small.Gap.cq
+#print axioms OrderFour.Small.Gap.cp
+#print axioms OrderFour.Small.Gap.pdvd
+#print axioms OrderFour.Small.Gap.qdvd
+#print axioms OrderFour.Small.Gap.q_height
+#print axioms OrderFour.Small.Gap.apart
+#print axioms OrderFour.Small.Gap.max_four
+#print axioms OrderFour.Small.Gap.three
 
 -- Packets
 #print axioms OrderFour.History.read_flip
@@ -760,6 +821,13 @@ import OrderFour
 #print axioms OrderFour.Pure.total_zero
 #print axioms OrderFour.Pure.tile_zero
 #print axioms OrderFour.Pure.vanish
+
+-- ResidualCycle
+#print axioms OrderFour.Small.Complete.mono
+#print axioms OrderFour.Small.under_twice
+#print axioms OrderFour.Small.odd_period
+#print axioms OrderFour.Small.pure_divides
+#print axioms OrderFour.Small.no_residual
 
 -- Residues
 #print axioms OrderFour.Small.at_nat

@@ -5,6 +5,7 @@ import OrderFour.Atoms
 import OrderFour.AxisOnly
 import OrderFour.Balance
 import OrderFour.BelowSum
+import OrderFour.BelowTwice
 import OrderFour.BinaryPanel
 import OrderFour.BlockAtCut
 import OrderFour.BlockCommute
@@ -17,7 +18,9 @@ import OrderFour.Character
 import OrderFour.Children
 import OrderFour.Choice
 import OrderFour.Circuit
+import OrderFour.ColourCapacity
 import OrderFour.Colours
+import OrderFour.CommonOrder
 import OrderFour.CompleteAxis
 import OrderFour.CompletePaths
 import OrderFour.Completion
@@ -30,11 +33,13 @@ import OrderFour.CoverFromChanges
 import OrderFour.CrossingExample
 import OrderFour.Cut
 import OrderFour.Cycles
+import OrderFour.CycleSet
 import OrderFour.Cylinder
 import OrderFour.Deformation
 import OrderFour.Digits
 import OrderFour.Direction
 import OrderFour.DirectMask
+import OrderFour.Divisible
 import OrderFour.Double
 import OrderFour.DualMask
 import OrderFour.Edge
@@ -49,11 +54,13 @@ import OrderFour.FirstCuts
 import OrderFour.ForcedHalves
 import OrderFour.FromFilters
 import OrderFour.FullDigit
+import OrderFour.Gap
 import OrderFour.Geometry
 import OrderFour.Grid
 import OrderFour.Halves
 import OrderFour.Halving
 import OrderFour.Harmonic
+import OrderFour.Heights
 import OrderFour.Histories
 import OrderFour.Horizontal
 import OrderFour.Hybrid
@@ -74,6 +81,7 @@ import OrderFour.Mutual
 import OrderFour.NativeMatrix
 import OrderFour.Neighbours
 import OrderFour.Nested
+import OrderFour.NoGap
 import OrderFour.NoSplit
 import OrderFour.Obstruction
 import OrderFour.OddRing
@@ -81,6 +89,7 @@ import OrderFour.OmitAxis
 import OrderFour.OneAxis
 import OrderFour.Opening
 import OrderFour.Orbit
+import OrderFour.OverlapCycles
 import OrderFour.Packets
 import OrderFour.Pairing
 import OrderFour.Panel
@@ -104,6 +113,7 @@ import OrderFour.Realize
 import OrderFour.Recovery
 import OrderFour.ReducedKernel
 import OrderFour.Reflection
+import OrderFour.ResidualCycle
 import OrderFour.Residues
 import OrderFour.Restore
 import OrderFour.Reverse
