@@ -17,6 +17,12 @@ The current [Atoms](OrderFour/Atoms.lean) uses coordinate streams. Finite digits
 3. [Reflection](OrderFour/Reflection.lean) uses an alternative argument for the mirror conclusion. A zero digit in the complement makes its reduced polynomial too short to vanish at that order. The tiling identity forces the partner to vanish there. [Endpoint](OrderFour/Endpoint.lean) assembles the conclusions in `FirstDifference.result` and gives the uniform quantifier order in `FirstDifference.common`. Both take `FirstDifference h a b` as an explicit hypothesis.
 4. [Harmonic](OrderFour/Harmonic.lean), [Window](OrderFour/Window.lean), [Periodic](OrderFour/Periodic.lean) and [Fibre](OrderFour/Fibre.lean) derive the finite spectral pairs on almost all fibres by Parseval, interval integration and the square Gram identity. [Lift](OrderFour/Lift.lean) proves `OrderFour.Line.of_common` for any finite common complement, then specializes to `OrderFour.Line.periodic` under the same finite hypothesis. Orthogonality of the prescribed frequencies suffices, so the argument applies in particular to a spectrum. The base interval is open on the left and shifted below the bounded set to use nonnegative fibre indices.
 
+## An unconditional range
+
+[Small](OrderFour/Small.lean) gives the full finite conclusions, the uniform complement and the real-line consequence for $m<q$ with arbitrary positive exponents. The declarations `OrderFour.Small.pair`, `OrderFour.Small.common` and `OrderFour.Small.periodic` do not depend on the construction hypothesis.
+
+[SignedProjection](OrderFour/SignedProjection.lean) and [OmitAxis](OrderFour/OmitAxis.lean) prove that a character zero either gives the binary zero or forces all branches at a relevant odd digit to occur under one parent. [Residues](OrderFour/Residues.lean), [Branches](OrderFour/Branches.lean) and [FullDigit](OrderFour/FullDigit.lean) show when a full digit must give a pure zero. [Thin](OrderFour/Thin.lean) bounds the cardinality by encoding a point by its four-valued coordinate and the appropriate reflected digits. These arguments also give a structural criterion independent of the size bound.
+
 ## The open finite implication
 
 [Character](OrderFour/Character.lean) and [Components](OrderFour/Components.lean) pass from a pure-component character zero to the corresponding first differing digit. They also prove **all finite conclusions unconditionally for cardinality two** (`size_two`, with arbitrary exponents). [AxisOnly](OrderFour/AxisOnly.lean) and [Mixed](OrderFour/Mixed.lean) remove components constant up to a phase and eliminate every single-axis difference. There are two ways into the remaining proof.
@@ -94,7 +100,7 @@ lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 692 public theorem declarations across 137 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 726 public theorem declarations across 145 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 

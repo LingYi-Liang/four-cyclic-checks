@@ -8,6 +8,7 @@ import OrderFour.BinaryPanel
 import OrderFour.BlockAtCut
 import OrderFour.BlockCommute
 import OrderFour.Blocks
+import OrderFour.Branches
 import OrderFour.Bridge
 import OrderFour.Capacity
 import OrderFour.Certification
@@ -16,6 +17,7 @@ import OrderFour.Children
 import OrderFour.Choice
 import OrderFour.Circuit
 import OrderFour.Colours
+import OrderFour.CompleteAxis
 import OrderFour.CompletePaths
 import OrderFour.Completion
 import OrderFour.Components
@@ -44,6 +46,7 @@ import OrderFour.FirstChange
 import OrderFour.FirstCuts
 import OrderFour.ForcedHalves
 import OrderFour.FromFilters
+import OrderFour.FullDigit
 import OrderFour.Geometry
 import OrderFour.Grid
 import OrderFour.Halves
@@ -72,6 +75,7 @@ import OrderFour.Nested
 import OrderFour.NoSplit
 import OrderFour.Obstruction
 import OrderFour.OddRing
+import OrderFour.OmitAxis
 import OrderFour.OneAxis
 import OrderFour.Opening
 import OrderFour.Orbit
@@ -98,6 +102,7 @@ import OrderFour.Realize
 import OrderFour.Recovery
 import OrderFour.ReducedKernel
 import OrderFour.Reflection
+import OrderFour.Residues
 import OrderFour.Restore
 import OrderFour.Reverse
 import OrderFour.Roots
@@ -110,8 +115,10 @@ import OrderFour.SeparateRoots
 import OrderFour.Shears
 import OrderFour.Sheets
 import OrderFour.SignedCover
+import OrderFour.SignedProjection
 import OrderFour.Single
 import OrderFour.SliceCompare
+import OrderFour.Small
 import OrderFour.Spectral
 import OrderFour.Stops
 import OrderFour.StopsFromPaths
@@ -120,6 +127,7 @@ import OrderFour.Successive
 import OrderFour.Switch
 import OrderFour.Synchronized
 import OrderFour.Targets
+import OrderFour.Thin
 import OrderFour.Tiling
 import OrderFour.Track
 import OrderFour.TrackLine

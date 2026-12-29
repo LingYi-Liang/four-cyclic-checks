@@ -79,6 +79,11 @@ import OrderFour
 #print axioms OrderFour.Filtering.Sparse.row
 #print axioms OrderFour.Filtering.Sparse.follow
 
+-- Branches
+#print axioms OrderFour.Small.deeper
+#print axioms OrderFour.Small.sum_children
+#print axioms OrderFour.Small.grow
+
 -- Bridge
 #print axioms OrderFour.Bridge.Reduced.exchange
 #print axioms OrderFour.Bridge.Reduced.read
@@ -141,6 +146,13 @@ import OrderFour
 #print axioms OrderFour.Rect.RankOne.compatible
 #print axioms OrderFour.Rect.two_colours
 #print axioms OrderFour.Rect.constant_colour
+
+-- CompleteAxis
+#print axioms OrderFour.Small.Full.bound
+#print axioms OrderFour.Small.Complete.zero
+#print axioms OrderFour.Small.from_orbit
+#print axioms OrderFour.Small.step_order
+#print axioms OrderFour.Small.projected
 
 -- CompletePaths
 #print axioms OrderFour.Selections.trace_length
@@ -336,6 +348,11 @@ import OrderFour
 #print axioms OrderFour.Selections.FilterConstruction.produce
 #print axioms OrderFour.Selections.FilterConstruction.finite
 #print axioms OrderFour.Selections.FilterConstruction.real
+
+-- FullDigit
+#print axioms OrderFour.Small.earlier
+#print axioms OrderFour.Small.later
+#print axioms OrderFour.Small.Full.forced
 
 -- Geometry
 #print axioms OrderFour.Rect.two_neighbours
@@ -544,6 +561,12 @@ import OrderFour
 #print axioms OrderFour.Reduction.entry_same
 #print axioms OrderFour.Reduction.entry_ne
 
+-- OmitAxis
+#print axioms OrderFour.Small.per_p
+#print axioms OrderFour.Small.axis_alternative
+#print axioms OrderFour.Small.unsigned
+#print axioms OrderFour.Small.from_period
+
 -- OneAxis
 #print axioms OrderFour.Selections.Plan.selfPass
 #print axioms OrderFour.Selections.pass_set
@@ -725,6 +748,12 @@ import OrderFour
 #print axioms OrderFour.Pure.tile_zero
 #print axioms OrderFour.Pure.vanish
 
+-- Residues
+#print axioms OrderFour.Small.at_nat
+#print axioms OrderFour.Small.count_zero
+#print axioms OrderFour.Small.periodic_count
+#print axioms OrderFour.Small.uniform
+
 -- Restore
 #print axioms OrderFour.Tables.Diagonal.corners
 #print axioms OrderFour.Tables.Diagonal.halves
@@ -806,6 +835,14 @@ import OrderFour
 #print axioms OrderFour.Direct.Cover.colsZero
 #print axioms OrderFour.Direct.Cover.direction
 
+-- SignedProjection
+#print axioms OrderFour.Small.tally_local
+#print axioms OrderFour.Small.unless_binary
+#print axioms OrderFour.Small.witness
+#print axioms OrderFour.Small.see
+#print axioms OrderFour.Small.vanishing_step
+#print axioms OrderFour.Small.omit_axis
+
 -- Single
 #print axioms OrderFour.Selections.Single.two
 #print axioms OrderFour.Selections.Single.half
@@ -818,6 +855,13 @@ import OrderFour
 #print axioms OrderFour.Selections.AxisTests.card
 #print axioms OrderFour.Selections.AxisTests.valid
 #print axioms OrderFour.Selections.AxisTests.compare
+
+-- Small
+#print axioms OrderFour.Small.Thin.hits
+#print axioms OrderFour.Small.results
+#print axioms OrderFour.Small.pair
+#print axioms OrderFour.Small.common
+#print axioms OrderFour.Small.periodic
 
 -- Spectral
 #print axioms OrderFour.Spectral.symm
@@ -863,6 +907,12 @@ import OrderFour
 #print axioms OrderFour.Histories.Support.compatible
 #print axioms OrderFour.Histories.Readings.common
 #print axioms OrderFour.Histories.Readings.meet
+
+-- Thin
+#print axioms OrderFour.Small.of_card
+#print axioms OrderFour.Small.erase_binary
+#print axioms OrderFour.Small.Thin.bound
+#print axioms OrderFour.Small.squeeze
 
 -- Tiling
 #print axioms OrderFour.Tiling.coverage
