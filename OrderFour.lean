@@ -18,6 +18,7 @@ import OrderFour.Character
 import OrderFour.Children
 import OrderFour.Choice
 import OrderFour.Circuit
+import OrderFour.Close
 import OrderFour.ColourCapacity
 import OrderFour.Colours
 import OrderFour.CommonOrder
@@ -43,12 +44,15 @@ import OrderFour.Divisible
 import OrderFour.Double
 import OrderFour.DualMask
 import OrderFour.Edge
+import OrderFour.EndBatches
 import OrderFour.Endpoint
 import OrderFour.Extension
 import OrderFour.Fibre
 import OrderFour.FilterBinary
 import OrderFour.FilterKernel
 import OrderFour.FilterLine
+import OrderFour.FinalPair
+import OrderFour.FinishSwitch
 import OrderFour.FirstChange
 import OrderFour.FirstCuts
 import OrderFour.ForcedHalves
@@ -67,6 +71,7 @@ import OrderFour.Hybrid
 import OrderFour.Intersection
 import OrderFour.Join
 import OrderFour.LastGate
+import OrderFour.LastGrid
 import OrderFour.Ledger
 import OrderFour.Lift
 import OrderFour.LocalProjection
@@ -140,6 +145,7 @@ import OrderFour.Successive
 import OrderFour.Switch
 import OrderFour.Synchronized
 import OrderFour.Targets
+import OrderFour.Terminal
 import OrderFour.Thin
 import OrderFour.Tiling
 import OrderFour.Track

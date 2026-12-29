@@ -152,6 +152,12 @@ import OrderFour
 #print axioms OrderFour.Filtering.final_kernel
 #print axioms OrderFour.Filtering.Run.orthogonal
 
+-- Close
+#print axioms OrderFour.Terminal.Closed.rest
+#print axioms OrderFour.Terminal.LastStage.remove
+#print axioms OrderFour.Terminal.LastStage.close
+#print axioms OrderFour.Terminal.LastStage.finish
+
 -- ColourCapacity
 #print axioms OrderFour.Small.Gap.same_p
 #print axioms OrderFour.Small.Gap.p_nonzero
@@ -326,6 +332,13 @@ import OrderFour
 #print axioms OrderFour.Filtering.Gate.test
 #print axioms OrderFour.Filtering.Passes.separates
 
+-- EndBatches
+#print axioms OrderFour.Terminal.split_inputs
+#print axioms OrderFour.Terminal.as_batch
+#print axioms OrderFour.Terminal.sum_program
+#print axioms OrderFour.Terminal.Closes.union
+#print axioms OrderFour.Terminal.LastStage.one
+
 -- Endpoint
 #print axioms OrderFour.Hits.dvd
 #print axioms OrderFour.Hits.inclusions
@@ -363,6 +376,19 @@ import OrderFour
 #print axioms OrderFour.History.Line.tracked
 #print axioms OrderFour.History.Line.match
 #print axioms OrderFour.History.Line.run
+
+-- FinalPair
+#print axioms OrderFour.Terminal.LastStage.cap
+#print axioms OrderFour.Terminal.LastStage.whole
+#print axioms OrderFour.Terminal.LastStage.matching
+#print axioms OrderFour.Terminal.LastStage.mate
+#print axioms OrderFour.Terminal.LastStage.unique
+#print axioms OrderFour.Terminal.LastStage.no_third
+
+-- FinishSwitch
+#print axioms OrderFour.Terminal.halves
+#print axioms OrderFour.Terminal.single_row
+#print axioms OrderFour.Terminal.LastStage.pair
 
 -- FirstChange
 #print axioms OrderFour.History.Stops.together
@@ -494,6 +520,11 @@ import OrderFour
 #print axioms OrderFour.Selections.Last.overlap
 #print axioms OrderFour.Selections.Oriented.combine
 #print axioms OrderFour.Selections.Twin.filters
+
+-- LastGrid
+#print axioms OrderFour.Terminal.LastStage.total
+#print axioms OrderFour.Terminal.replace_all
+#print axioms OrderFour.Terminal.LastStage.complete
 
 -- Ledger
 #print axioms OrderFour.Changes.Alternates.sum
@@ -994,6 +1025,13 @@ import OrderFour
 #print axioms OrderFour.Histories.Support.compatible
 #print axioms OrderFour.Histories.Readings.common
 #print axioms OrderFour.Histories.Readings.meet
+
+-- Terminal
+#print axioms OrderFour.Terminal.together
+#print axioms OrderFour.Terminal.binary_order
+#print axioms OrderFour.Terminal.Together.cap
+#print axioms OrderFour.Terminal.Together.join
+#print axioms OrderFour.Terminal.Together.fixed
 
 -- Thin
 #print axioms OrderFour.Small.of_card

@@ -78,6 +78,10 @@ The [direct direction proof](DIRECTION.md) replaces the paper's global projectio
 
 [Cut](OrderFour/Cut.lean) describes two fragments of a process read from opposite ends to the same binary change. [Matcher](OrderFour/Matcher.lean) turns each system of permutations into parent targets. The two fragments have one passing point in each half, and the passing cells at the change are exactly their Cartesian product. [BlockAtCut](OrderFour/BlockAtCut.lean) proves that any other passing point in the same row or column belongs to that change and uses the other half.
 
+### At full odd depth
+
+[Terminal](OrderFour/Terminal.lean) uses the binary cyclotomic bound to prove that a complete odd label supports at most two rows. [FinalPair](OrderFour/FinalPair.lean) finds the unique mate of every two-row rectangle in an actual saturated partition. [FinishSwitch](OrderFour/FinishSwitch.lean) proves that these pairs admit a binary change and [Close](OrderFour/Close.lean) applies the changes on disjoint supports. [LastGrid](OrderFour/LastGrid.lean) converts arrival at full odd depth into a completed program and recovers the common counts on both axes. The argument is valid at arbitrary allowed cardinalities.
+
 ### Current boundary of the formal proof
 
 [FirstChange](OrderFour/FirstChange.lean) derives a single system of filters from the first binary changes, the odd paths leading to them and the unfiltered operations. [Schedule](OrderFour/Schedule.lean) proves the last-gate prefixes by applying the cut calculation to the reverse permutations. It constructs the input of [Certification](OrderFour/Certification.lean) for each sign.
@@ -104,7 +108,7 @@ lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 787 public theorem declarations across 158 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 813 public theorem declarations across 164 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 
