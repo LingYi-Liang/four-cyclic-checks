@@ -53,13 +53,16 @@ import OrderFour.ConstantLine
 import OrderFour.ConstantMinority
 import OrderFour.Continue
 import OrderFour.Contrast
+import OrderFour.ContrastClasses
 import OrderFour.CornerCount
 import OrderFour.CornerNeighbours
 import OrderFour.Corners
 import OrderFour.CornerSupport
 import OrderFour.Cover
 import OrderFour.CoverFromChanges
+import OrderFour.CrossedClasses
 import OrderFour.CrossedSupports
+import OrderFour.CrossFork
 import OrderFour.CrossingExample
 import OrderFour.Cut
 import OrderFour.Cycles
@@ -81,6 +84,7 @@ import OrderFour.DoubleWindow
 import OrderFour.DualMask
 import OrderFour.Edge
 import OrderFour.EdgeDepth
+import OrderFour.EmptyComparison
 import OrderFour.EndBatches
 import OrderFour.Endpoint
 import OrderFour.Entrance
@@ -106,11 +110,14 @@ import OrderFour.FourthWeights
 import OrderFour.FromFilters
 import OrderFour.Frontier
 import OrderFour.FullDigit
+import OrderFour.FullSheet
 import OrderFour.Gap
 import OrderFour.Geometry
 import OrderFour.Grid
 import OrderFour.GridCounts
 import OrderFour.HalfPeaks
+import OrderFour.HalfUniform
+import OrderFour.HalfWave
 import OrderFour.Halves
 import OrderFour.Halving
 import OrderFour.Harmonic
@@ -137,6 +144,7 @@ import OrderFour.LineThrough
 import OrderFour.LocalLine
 import OrderFour.LocalPeriod
 import OrderFour.LocalProjection
+import OrderFour.LocalReduction
 import OrderFour.LocalTables
 import OrderFour.Lookback
 import OrderFour.Majority
@@ -157,6 +165,7 @@ import OrderFour.NoGap
 import OrderFour.NonemptyBlock
 import OrderFour.NoSplit
 import OrderFour.Obstruction
+import OrderFour.OccupiedComparison
 import OrderFour.OddRing
 import OrderFour.OffDiagonal
 import OrderFour.Offered
@@ -171,6 +180,8 @@ import OrderFour.OppositePosition
 import OrderFour.OppositeSigns
 import OrderFour.Orbit
 import OrderFour.OrbitLetters
+import OrderFour.OtherWave
+import OrderFour.OutsideCross
 import OrderFour.OutsideRows
 import OrderFour.OverlapCycles
 import OrderFour.Overlapping
@@ -180,6 +191,8 @@ import OrderFour.Palette
 import OrderFour.Panel
 import OrderFour.Paper
 import OrderFour.ParallelChange
+import OrderFour.ParallelMove
+import OrderFour.ParallelWitness
 import OrderFour.ParityWeights
 import OrderFour.Partitions
 import OrderFour.Passage
@@ -222,6 +235,7 @@ import OrderFour.Reflection
 import OrderFour.RelativeSigns
 import OrderFour.Release
 import OrderFour.Repeated
+import OrderFour.RepeatedMove
 import OrderFour.ResidualCycle
 import OrderFour.Residues
 import OrderFour.ResidueTrees
@@ -236,6 +250,7 @@ import OrderFour.SameType
 import OrderFour.Samples
 import OrderFour.Saturation
 import OrderFour.Schedule
+import OrderFour.SecondDirection
 import OrderFour.Sector
 import OrderFour.SeparateRoots
 import OrderFour.Shears
@@ -266,6 +281,7 @@ import OrderFour.TerminalCounts
 import OrderFour.TernaryTree
 import OrderFour.Thin
 import OrderFour.ThirdRow
+import OrderFour.ThreeFork
 import OrderFour.ThreeLabels
 import OrderFour.Tiling
 import OrderFour.Track

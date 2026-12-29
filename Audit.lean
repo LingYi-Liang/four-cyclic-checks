@@ -377,6 +377,11 @@ import OrderFour
 #print axioms OrderFour.Contrast.compare
 #print axioms OrderFour.Contrast.table
 
+-- ContrastClasses
+#print axioms OrderFour.Advance.polarity_eq
+#print axioms OrderFour.Advance.polarity_sides
+#print axioms OrderFour.Advance.parallel_signs
+
 -- CornerCount
 #print axioms OrderFour.Advance.same_weight
 #print axioms OrderFour.Advance.Witness.on_diag
@@ -409,11 +414,22 @@ import OrderFour
 -- CoverFromChanges
 #print axioms OrderFour.Changes.Ledger.agree
 
+-- CrossedClasses
+#print axioms OrderFour.Advance.side_comm
+#print axioms OrderFour.Advance.cross_bound
+#print axioms OrderFour.Advance.crossed_classes
+
 -- CrossedSupports
 #print axioms OrderFour.Advance.OppositeBlocks.rich
 #print axioms OrderFour.Advance.four_all
 #print axioms OrderFour.Advance.two_exhaust
 #print axioms OrderFour.Advance.Interior.same_columns
+
+-- CrossFork
+#print axioms OrderFour.Advance.Fork.invert
+#print axioms OrderFour.Advance.Fork.decoder
+#print axioms OrderFour.Advance.Fork.shares
+#print axioms OrderFour.Advance.EmptyComparison.opposite_halves
 
 -- CrossingExample
 #print axioms OrderFour.Example.empty_match
@@ -551,6 +567,11 @@ import OrderFour
 #print axioms OrderFour.Advance.Boundary.address
 #print axioms OrderFour.Advance.Boundary.signs
 #print axioms OrderFour.Advance.Boundary.odd_label
+
+-- EmptyComparison
+#print axioms OrderFour.Advance.EmptyComparison.swap
+#print axioms OrderFour.Advance.EmptyComparison.identify
+#print axioms OrderFour.Advance.EmptyComparison.obtain_wave
 
 -- EndBatches
 #print axioms OrderFour.Terminal.split_inputs
@@ -698,6 +719,12 @@ import OrderFour
 #print axioms OrderFour.Small.later
 #print axioms OrderFour.Small.Full.forced
 
+-- FullSheet
+#print axioms OrderFour.Advance.ManyColours.one_axis
+#print axioms OrderFour.Advance.ManyColours.horizontal_balance
+#print axioms OrderFour.Advance.ManyColours.filled
+#print axioms OrderFour.Advance.ManyColours.complete_table
+
 -- Gap
 #print axioms OrderFour.Small.colour_collision
 #print axioms OrderFour.Small.Plain.odd
@@ -732,6 +759,22 @@ import OrderFour
 #print axioms OrderFour.Advance.Window.crossing
 #print axioms OrderFour.Advance.Window.peak
 #print axioms OrderFour.Advance.Window.wrong
+
+-- HalfUniform
+#print axioms OrderFour.Advance.measure_halves
+#print axioms OrderFour.Advance.measure_along
+#print axioms OrderFour.Advance.perpendicular_p
+#print axioms OrderFour.Advance.perpendicular_q
+#print axioms OrderFour.Advance.along_p
+#print axioms OrderFour.Advance.along_q
+
+-- HalfWave
+#print axioms OrderFour.Advance.HalfWave.proper
+#print axioms OrderFour.Advance.HalfWave.split
+#print axioms OrderFour.Advance.HalfWave.two_labels
+#print axioms OrderFour.Advance.HalfWave.tone
+#print axioms OrderFour.Advance.HalfWave.label
+#print axioms OrderFour.Advance.HalfWave.exterior
 
 -- Halves
 #print axioms OrderFour.Halves.independent
@@ -911,6 +954,10 @@ import OrderFour
 #print axioms OrderFour.Direct.act_formula
 #print axioms OrderFour.Direct.act_value
 
+-- LocalReduction
+#print axioms OrderFour.Advance.Interior.local_reduction
+#print axioms OrderFour.Advance.Interior.local_above_three
+
 -- LocalTables
 #print axioms OrderFour.Tables.Additive.positive
 #print axioms OrderFour.Tables.Additive.decompose
@@ -1045,6 +1092,13 @@ import OrderFour
 #print axioms OrderFour.Selections.Mutual.paired
 #print axioms OrderFour.Selections.stop
 
+-- OccupiedComparison
+#print axioms OrderFour.Advance.Twin.distinct
+#print axioms OrderFour.Advance.ManyColours.stable_tone
+#print axioms OrderFour.Advance.ManyColours.supply
+#print axioms OrderFour.Advance.delta_p
+#print axioms OrderFour.Advance.delta_q
+
 -- OddRing
 #print axioms OrderFour.Reduction.proper
 #print axioms OrderFour.Reduction.two_zero
@@ -1140,6 +1194,15 @@ import OrderFour
 #print axioms OrderFour.Advance.orbit_low
 #print axioms OrderFour.Advance.assign
 
+-- OtherWave
+#print axioms OrderFour.Advance.HalfWave.mate
+#print axioms OrderFour.Advance.EmptyComparison.mate
+#print axioms OrderFour.Advance.EmptyComparison.restore
+
+-- OutsideCross
+#print axioms OrderFour.Advance.outside_cross
+#print axioms OrderFour.Advance.inter_leftover
+
 -- OutsideRows
 #print axioms OrderFour.Advance.OpenCorner.external_counts
 #print axioms OrderFour.Advance.OpenCorner.another
@@ -1201,6 +1264,19 @@ import OrderFour
 #print axioms OrderFour.Advance.observed
 #print axioms OrderFour.Advance.ManyColours.p_halves
 #print axioms OrderFour.Advance.ManyColours.q_halves
+
+-- ParallelMove
+#print axioms OrderFour.Advance.ManyColours.vacant_p
+#print axioms OrderFour.Advance.ManyColours.provide_p
+#print axioms OrderFour.Advance.ManyColours.prepare_p
+#print axioms OrderFour.Advance.ManyColours.vacant_q
+#print axioms OrderFour.Advance.ManyColours.provide_q
+#print axioms OrderFour.Advance.ManyColours.prepare_q
+
+-- ParallelWitness
+#print axioms OrderFour.Advance.EmptyComparison.two_tests
+#print axioms OrderFour.Advance.EmptyComparison.twin_p
+#print axioms OrderFour.Advance.EmptyComparison.twin_q
 
 -- ParityWeights
 #print axioms OrderFour.Advance.colour_mod_two
@@ -1462,6 +1538,10 @@ import OrderFour
 -- Repeated
 #print axioms OrderFour.Advance.repeated
 
+-- RepeatedMove
+#print axioms OrderFour.Advance.ManyColours.repeated_p
+#print axioms OrderFour.Advance.ManyColours.repeated_q
+
 -- ResidualCycle
 #print axioms OrderFour.Small.Complete.mono
 #print axioms OrderFour.Small.under_twice
@@ -1543,6 +1623,16 @@ import OrderFour
 #print axioms OrderFour.History.Schedulable.pair
 #print axioms OrderFour.History.Schedulable.common
 #print axioms OrderFour.History.Schedulable.periodic
+
+-- SecondDirection
+#print axioms OrderFour.Advance.Joint.flip_pair
+#print axioms OrderFour.Advance.Detected.flip_pair
+#print axioms OrderFour.Advance.Twin.turn
+#print axioms OrderFour.Advance.HalfWave.outside
+#print axioms OrderFour.Advance.HalfWave.cross_fork
+#print axioms OrderFour.Advance.Identified.halves
+#print axioms OrderFour.Advance.Identified.second
+#print axioms OrderFour.Advance.visible_polarity
 
 -- Sector
 #print axioms OrderFour.Changes.Switch.actual_column
@@ -1730,6 +1820,12 @@ import OrderFour
 #print axioms OrderFour.Advance.Extra.absent
 #print axioms OrderFour.Advance.Extra.opposite
 #print axioms OrderFour.Advance.Extra.same_set
+
+-- ThreeFork
+#print axioms OrderFour.Advance.shared_change
+#print axioms OrderFour.Advance.ThreeDistinct.varies
+#print axioms OrderFour.Advance.Identified.fork_p
+#print axioms OrderFour.Advance.ManyColours.three_seen
 
 -- ThreeLabels
 #print axioms OrderFour.Advance.project_colour
