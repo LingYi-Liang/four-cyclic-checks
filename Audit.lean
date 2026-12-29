@@ -41,6 +41,16 @@ import OrderFour
 #print axioms OrderFour.Ternary.initial
 #print axioms OrderFour.Ternary.Invariant.no_even
 
+-- AnchorEquations
+#print axioms OrderFour.Ternary.real_center
+#print axioms OrderFour.Ternary.imag_center
+#print axioms OrderFour.Ternary.Equations.anchor
+
+-- AnchorSupport
+#print axioms OrderFour.Ternary.AtAnchor.calculate
+#print axioms OrderFour.Ternary.anchor_zero
+#print axioms OrderFour.Ternary.anchor_from_spectrum
+
 -- Arithmetic
 #print axioms OrderFour.Contrast.tally_char
 #print axioms OrderFour.Contrast.mask_iff
@@ -191,6 +201,12 @@ import OrderFour
 #print axioms OrderFour.Hits.exact
 #print axioms OrderFour.Hits.bijective
 #print axioms OrderFour.Hits.tiles
+
+-- CellCounts
+#print axioms OrderFour.Ternary.tally_signed
+#print axioms OrderFour.Ternary.combine_entry
+#print axioms OrderFour.Ternary.combine_total
+#print axioms OrderFour.Ternary.component_vectors
 
 -- Certification
 #print axioms OrderFour.Changes.Exhaustion.systems
@@ -538,6 +554,13 @@ import OrderFour
 #print axioms OrderFour.Selections.extend_both
 #print axioms OrderFour.Selections.finish_high
 
+-- Face
+#print axioms OrderFour.Ternary.Face.law
+#print axioms OrderFour.Ternary.entry_sub
+#print axioms OrderFour.Ternary.constant_on_line
+#print axioms OrderFour.Ternary.two_columns
+#print axioms OrderFour.Ternary.empty_neighbour
+
 -- Fibre
 #print axioms OrderFour.Line.gram.card
 #print axioms OrderFour.Line.gram.injective
@@ -611,6 +634,18 @@ import OrderFour
 #print axioms OrderFour.Advance.Corners.available_q
 #print axioms OrderFour.Advance.OppositeBlocks.partner
 
+-- FourthTables
+#print axioms OrderFour.Ternary.fourth_zero
+#print axioms OrderFour.Ternary.fourth_coeff
+#print axioms OrderFour.Ternary.fourth_comparison
+#print axioms OrderFour.Ternary.single_comparison
+
+-- FourthWeights
+#print axioms OrderFour.Ternary.fourth_square
+#print axioms OrderFour.Ternary.real_imag
+#print axioms OrderFour.Ternary.fourth_split
+#print axioms OrderFour.Ternary.fourth_twist
+
 -- FromFilters
 #print axioms OrderFour.Selections.Sheet.makeStops
 #print axioms OrderFour.Selections.Filters.process
@@ -645,6 +680,14 @@ import OrderFour
 #print axioms OrderFour.Grid.uniform
 #print axioms OrderFour.Grid.crossing
 #print axioms OrderFour.Grid.recover
+
+-- GridCounts
+#print axioms OrderFour.Ternary.parity_cell
+#print axioms OrderFour.Ternary.Face.parity
+#print axioms OrderFour.Ternary.Face.values
+#print axioms OrderFour.Ternary.Face.real_odd
+#print axioms OrderFour.Ternary.Face.imag_odd
+#print axioms OrderFour.Ternary.Face.two
 
 -- Halves
 #print axioms OrderFour.Halves.independent
@@ -1088,6 +1131,9 @@ import OrderFour
 #print axioms OrderFour.Filtering.cross_product
 #print axioms OrderFour.Filtering.retained
 
+-- PhysicalRelease
+#print axioms OrderFour.Ternary.Data.convert
+
 -- PickOutputs
 #print axioms OrderFour.Advance.Extra.at_first
 #print axioms OrderFour.Advance.Extra.at_second
@@ -1293,6 +1339,9 @@ import OrderFour
 #print axioms OrderFour.Small.count_zero
 #print axioms OrderFour.Small.periodic_count
 #print axioms OrderFour.Small.uniform
+
+-- ResidueTrees
+#print axioms OrderFour.Ternary.from_residues
 
 -- Restore
 #print axioms OrderFour.Tables.Diagonal.corners
@@ -1510,6 +1559,12 @@ import OrderFour
 #print axioms OrderFour.Terminal.Together.cap
 #print axioms OrderFour.Terminal.Together.join
 #print axioms OrderFour.Terminal.Together.fixed
+
+-- TerminalCounts
+#print axioms OrderFour.Ternary.LastForward.constant
+#print axioms OrderFour.Ternary.LastReturn.even
+#print axioms OrderFour.Ternary.BranchCounts.parity
+#print axioms OrderFour.Ternary.ChildMass.equal
 
 -- TernaryTree
 #print axioms OrderFour.Ternary.ReturnTree.advance
