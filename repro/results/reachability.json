@@ -1,0 +1,41 @@
+{
+  "commit": "2d5dbe34ade9e8462ccdfa33c89eedff004acfa0",
+  "roots": {
+    "OrderFour.Paper.full": {
+      "names": 4054,
+      "modules": 364,
+      "public": 1500
+    },
+    "OrderFour.Paper.fixed_spectrum": {
+      "names": 4055,
+      "modules": 364,
+      "public": 1501
+    },
+    "OrderFour.Paper.periodic": {
+      "names": 4106,
+      "modules": 369,
+      "public": 1532
+    },
+    "OrderFour.Statement.theorem_one": {
+      "names": 4091,
+      "modules": 367,
+      "public": 1511
+    },
+    "OrderFour.Statement.periodic_grid": {
+      "names": 4139,
+      "modules": 373,
+      "public": 1543
+    },
+    "OrderFour.Statement.realised": {
+      "names": 4082,
+      "modules": 367,
+      "public": 1509
+    }
+  },
+  "union": {
+    "names": 4166,
+    "modules": 375,
+    "public": 1556
+  },
+  "connections": 29577
+}

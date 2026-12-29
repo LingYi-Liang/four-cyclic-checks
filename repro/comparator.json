@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Four",
+  "theorem_names": [
+    "CheckPaper.allConclusions",
+    "CheckPaper.shared",
+    "CheckPaper.attained",
+    "CheckPaper.periodic",
+    "CheckPaper.limitedLine"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

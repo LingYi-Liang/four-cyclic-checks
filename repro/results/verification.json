@@ -1,0 +1,167 @@
+{
+  "topic": "Theorem 1.1 and the periodic-spectrum consequence",
+  "doi": "10.5281/zenodo.25732070",
+  "proof_commit": "2d5dbe34ade9e8462ccdfa33c89eedff004acfa0",
+  "proof_tag": "v2.0.0",
+  "status": "PASS_WITH_COMPAT",
+  "platform": "Windows x86_64",
+  "environment": "One host, separate compilation directories, reused pinned Mathlib artifacts",
+  "source_compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "dependencies": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "exporter_revision": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "exporter_sha256": "70a85dd86d96caf8c4d926456fc37f54390a0df3e913c4eab5ac23fdd23d78b9",
+  "checker_distribution": "4.37.1",
+  "time_utc": "2026-12-29T18:09:10+00:00",
+  "inputs": {
+    "challenge": {
+      "sha256": "6d97e36a80f3e8473bb88384fded438c87bd68f790de6eaff91c9f9aead58197",
+      "bytes": 171837650
+    },
+    "solution": {
+      "sha256": "bdd7a99cdbc0257ba0bffb3f4384e83536bd828b4f51844e450009b0139d0e4a",
+      "bytes": 383367609
+    }
+  },
+  "targets": [
+    "CheckPaper.allConclusions",
+    "CheckPaper.shared",
+    "CheckPaper.attained",
+    "CheckPaper.periodic",
+    "CheckPaper.limitedLine"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_report": [
+    "'CheckPaper.allConclusions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CheckPaper.shared' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CheckPaper.attained' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CheckPaper.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CheckPaper.limitedLine' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "path_note": "The absolute solution path in checker output has been replaced with its filename.",
+  "export_checks": {
+    "compare": {
+      "code": 0,
+      "seconds": 47.95,
+      "status": "PASS",
+      "binary": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "output": "MATCH 5\nAXIOMS OK"
+    },
+    "con-leche": {
+      "code": 0,
+      "seconds": 15.06,
+      "status": "PASS",
+      "binary": "1155d5b352a6d4949630d961d73d53fd4f0d4f8b8980a0a43bda993b70d3d808",
+      "output": "con-leche: stats: phases: parse 0.9s (index 0.0s), check 9.2s\ncon-leche: stats: check pool: 9.208s wall, 2 workers, 52162 records, busy 18.395s (99.8%); tail 0.005s after the last start, 2 busy then, 0.002s worker-time in it (21.7%)\ncon-leche: stats: phases: parse 10.4s (index 0.0s), check 4.2s\ncon-leche: stats: check pool: 4.235s wall, 2 workers, 31910 records, busy 8.456s (99.8%); tail 0.002s after the last start, 2 busy then, 0.000s worker-time in it (14.9%)\ncon-leche: accepted 31910 declarations, 5 axioms justified by the solution solution.ndjson (52162 declarations accepted) (--verified)\ncon-leche: theorem CheckPaper.allConclusions justified by the solution\ncon-leche: theorem CheckPaper.shared justified by the solution\ncon-leche: theorem CheckPaper.attained justified by the solution\ncon-leche: theorem CheckPaper.periodic justified by the solution\ncon-leche: theorem CheckPaper.limitedLine justified by the solution"
+    },
+    "con-ron": {
+      "code": 0,
+      "seconds": 10.19,
+      "status": "PASS",
+      "binary": "3a2b67522350d9467ad317be632c4fec0205bd8a99b0b20ae49b737238919bb8",
+      "output": "con-ron: accepted 31910 declarations, 5 axioms justified by the solution solution.ndjson (52162 declarations accepted) (--verified)\ncon-ron: theorem CheckPaper.allConclusions justified by the solution\ncon-ron: theorem CheckPaper.shared justified by the solution\ncon-ron: theorem CheckPaper.attained justified by the solution\ncon-ron: theorem CheckPaper.periodic justified by the solution\ncon-ron: theorem CheckPaper.limitedLine justified by the solution"
+    },
+    "nanoda": {
+      "code": 0,
+      "seconds": 14.06,
+      "status": "PASS",
+      "binary": "69705c25d2c982183b886c23d645730f9268a28acdabfc56207d509555f1f32e",
+      "output": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 54415 declarations with no errors"
+    },
+    "paranoid": {
+      "code": 0,
+      "seconds": 39.92,
+      "status": "PASS",
+      "binary": "0c5661d32e881462a5579b620ea25dde63721df65f352ed9db2c51a7914e388a",
+      "output": ""
+    },
+    "lean4lean": {
+      "code": 1,
+      "seconds": 6.84,
+      "status": "INCOMPATIBLE",
+      "binary": "4f6c7716d605c6a23fd6f840fb82e9b0924c9602b2387de512ba62ebd278f9c9",
+      "raw_status": "REJECTED",
+      "output": "uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro'"
+    },
+    "lean": {
+      "code": 0,
+      "seconds": 34.89,
+      "status": "PASS",
+      "binary": "b3f36e63e548d8c673685ac63af585297ecb6de336cb326ab2300122a48c6253",
+      "output": ""
+    }
+  },
+  "fresh_olean": {
+    "code": 0,
+    "seconds": 48.41,
+    "status": "PASS",
+    "binary": "ea01c957e81157161658bee55ab10275064334d7001e85652067b49df5c20427",
+    "output": "Lean4Lean checked 52159 declarations from AuditEnvelope.joint",
+    "source_revision": "61ff34ddcc852e9cec61a73f3e688b6b2011b78e",
+    "driver": "2975f97de24e189db57d6475ec0a74897d4e89321881624271e7769f0cdd7907",
+    "engine": "lean4lean-433",
+    "input": "AuditEnvelope.joint from the five compiled wrappers"
+  },
+  "controls": {
+    "valid": {
+      "code": 0,
+      "seconds": 0.48,
+      "status": "PASS",
+      "binary": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "expected": true,
+      "output": "MATCH 1\nAXIOMS OK"
+    },
+    "premise": {
+      "code": 1,
+      "seconds": 0.45,
+      "status": "REJECTED",
+      "binary": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "expected": true,
+      "output": "uncaught exception: Challenge and solution theorem statement do not match: 'Control.test'"
+    },
+    "definition": {
+      "code": 1,
+      "seconds": 0.45,
+      "status": "REJECTED",
+      "binary": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "expected": true,
+      "output": "uncaught exception: Const does not match between challenge and target 'Control.bound'"
+    },
+    "axiom": {
+      "code": 1,
+      "seconds": 0.47,
+      "status": "REJECTED",
+      "binary": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "expected": true,
+      "output": "MATCH 1\nuncaught exception: Illegal axiom detected: 'Control.loan'"
+    },
+    "hole": {
+      "code": 1,
+      "seconds": 0.45,
+      "status": "REJECTED",
+      "binary": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "expected": true,
+      "output": "MATCH 1\nuncaught exception: Illegal axiom detected: 'sorryAx'"
+    }
+  },
+  "arithmetic_reader_probe": {
+    "code": 1,
+    "seconds": 0.06,
+    "status": "REJECTED",
+    "binary": "4f6c7716d605c6a23fd6f840fb82e9b0924c9602b2387de512ba62ebd278f9c9",
+    "output": "uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro'"
+  }
+}

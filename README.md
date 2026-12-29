@@ -6,6 +6,12 @@ This repository accompanies Jiahui Liang, [*Common tiling complements for spectr
 
 [Read the finite statement](OrderFour/TheoremOne.lean) · [Read the real statement](OrderFour/PeriodicGrid.lean) · [Follow the proof by section](COVERAGE.md) · [Technical guide](PROOF.md)
 
+## Independent statement checks and proof exports
+
+[v2.1.0](https://github.com/LingYi-Liang/four-cyclic-checks/releases/tag/v2.1.0) adds the [reproduction guide](repro/README.md), [five separately stated goals](repro/Independent.lean), [recorded checker output](repro/results/verification.json) and downloadable proof data. The [v2.0.0 proof](https://github.com/LingYi-Liang/four-cyclic-checks/tree/v2.0.0) is unchanged. You can check the exports without building Mathlib or regenerate both sides from source.
+
+The recorded status is **`PASS_WITH_COMPAT`**. All five goals matched and the six data checks passed. One additional Lean4Lean reader from 4.37.1 failed on both the paper export and a valid arithmetic control. The matching 4.33-series Lean4Lean separately replayed 52,159 declarations from the compiled conjunction of all five proofs. The [guide](repro/README.md#what-the-checkers-see) gives the exact diagnostic and limits of each check.
+
 ## What is proved
 
 | Declaration | What to check |

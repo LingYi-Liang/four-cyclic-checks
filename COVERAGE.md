@@ -13,6 +13,20 @@ The identifiers below use the numbering in [the archived preprint](https://doi.o
 | Existence of labelled records for each sign | [`Process.diagrams`](OrderFour/CompleteDiagram.lean) |
 | Examples realizing every possible size | [`Statement.realised`](OrderFour/Examples.lean) |
 
+## Separately stated targets
+
+The [independent specification](repro/Independent.lean) uses only Mathlib and [two short definition files](repro/Fuglede). [Four.lean](repro/Four.lean) connects the proof to the five targets below. The [reproduction guide](repro/README.md) describes how to compare them with the exported proofs.
+
+| Target in `CheckPaper` | Source of its proof |
+|---|---|
+| `allConclusions` | `Statement.theorem_one` |
+| `shared` | `Paper.fixed_spectrum` and `Statement.specified_digits` |
+| `attained` | `Statement.realised` |
+| `periodic` | `Statement.periodic_grid` |
+| `limitedLine` | `Paper.periodic` applied to the orthogonality part of the specified spectrum |
+
+[Proof-term tracing](repro/paths.py) follows references in types and bodies within `OrderFour`. The [recorded graph](repro/results/reachability.json) for `Paper.full` reaches 1,500 public theorems across 364 modules, including `Process.diagrams`. It has no path to `Paper.conditional`, `Paper.Remaining` or `Paper.outer`. The union for six library entry points contains 1,556 public theorems across 375 modules. These counts describe dependencies. The full library audit separately checks all 1,790 public theorem declarations.
+
 ## Proof map
 
 | Preprint | Source | What the proof depends on |

@@ -1,0 +1,14 @@
+{
+  "challenge": {
+    "sha256": "6d97e36a80f3e8473bb88384fded438c87bd68f790de6eaff91c9f9aead58197",
+    "bytes": 171837650,
+    "gzip_bytes": 27957585,
+    "gzip_sha256": "1223ad9fed2be062e5ae5513c8bf279a513d7f373a245a6177b24c6e028968e8"
+  },
+  "solution": {
+    "sha256": "bdd7a99cdbc0257ba0bffb3f4384e83536bd828b4f51844e450009b0139d0e4a",
+    "bytes": 383367609,
+    "gzip_bytes": 62174120,
+    "gzip_sha256": "8445af55944f0d45ba5a62f36add02987bb7d5926b1d76392d35ca03ba856ac2"
+  }
+}

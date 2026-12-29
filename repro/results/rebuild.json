@@ -1,0 +1,148 @@
+{
+  "controls": {
+    "axiom": {
+      "binary_sha256": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "code": 1,
+      "expected": true,
+      "log_sha256": "d52e77f02ec0bf45bc6f807cf1514f5fbd37e8b2751fa23d51b6aa89c997bc01",
+      "message": "MATCH 1\nuncaught exception: Illegal axiom detected: 'Control.loan'",
+      "seconds": 0.48,
+      "status": "FAILED"
+    },
+    "definition": {
+      "binary_sha256": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "code": 1,
+      "expected": true,
+      "log_sha256": "d1181b98d711b42f4059a202810087bbc674589055b9c0a250150b6d3d546b1f",
+      "message": "uncaught exception: Const does not match between challenge and target 'Control.bound'",
+      "seconds": 0.5,
+      "status": "FAILED"
+    },
+    "hole": {
+      "binary_sha256": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "code": 1,
+      "expected": true,
+      "log_sha256": "5839c41cec4519ffe2e82e595c8633248a2f7da00cf265d8d681f9b602e8f497",
+      "message": "MATCH 1\nuncaught exception: Illegal axiom detected: 'sorryAx'",
+      "seconds": 0.47,
+      "status": "FAILED"
+    },
+    "premise": {
+      "binary_sha256": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "code": 1,
+      "expected": true,
+      "log_sha256": "816eb6040244b8aa86f83bdb6855c765b0d7ab79b09b4ccc8be426d5e5b42813",
+      "message": "uncaught exception: Challenge and solution theorem statement do not match: 'Control.test'",
+      "seconds": 0.47,
+      "status": "FAILED"
+    },
+    "valid": {
+      "binary_sha256": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+      "code": 0,
+      "expected": true,
+      "log_sha256": "cb89a8dce41157284c716210fd02a197814644f9955b03e8dc3f5f70407353db",
+      "message": "MATCH 1\nAXIOMS OK",
+      "seconds": 0.53,
+      "status": "PASS"
+    }
+  },
+  "data": {
+    "checks": {
+      "compare": {
+        "binary_sha256": "9f17e82cc15a9b041196ed12899cee65db0791847a3777fbe1953d1aebaf7c9c",
+        "code": 0,
+        "log_sha256": "3c6004124d7e7ac003c25b4c9bdf70134e47338a9c0391297f22d242e2ef912f",
+        "seconds": 58.28,
+        "status": "PASS"
+      },
+      "con-leche": {
+        "binary_sha256": "1155d5b352a6d4949630d961d73d53fd4f0d4f8b8980a0a43bda993b70d3d808",
+        "code": 0,
+        "log_sha256": "610c507f1ddfd27a85aacb306dc3cac6cb4f0c41a63437aed923a2173f570cef",
+        "seconds": 15.5,
+        "status": "PASS"
+      },
+      "con-ron": {
+        "binary_sha256": "3a2b67522350d9467ad317be632c4fec0205bd8a99b0b20ae49b737238919bb8",
+        "code": 0,
+        "log_sha256": "8b2039053ce52a0f10f97ce5ec9902d0defbc48c48dec15552f376aa7b89e53b",
+        "seconds": 9.97,
+        "status": "PASS"
+      },
+      "lean": {
+        "binary_sha256": "b3f36e63e548d8c673685ac63af585297ecb6de336cb326ab2300122a48c6253",
+        "code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "seconds": 37.78,
+        "status": "PASS"
+      },
+      "nanoda": {
+        "binary_sha256": "69705c25d2c982183b886c23d645730f9268a28acdabfc56207d509555f1f32e",
+        "code": 0,
+        "log_sha256": "f9525da669de09d6a14e49caa8010cbdaa3e97f8ce8466c74a9f02ecaef572c4",
+        "seconds": 13.81,
+        "status": "PASS"
+      },
+      "paranoid": {
+        "binary_sha256": "0c5661d32e881462a5579b620ea25dde63721df65f352ed9db2c51a7914e388a",
+        "code": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "seconds": 41.22,
+        "status": "PASS"
+      }
+    },
+    "inputs": {
+      "challenge.ndjson": "6d97e36a80f3e8473bb88384fded438c87bd68f790de6eaff91c9f9aead58197",
+      "solution.ndjson": "bdd7a99cdbc0257ba0bffb3f4384e83536bd828b4f51844e450009b0139d0e4a"
+    },
+    "reader_probe": {
+      "arithmetic": {
+        "binary_sha256": "4f6c7716d605c6a23fd6f840fb82e9b0924c9602b2387de512ba62ebd278f9c9",
+        "code": 1,
+        "log_sha256": "6cf90f02ad08159c95fd6b027f73e7ba06e81ef8bc562e66a0d7c79f76f815b2",
+        "seconds": 0.08,
+        "status": "FAILED"
+      },
+      "paper": {
+        "binary_sha256": "4f6c7716d605c6a23fd6f840fb82e9b0924c9602b2387de512ba62ebd278f9c9",
+        "code": 1,
+        "log_sha256": "6cf90f02ad08159c95fd6b027f73e7ba06e81ef8bc562e66a0d7c79f76f815b2",
+        "seconds": 7.17,
+        "status": "FAILED"
+      },
+      "same_error": true
+    },
+    "status": "DATA_CHECKS_PASSED",
+    "targets": [
+      "CheckPaper.allConclusions",
+      "CheckPaper.shared",
+      "CheckPaper.attained",
+      "CheckPaper.periodic",
+      "CheckPaper.limitedLine"
+    ]
+  },
+  "exports": {
+    "challenge": {
+      "bytes": 171837650,
+      "sha256": "6d97e36a80f3e8473bb88384fded438c87bd68f790de6eaff91c9f9aead58197"
+    },
+    "solution": {
+      "bytes": 383367609,
+      "sha256": "bdd7a99cdbc0257ba0bffb3f4384e83536bd828b4f51844e450009b0139d0e4a"
+    }
+  },
+  "finished": "2026-12-29T18:24:43.792121+00:00",
+  "matching_lean4lean": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "binary": "128d349d2a24fca67d5e8213a7bc491c50c2da730ce7ff86f9a36b78390f3993",
+    "declarations": 52159,
+    "input": "compiled-lean-4.33.1",
+    "seconds": 47.98,
+    "status": "PASS"
+  },
+  "status": "PASS_WITH_COMPAT"
+}
