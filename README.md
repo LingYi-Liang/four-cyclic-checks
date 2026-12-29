@@ -111,6 +111,8 @@ When two coordinates remain, [ParityWeights](OrderFour/ParityWeights.lean) and [
 
 [EvenParent](OrderFour/EvenParent.lean), [Frontier](OrderFour/Frontier.lean), [WholeLines](OrderFour/WholeLines.lean), [VisibleChange](OrderFour/VisibleChange.lean) and [WholeCases](OrderFour/WholeCases.lean) give the current local reduction. The remaining alternatives have at least three row colours, a whole wave, and variation in both next digits. There can be opposite blocks, a ternary line with three different column colours, or a varying complete line with a detecting pair. In the last case the digit is uniform on the parent. The local results still require a proof of the remaining alternatives and a global assembly of the operations.
 
+[VisibleHalf](OrderFour/VisibleHalf.lean) and [ParallelChange](OrderFour/ParallelChange.lean) force one half at exactly one of the two positions across a detected change on a parallel line. [ConstantMinority](OrderFour/ConstantMinority.lean) gives a short alternative proof for diagonal tables. In an odd population with equal signed counts, no set of one sign and one digit can take up half the population. Applying this to the larger colour in a proper support gives an internal separated pair. [OpenHalf](OrderFour/OpenHalf.lean) recovers the half size. [OutsideRows](OrderFour/OutsideRows.lean) isolates a balanced colour outside a singleton support, allowing [WidePosition](OrderFour/WidePosition.lean) to prove that every proper wave between two whole neighbours in opposite blocks has its mate and admits a switch. Matching these switches across the table is a further step.
+
 ### The ternary exception
 
 [Anchor](OrderFour/Anchor.lean) expresses the three comparisons as integer equations on differences of child counts. [Slopes](OrderFour/Slopes.lean), [Release](OrderFour/Release.lean), [UniformRelease](OrderFour/UniformRelease.lean), [Pooled](OrderFour/Pooled.lean) and [Concentration](OrderFour/Concentration.lean) handle the different ways the next column groups may occur. [TransferTernary](OrderFour/TransferTernary.lean) proves the step preserving the row and column conditions. [TernaryTree](OrderFour/TernaryTree.lean) and [BothTrees](OrderFour/BothTrees.lean) prove the two inductions **given their local count comparisons**. These still have to be instantiated with the actual labelled spectra. The obstruction theorem at this interface is not an unconditional proof of Lemma E.1.
@@ -154,7 +156,7 @@ lake env lean -DwarningAsError=true Statements.lean
 
 Alternatively, after preparing the dependencies, run `python verify.py` with Python 3. For an additional kernel replay use `python verify.py --replay`. The verifier displays the restricted and conditional types, checks every entry of the axiom report and reports the scope separately. [COVERAGE.md](COVERAGE.md) explains the negative control for the unrestricted theorem.
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 1228 public theorem declarations across 274 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 1271 public theorem declarations across 285 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 

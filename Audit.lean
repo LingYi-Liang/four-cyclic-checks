@@ -344,6 +344,11 @@ import OrderFour
 #print axioms OrderFour.Advance.Witness.additive
 #print axioms OrderFour.Advance.Witness.line
 
+-- ConstantMinority
+#print axioms OrderFour.Advance.sign_sum_bound
+#print axioms OrderFour.Advance.minority
+#print axioms OrderFour.Advance.majority_moves
+
 -- Continue
 #print axioms OrderFour.Selections.swap_current
 #print axioms OrderFour.Selections.Seed.swap
@@ -770,6 +775,14 @@ import OrderFour
 #print axioms OrderFour.Advance.Interior.rel
 #print axioms OrderFour.Advance.Interior.address
 
+-- InteriorEntries
+#print axioms OrderFour.Advance.ManyColours.present
+#print axioms OrderFour.Advance.ManyColours.width
+#print axioms OrderFour.Advance.ManyColours.half
+#print axioms OrderFour.Advance.ManyColours.full_value
+#print axioms OrderFour.Advance.ManyColours.off_value
+#print axioms OrderFour.Advance.paired_eq
+
 -- InteriorSplit
 #print axioms OrderFour.Advance.Interior.ann
 #print axioms OrderFour.Advance.Interior.relative
@@ -787,6 +800,17 @@ import OrderFour
 #print axioms OrderFour.Histories.Readings.pos
 #print axioms OrderFour.Histories.Readings.good
 #print axioms OrderFour.Histories.Readings.intersection
+
+-- Isolate
+#print axioms OrderFour.Advance.score_values
+#print axioms OrderFour.Advance.flat_score
+#print axioms OrderFour.Advance.split_score
+#print axioms OrderFour.Advance.few_outside
+#print axioms OrderFour.Advance.isolate
+
+-- IsolatedBalance
+#print axioms OrderFour.Advance.score_balance
+#print axioms OrderFour.Advance.rich_pair
 
 -- Join
 #print axioms OrderFour.Selections.Oriented.same
@@ -1004,6 +1028,22 @@ import OrderFour
 #print axioms OrderFour.Advance.Interior.solid
 #print axioms OrderFour.Advance.Interior.find_line
 
+-- OpenCorner
+#print axioms OrderFour.Advance.large_class
+#print axioms OrderFour.Advance.OpenCorner.ne_p
+#print axioms OrderFour.Advance.OpenCorner.ne_q
+#print axioms OrderFour.Advance.OpenCorner.near_empty
+#print axioms OrderFour.Advance.OpenCorner.far_empty
+#print axioms OrderFour.Advance.OpenCorner.sm
+#print axioms OrderFour.Advance.OpenCorner.witness
+
+-- OpenHalf
+#print axioms OrderFour.Advance.OpenCorner.total
+#print axioms OrderFour.Advance.OpenCorner.half
+#print axioms OrderFour.Advance.OpenCorner.neighbours
+#print axioms OrderFour.Advance.OpenCorner.recover
+#print axioms OrderFour.Advance.OpenCorner.mixed
+
 -- Opening
 #print axioms OrderFour.Selections.Walk.seed
 #print axioms OrderFour.Selections.Seed.relabel
@@ -1014,6 +1054,11 @@ import OrderFour
 #print axioms OrderFour.History.Reading.on
 #print axioms OrderFour.History.OpeningTree.follow
 #print axioms OrderFour.History.OpeningTree.from_root
+
+-- OppositePosition
+#print axioms OrderFour.Advance.OpenCorner.twice
+#print axioms OrderFour.Advance.OpenCorner.none_across
+#print axioms OrderFour.Advance.OpenCorner.other
 
 -- Orbit
 #print axioms OrderFour.Tables.Square.symm
@@ -1026,6 +1071,11 @@ import OrderFour
 #print axioms OrderFour.Advance.orbit_ne
 #print axioms OrderFour.Advance.orbit_low
 #print axioms OrderFour.Advance.assign
+
+-- OutsideRows
+#print axioms OrderFour.Advance.OpenCorner.external_counts
+#print axioms OrderFour.Advance.OpenCorner.another
+#print axioms OrderFour.Advance.OpenCorner.outside_pair
 
 -- OverlapCycles
 #print axioms OrderFour.Small.phase_iff
@@ -1078,6 +1128,11 @@ import OrderFour
 #print axioms OrderFour.Paper.outer_periodic
 #print axioms OrderFour.Paper.recorded
 #print axioms OrderFour.Paper.conditional
+
+-- ParallelChange
+#print axioms OrderFour.Advance.observed
+#print axioms OrderFour.Advance.ManyColours.p_halves
+#print axioms OrderFour.Advance.ManyColours.q_halves
 
 -- ParityWeights
 #print axioms OrderFour.Advance.colour_mod_two
@@ -1723,6 +1778,11 @@ import OrderFour
 #print axioms OrderFour.Advance.ManyColours.constant_p
 #print axioms OrderFour.Advance.ManyColours.constant_q
 
+-- VisibleHalf
+#print axioms OrderFour.Advance.ManyColours.exactly_half
+#print axioms OrderFour.Advance.ManyColours.jump
+#print axioms OrderFour.Advance.ManyColours.across
+
 -- WaveTable
 #print axioms OrderFour.Rect.wave_zero
 #print axioms OrderFour.Rect.local_coeff
@@ -1749,6 +1809,11 @@ import OrderFour
 
 -- WholePattern
 #print axioms OrderFour.Advance.pattern
+
+-- WidePosition
+#print axioms OrderFour.Advance.OpenCorner.no_wide
+#print axioms OrderFour.Advance.OpenCorner.small_columns
+#print axioms OrderFour.Advance.OpenCorner.restorable
 
 -- Width
 #print axioms OrderFour.History.width_swap
