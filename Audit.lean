@@ -245,6 +245,12 @@ import OrderFour
 #print axioms OrderFour.Selections.GoodOne.step
 #print axioms OrderFour.Selections.GoodOne.deep
 
+-- ConstantLine
+#print axioms OrderFour.Advance.Witness.positive
+#print axioms OrderFour.Advance.Witness.marks
+#print axioms OrderFour.Advance.Witness.additive
+#print axioms OrderFour.Advance.Witness.line
+
 -- Continue
 #print axioms OrderFour.Selections.swap_current
 #print axioms OrderFour.Selections.Seed.swap
@@ -260,6 +266,17 @@ import OrderFour
 #print axioms OrderFour.Contrast.galois
 #print axioms OrderFour.Contrast.compare
 #print axioms OrderFour.Contrast.table
+
+-- CornerCount
+#print axioms OrderFour.Advance.same_weight
+#print axioms OrderFour.Advance.Witness.on_diag
+#print axioms OrderFour.Advance.Witness.off_diag
+#print axioms OrderFour.Advance.Witness.counted
+
+-- CornerNeighbours
+#print axioms OrderFour.Advance.opposite_lines
+#print axioms OrderFour.Advance.Witness.at_full
+#print axioms OrderFour.Advance.Witness.adjacent
 
 -- Cover
 #print axioms OrderFour.Selections.room
@@ -402,6 +419,13 @@ import OrderFour
 #print axioms OrderFour.FirstDifference.common
 
 -- Entrance
+
+-- EqualSupports
+#print axioms OrderFour.Advance.full_support
+#print axioms OrderFour.Advance.Witness.proper_support
+#print axioms OrderFour.Advance.Witness.entry
+#print axioms OrderFour.Advance.normalize
+#print axioms OrderFour.Advance.Witness.alternative
 
 -- Extension
 #print axioms OrderFour.Selections.combineCuts
@@ -640,6 +664,11 @@ import OrderFour
 -- LineThrough
 #print axioms OrderFour.Advance.take_line
 
+-- LocalLine
+#print axioms OrderFour.Advance.local_line
+#print axioms OrderFour.Advance.pair_profile
+#print axioms OrderFour.Advance.selected_profile
+
 -- LocalPeriod
 #print axioms OrderFour.Advance.prime_periodic
 #print axioms OrderFour.Advance.local_step
@@ -665,6 +694,11 @@ import OrderFour
 #print axioms OrderFour.Selections.carry_decision
 #print axioms OrderFour.Selections.common_flag
 #print axioms OrderFour.Selections.common_flag_right
+
+-- Majority
+#print axioms OrderFour.Advance.repeat_bool
+#print axioms OrderFour.Advance.onto_bool
+#print axioms OrderFour.Advance.Witness.major
 
 -- Marking
 #print axioms OrderFour.marked_zero
@@ -722,6 +756,13 @@ import OrderFour
 #print axioms OrderFour.Reduction.reduced_orthogonal
 #print axioms OrderFour.Reduction.red_shear
 
+-- NeighbourDigits
+#print axioms OrderFour.Advance.common_base
+#print axioms OrderFour.Advance.horizontal_div
+#print axioms OrderFour.Advance.one_deeper
+#print axioms OrderFour.Advance.Witness.below_p
+#print axioms OrderFour.Advance.Witness.below_q
+
 -- Neighbours
 #print axioms OrderFour.Rect.sign_even
 #print axioms OrderFour.Rect.Partition.disjoint_on_column
@@ -729,6 +770,12 @@ import OrderFour
 #print axioms OrderFour.Rect.Partition.odd_overlap
 #print axioms OrderFour.Rect.same_area
 #print axioms OrderFour.Rect.Partition.neighbour
+
+-- NeighbourSign
+#print axioms OrderFour.Advance.Witness.locate
+#print axioms OrderFour.Advance.Witness.at_same
+#print axioms OrderFour.Advance.Witness.twins
+#print axioms OrderFour.Advance.Witness.limited
 
 -- Nested
 #print axioms OrderFour.Changes.sum_full
@@ -1048,6 +1095,16 @@ import OrderFour
 #print axioms OrderFour.Tables.diagonal_restore
 #print axioms OrderFour.Tables.invert_four
 
+-- RestorePair
+#print axioms OrderFour.Advance.reverse_split
+#print axioms OrderFour.Advance.Witness.other_colour
+#print axioms OrderFour.Advance.Witness.complement
+#print axioms OrderFour.Advance.Witness.restore
+
+-- RestorePlan
+#print axioms OrderFour.Advance.Witness.plan
+#print axioms OrderFour.Advance.Witness.two_colour
+
 -- Reverse
 #print axioms OrderFour.Selections.Sheet.flagL
 #print axioms OrderFour.Selections.Sheet.flagR
@@ -1186,6 +1243,10 @@ import OrderFour
 #print axioms OrderFour.Atoms.singletonReadings
 #print axioms OrderFour.Atoms.inhabited_model
 
+-- StrictHalf
+#print axioms OrderFour.Advance.not_opposite
+#print axioms OrderFour.Advance.strict_half
+
 -- Successive
 #print axioms OrderFour.Changes.low_high
 #print axioms OrderFour.Changes.same_direction
@@ -1287,10 +1348,22 @@ import OrderFour
 #print axioms OrderFour.Changes.Switch.column_sum
 #print axioms OrderFour.Changes.Switch.double
 
+-- TwoColours
+#print axioms OrderFour.Advance.Witness.bigger
+#print axioms OrderFour.Advance.Witness.component
+#print axioms OrderFour.Advance.Witness.not_whole
+
 -- TwoOrders
 #print axioms OrderFour.Advance.digit_order
 #print axioms OrderFour.Advance.two_orders
 #print axioms OrderFour.Advance.cross_pair
+
+-- TwoRows
+#print axioms OrderFour.Advance.Witness.contained
+#print axioms OrderFour.Advance.Witness.pos
+#print axioms OrderFour.Advance.Witness.find
+#print axioms OrderFour.Advance.Witness.compatible
+#print axioms OrderFour.Advance.Witness.copy
 
 -- TwoSigns
 #print axioms OrderFour.Selections.Oriented.population

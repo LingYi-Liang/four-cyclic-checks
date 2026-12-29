@@ -4,6 +4,8 @@ Supplementary Lean 4 proofs for Jiahui Liang, *Common tiling complements for spe
 
 The paper considers distinct odd primes $p,q$, positive exponents $a,b$, and a fixed spectrum $Y$ with $|Y| \equiv 2 \pmod 4$. It constructs one tiling complement for **every** spectral partner of $Y$. **Lean verifies all conclusions for $m<2q$ or $mp\ge N$.** The proof for arbitrary $m$ in the stated congruence class still has an explicit construction hypothesis. The original supplementary files cited in the paper remain available at [v1.0.0](https://github.com/LingYi-Liang/four-cyclic-checks/tree/v1.0.0).
 
+[Proof map by section and lemma](COVERAGE.md) · [Explicit target types](Statements.lean) · [Reproducible checks](#reproduce-the-checks)
+
 ### Correction to the original checks
 
 In the archived version `v1.0.0`, `Atoms.Model` counted finite words by the suffix relation at every depth. That made its hypotheses impossible on a nonempty finite population. A longest word contributed to its own count but to none of its children. This affected the applicability of the atom and one-type lemmas. The abstract crossing theorem takes counts as input and did not have this defect.
@@ -99,6 +101,10 @@ When two coordinates remain, [ParityWeights](OrderFour/ParityWeights.lean) and [
 
 [OrbitLetters](OrderFour/OrbitLetters.lean), [RealLine](OrderFour/RealLine.lean) and [LineThrough](OrderFour/LineThrough.lean) turn compatible lines in the coefficient table into actual physical lines and identify the members of the partition. [SolidMove](OrderFour/SolidMove.lean) proves the two-axis choice of a legal skip or line for a one-colour parent. Both projections and arbitrary positive lengths are supported.
 
+[TwoRows](OrderFour/TwoRows.lean) and [ConstantLine](OrderFour/ConstantLine.lean) recover a physical line from the coefficient equality for two representative rows. [EqualSupports](OrderFour/EqualSupports.lean) classifies the signed table under support uniformity. [StrictHalf](OrderFour/StrictHalf.lean) rules out equality in the half-area bound by an odd-root obstruction. [NeighbourDigits](OrderFour/NeighbourDigits.lean) and [Majority](OrderFour/Majority.lean) use this to produce the needed pair inside the larger colour in a diagonal table.
+
+[CornerCount](OrderFour/CornerCount.lean), [CornerNeighbours](OrderFour/CornerNeighbours.lean), [RestorePair](OrderFour/RestorePair.lean) and [RestorePlan](OrderFour/RestorePlan.lean) prove the two-colour alternative for a whole wave with a separated pair of different colours. In the diagonal case the colour classes are equal halves. The plan locates actual complementary states, supplies the switches and separates the two signed line systems.
+
 ### At full odd depth
 
 [Terminal](OrderFour/Terminal.lean) uses the binary cyclotomic bound to prove that a complete odd label supports at most two rows. [FinalPair](OrderFour/FinalPair.lean) finds the unique mate of every two-row rectangle in an actual saturated partition. [FinishSwitch](OrderFour/FinishSwitch.lean) proves that these pairs admit a binary change and [Close](OrderFour/Close.lean) applies the changes on disjoint supports. [LastGrid](OrderFour/LastGrid.lean) converts arrival at full odd depth into a completed program and recovers the common counts on both axes. The argument is valid at arbitrary allowed cardinalities.
@@ -131,9 +137,12 @@ cd four-cyclic-checks
 lake exe cache get
 lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
+lake env lean -DwarningAsError=true Statements.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 951 public theorem declarations across 200 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+Alternatively, after preparing the dependencies, run `python verify.py` with Python 3. For an additional kernel replay use `python verify.py --replay`. The verifier displays the restricted and conditional types, checks every entry of the axiom report and reports the scope separately. [COVERAGE.md](COVERAGE.md) explains the negative control for the unrestricted theorem.
+
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 998 public theorem declarations across 213 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 

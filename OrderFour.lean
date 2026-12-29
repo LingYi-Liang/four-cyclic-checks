@@ -32,8 +32,11 @@ import OrderFour.CompletePaths
 import OrderFour.Completion
 import OrderFour.Components
 import OrderFour.Condition
+import OrderFour.ConstantLine
 import OrderFour.Continue
 import OrderFour.Contrast
+import OrderFour.CornerCount
+import OrderFour.CornerNeighbours
 import OrderFour.Cover
 import OrderFour.CoverFromChanges
 import OrderFour.CrossingExample
@@ -56,6 +59,7 @@ import OrderFour.EdgeDepth
 import OrderFour.EndBatches
 import OrderFour.Endpoint
 import OrderFour.Entrance
+import OrderFour.EqualSupports
 import OrderFour.Extension
 import OrderFour.Fibre
 import OrderFour.FilterBinary
@@ -92,10 +96,12 @@ import OrderFour.Ledger
 import OrderFour.Lift
 import OrderFour.LineSigns
 import OrderFour.LineThrough
+import OrderFour.LocalLine
 import OrderFour.LocalPeriod
 import OrderFour.LocalProjection
 import OrderFour.LocalTables
 import OrderFour.Lookback
+import OrderFour.Majority
 import OrderFour.Marking
 import OrderFour.MaskMatrix
 import OrderFour.Matcher
@@ -103,7 +109,9 @@ import OrderFour.Maximal
 import OrderFour.Mixed
 import OrderFour.Mutual
 import OrderFour.NativeMatrix
+import OrderFour.NeighbourDigits
 import OrderFour.Neighbours
+import OrderFour.NeighbourSign
 import OrderFour.Nested
 import OrderFour.NoGap
 import OrderFour.NoSplit
@@ -151,6 +159,8 @@ import OrderFour.RelativeSigns
 import OrderFour.ResidualCycle
 import OrderFour.Residues
 import OrderFour.Restore
+import OrderFour.RestorePair
+import OrderFour.RestorePlan
 import OrderFour.Reverse
 import OrderFour.ReverseLine
 import OrderFour.Roots
@@ -173,6 +183,7 @@ import OrderFour.Spectral
 import OrderFour.Stops
 import OrderFour.StopsFromPaths
 import OrderFour.StreamCounts
+import OrderFour.StrictHalf
 import OrderFour.Successive
 import OrderFour.Support
 import OrderFour.Switch
@@ -188,7 +199,9 @@ import OrderFour.Transport
 import OrderFour.TransportPath
 import OrderFour.Trials
 import OrderFour.Twice
+import OrderFour.TwoColours
 import OrderFour.TwoOrders
+import OrderFour.TwoRows
 import OrderFour.TwoSigns
 import OrderFour.Uniform
 import OrderFour.Uniqueness
