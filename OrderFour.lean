@@ -1,11 +1,15 @@
+import OrderFour.Adjacent
 import OrderFour.AdvanceLine
 import OrderFour.AdvanceRight
+import OrderFour.Aligned
 import OrderFour.Arithmetic
 import OrderFour.Arrival
 import OrderFour.Assembly
+import OrderFour.AtMostTwo
 import OrderFour.Atoms
 import OrderFour.AxisOnly
 import OrderFour.Balance
+import OrderFour.BalanceClass
 import OrderFour.Band
 import OrderFour.BelowSum
 import OrderFour.BelowTwice
@@ -21,12 +25,14 @@ import OrderFour.Certification
 import OrderFour.Character
 import OrderFour.Children
 import OrderFour.Choice
+import OrderFour.ChooseHalf
 import OrderFour.Circuit
 import OrderFour.Close
 import OrderFour.ColourCapacity
 import OrderFour.Colours
 import OrderFour.ColumnDigit
 import OrderFour.CommonOrder
+import OrderFour.CompareBands
 import OrderFour.CompleteAxis
 import OrderFour.CompletePaths
 import OrderFour.Completion
@@ -62,6 +68,7 @@ import OrderFour.Entrance
 import OrderFour.EqualSupports
 import OrderFour.Extension
 import OrderFour.Fibre
+import OrderFour.FibreCounts
 import OrderFour.FilterBinary
 import OrderFour.FilterKernel
 import OrderFour.FilterLine
@@ -117,6 +124,7 @@ import OrderFour.NoGap
 import OrderFour.NoSplit
 import OrderFour.Obstruction
 import OrderFour.OddRing
+import OrderFour.Offered
 import OrderFour.OmitAxis
 import OrderFour.OneAxis
 import OrderFour.OneColour
@@ -142,10 +150,15 @@ import OrderFour.Pool
 import OrderFour.Population
 import OrderFour.PrefixPhase
 import OrderFour.Preliminary
+import OrderFour.PreparedLine
+import OrderFour.PrimeSamples
 import OrderFour.ProductPaths
 import OrderFour.Program
 import OrderFour.Pure
 import OrderFour.Quarter
+import OrderFour.Quiet
+import OrderFour.QuietLine
+import OrderFour.QuietMove
 import OrderFour.RankSplit
 import OrderFour.RawBinary
 import OrderFour.Reach
@@ -176,6 +189,7 @@ import OrderFour.ShortSums
 import OrderFour.SignedCover
 import OrderFour.SignedProjection
 import OrderFour.Single
+import OrderFour.SingleMove
 import OrderFour.SliceCompare
 import OrderFour.Small
 import OrderFour.SolidMove
@@ -200,6 +214,7 @@ import OrderFour.TransportPath
 import OrderFour.Trials
 import OrderFour.Twice
 import OrderFour.TwoColours
+import OrderFour.TwoLevels
 import OrderFour.TwoOrders
 import OrderFour.TwoRows
 import OrderFour.TwoSigns
@@ -207,6 +222,7 @@ import OrderFour.Uniform
 import OrderFour.Uniqueness
 import OrderFour.WaveTable
 import OrderFour.Weights
+import OrderFour.WholeMove
 import OrderFour.WholePattern
 import OrderFour.Width
 import OrderFour.Window
