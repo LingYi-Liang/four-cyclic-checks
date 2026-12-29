@@ -48,13 +48,19 @@ Start at [FromFilters](OrderFour/FromFilters.lean). The implications `Selections
 
 [SameType](OrderFour/SameType.lean) and [Hybrid](OrderFour/Hybrid.lean) prove the comparison for one side of Lemma 6.2. When types coincide, any two passing paths under common targets meet, so the valid selections can be spliced along the type. Two-tree uniqueness then gives equality of the selected positions on the low part.
 
+### Comparing independent sign systems
+
+[TwoSigns](OrderFour/TwoSigns.lean) reduces the construction to one sign at a time. The two runs may choose different operations, type masks, numbers of odd tests and physical positions. [Permutations](OrderFour/Permutations.lean) realizes an arbitrary target in a fixed column. [Single](OrderFour/Single.lean) derives validity on each half for one sign. [Join](OrderFour/Join.lean) and [LastGate](OrderFour/LastGate.lean) put the two systems together after the type masks have been identified.
+
+The [direct direction proof](DIRECTION.md) replaces the paper's global projection construction. [DirectMask](OrderFour/DirectMask.lean) derives the common type from signed covers of individual binary panels in the two orientations. It uses actual matrix entries and a nonzero quotient ring constructed in [OddRing](OrderFour/OddRing.lean). The alternative route in [Direction](OrderFour/Direction.lean) uses the unreduced projection relations explicitly.
+
 ### Current boundary of the formal proof
 
-The general theorem is **conditional** on `Selections.FilterConstruction`. The remaining task is to construct `Selections.Filters` for every spectral pair of size at least six in the paper's range. These are the precise missing inputs.
+The general implication is still **conditional**. The target `Selections.OneSignConstruction` in [TwoSigns](OrderFour/TwoSigns.lean) asks for a system of operations on one deformed matrix at a time for any spectral pair in the paper's range and of size at least six. The verified implication `OneSignConstruction.filters` produces the input to the proof above. In particular, agreement of the two systems is no longer an input.
 
-1. Construct the two sign-matrix processes. The table identities, the area and neighbour arguments and some recovery rules have been proved. The exhaustive existence proof covering Appendices B–E has not been formalized.
-2. Supply valid runs of the local filtering relation under every target, in both orientations, with a common surviving support for the two signs. This involves history consistency at restorations and connecting the projections in Sections 5–6 to the actual processes.
-3. Derive the common masks, the initial `Walk` paths and the reversed depth inequalities `Overlap` from these processes.
+1. Construct the sign-matrix processes. The table identities, area and neighbour arguments and several recovery rules are proved. The exhaustive existence proof in Appendices B–E remains open in Lean.
+2. Derive the filtered runs in each orientation, the count labels, the initial paths and the last-gate geometry from those processes. This requires history consistency through restorations.
+3. Prove that the actual binary operations give the signed panel covers, with the required direction along each route.
 
 The integer target and this construction are alternative routes to the same conclusions. Neither is asserted as an axiom. A successful build of the implications does not certify their antecedents.
 
@@ -70,7 +76,7 @@ lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 478 public theorem declarations across 91 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 566 public theorem declarations across 109 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 

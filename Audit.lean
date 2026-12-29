@@ -47,6 +47,11 @@ import OrderFour
 #print axioms OrderFour.Balance.Complete.equalChildren
 #print axioms OrderFour.Balance.Complete.zero
 
+-- BlockCommute
+#print axioms OrderFour.Direct.commute_transfer
+#print axioms OrderFour.Direct.remove_low
+#print axioms OrderFour.Direct.high_read
+
 -- Blocks
 #print axioms OrderFour.Filtering.Orth.reverse
 #print axioms OrderFour.Filtering.Run.sparse
@@ -195,6 +200,15 @@ import OrderFour
 #print axioms OrderFour.Digits.memZero
 #print axioms OrderFour.Digits.size
 
+-- Direction
+#print axioms OrderFour.Reduction.Planes.reduced
+#print axioms OrderFour.Reduction.Planes.mask
+#print axioms OrderFour.Reduction.same_direction
+
+-- DirectMask
+#print axioms OrderFour.Direct.Cover.readout
+#print axioms OrderFour.Direct.same_type
+
 -- Double
 #print axioms OrderFour.Selections.Two.swap
 #print axioms OrderFour.Selections.Two.count
@@ -203,6 +217,17 @@ import OrderFour
 #print axioms OrderFour.Selections.side_child
 #print axioms OrderFour.Selections.Two.split
 #print axioms OrderFour.Selections.Two.skip
+
+-- DualMask
+#print axioms OrderFour.Direct.turn_entry
+#print axioms OrderFour.Direct.turn_mul
+#print axioms OrderFour.Direct.entry_swap
+#print axioms OrderFour.Direct.adj_swap
+#print axioms OrderFour.Direct.turn_cut
+#print axioms OrderFour.Direct.turn_raw
+#print axioms OrderFour.Direct.turn_back
+#print axioms OrderFour.Direct.turn_indicator
+#print axioms OrderFour.Direct.Cover.dual
 
 -- Edge
 #print axioms OrderFour.Filtering.binary_test
@@ -328,11 +353,26 @@ import OrderFour
 #print axioms OrderFour.Histories.Readings.good
 #print axioms OrderFour.Histories.Readings.intersection
 
+-- Join
+#print axioms OrderFour.Selections.Oriented.same
+
+-- LastGate
+#print axioms OrderFour.Selections.depth_test
+#print axioms OrderFour.Selections.Last.overlap
+#print axioms OrderFour.Selections.Oriented.combine
+#print axioms OrderFour.Selections.Twin.filters
+
 -- Lift
 #print axioms OrderFour.Line.integers
 #print axioms OrderFour.Line.lift_at
 #print axioms OrderFour.Line.of_common
 #print axioms OrderFour.Line.periodic
+
+-- LocalProjection
+#print axioms OrderFour.Direct.transpose_act
+#print axioms OrderFour.Direct.localize
+#print axioms OrderFour.Direct.act_formula
+#print axioms OrderFour.Direct.act_value
 
 -- LocalTables
 #print axioms OrderFour.Tables.Additive.positive
@@ -354,6 +394,14 @@ import OrderFour
 #print axioms OrderFour.reflected_subset
 #print axioms OrderFour.hit_from_uniform
 
+-- MaskMatrix
+#print axioms OrderFour.Direct.cut_sum
+#print axioms OrderFour.Direct.red_cut
+#print axioms OrderFour.Direct.red_indicator
+#print axioms OrderFour.Direct.coeff_eq
+#print axioms OrderFour.Direct.low_commute
+#print axioms OrderFour.Direct.Cover.forward
+
 -- Mixed
 #print axioms OrderFour.single_axis
 #print axioms OrderFour.mixed_order
@@ -367,6 +415,17 @@ import OrderFour
 #print axioms OrderFour.Selections.away
 #print axioms OrderFour.Selections.Mutual.align
 #print axioms OrderFour.Selections.Mutual.later
+
+-- NativeMatrix
+#print axioms OrderFour.Reduction.adj_mem
+#print axioms OrderFour.Reduction.adj_same
+#print axioms OrderFour.Reduction.red_raw
+#print axioms OrderFour.Reduction.red_back
+#print axioms OrderFour.Reduction.red_add
+#print axioms OrderFour.Reduction.eval_inj
+#print axioms OrderFour.Reduction.orthogonal
+#print axioms OrderFour.Reduction.reduced_orthogonal
+#print axioms OrderFour.Reduction.red_shear
 
 -- Neighbours
 #print axioms OrderFour.Rect.sign_even
@@ -386,6 +445,17 @@ import OrderFour
 #print axioms OrderFour.Selections.blocked
 #print axioms OrderFour.Selections.Mutual.paired
 #print axioms OrderFour.Selections.stop
+
+-- OddRing
+#print axioms OrderFour.Reduction.proper
+#print axioms OrderFour.Reduction.two_zero
+#print axioms OrderFour.Reduction.char_two
+#print axioms OrderFour.Reduction.neg
+#print axioms OrderFour.Reduction.root_mem
+#print axioms OrderFour.Reduction.inverse_mem
+#print axioms OrderFour.Reduction.phase_mem
+#print axioms OrderFour.Reduction.entry_same
+#print axioms OrderFour.Reduction.entry_ne
 
 -- OneAxis
 #print axioms OrderFour.Selections.Plan.selfPass
@@ -414,6 +484,12 @@ import OrderFour
 #print axioms OrderFour.Selections.split_card
 #print axioms OrderFour.Selections.pair_targets
 
+-- Panel
+#print axioms OrderFour.Direct.part_sum
+#print axioms OrderFour.Direct.Panel.colOff
+#print axioms OrderFour.Direct.Panel.rowOff
+#print axioms OrderFour.Direct.Panel.read
+
 -- Partitions
 #print axioms OrderFour.Rect.Pairing.reverse
 #print axioms OrderFour.Rect.Pairing.character
@@ -431,6 +507,12 @@ import OrderFour
 #print axioms OrderFour.Line.offset
 #print axioms OrderFour.Line.moments
 #print axioms OrderFour.Line.fibres
+
+-- Permutations
+#print axioms OrderFour.Selections.chosen_target
+#print axioms OrderFour.Selections.Live.sub
+#print axioms OrderFour.Selections.Live.test
+#print axioms OrderFour.Selections.Live.pass
 
 -- Physical
 #print axioms OrderFour.Filtering.sign_step
@@ -508,6 +590,16 @@ import OrderFour
 #print axioms OrderFour.Rect.two_direction_recovery
 #print axioms OrderFour.Rect.restore_state
 
+-- ReducedKernel
+#print axioms OrderFour.Direct.red_inner
+#print axioms OrderFour.Direct.red_act
+#print axioms OrderFour.Direct.cast_inner
+#print axioms OrderFour.Direct.cast_act
+#print axioms OrderFour.Direct.low_support
+#print axioms OrderFour.Direct.local_sum
+#print axioms OrderFour.Direct.odd_one
+#print axioms OrderFour.Direct.local_mask
+
 -- Reflection
 #print axioms OrderFour.Pure.period
 #print axioms OrderFour.Pure.fixed_nonzero
@@ -575,6 +667,17 @@ import OrderFour
 #print axioms OrderFour.Selections.Sheet.pass
 #print axioms OrderFour.Selections.Sheet.opening
 
+-- SignedCover
+#print axioms OrderFour.Direct.Cover.expand
+#print axioms OrderFour.Direct.Cover.rowsZero
+#print axioms OrderFour.Direct.Cover.colsZero
+#print axioms OrderFour.Direct.Cover.direction
+
+-- Single
+#print axioms OrderFour.Selections.Single.two
+#print axioms OrderFour.Selections.Single.half
+#print axioms OrderFour.Selections.Single.on_low
+
 -- SliceCompare
 #print axioms OrderFour.Selections.seq_prefix
 #print axioms OrderFour.Selections.clash_digit
@@ -623,11 +726,23 @@ import OrderFour
 #print axioms OrderFour.Tiling.collision
 #print axioms OrderFour.Tiling.common
 
+-- Transport
+#print axioms OrderFour.Reduction.reduce_transport
+#print axioms OrderFour.Reduction.on_different
+#print axioms OrderFour.Reduction.commute_low
+#print axioms OrderFour.Reduction.zero_gram
+
 -- Trials
 #print axioms OrderFour.Selections.Trials.gate
 #print axioms OrderFour.Selections.Trials.outputs
 #print axioms OrderFour.Selections.binary_labels
 #print axioms OrderFour.Selections.Trials.different
+
+-- TwoSigns
+#print axioms OrderFour.Selections.Oriented.population
+#print axioms OrderFour.Selections.same_counts
+#print axioms OrderFour.Selections.OneSign.combine
+#print axioms OrderFour.Selections.OneSignConstruction.filters
 
 -- Uniform
 #print axioms OrderFour.Uniform.paired_even
@@ -661,3 +776,12 @@ import OrderFour
 #print axioms OrderFour.Line.periodize_L2
 #print axioms OrderFour.Line.unfold_integral
 #print axioms OrderFour.Line.periodize_coeff
+
+-- ZeroBlocks
+#print axioms OrderFour.Direct.forward_gram
+#print axioms OrderFour.Direct.masked_rows
+#print axioms OrderFour.Direct.masked_cols
+#print axioms OrderFour.Direct.row_zeros
+#print axioms OrderFour.Direct.col_zeros
+#print axioms OrderFour.Direct.comm
+#print axioms OrderFour.Direct.cancel_count
