@@ -75,7 +75,7 @@ def audit(output, names):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay", action="store_true", help="Replay imports and the library in an empty Lean environment.")
-    parser.add_argument("--full", metavar="DECLARATION", help="Also require a named audited theorem of the unrestricted finite type.")
+    parser.add_argument("--full", metavar="DECLARATION", default="OrderFour.Paper.full", help="Check this audited declaration against Contract.Full (default: OrderFour.Paper.full).")
     args = parser.parse_args()
     modules, names = inventory()
     run("lake", "--wfail", "build")
@@ -84,20 +84,17 @@ def main():
     run(*lean, "Statements.lean")
     print(f"Checked {len(names)} public theorems in {len(modules)} modules.")
     print(f"Transitive axioms used {sorted(deps)}")
+    if args.full not in names:
+        fail("The requested full theorem is not in the audited inventory.")
+    probe = read("Statements.lean") + "\nexample : OrderFour.Contract.Full := @" + args.full + "\n"
+    run(*lean, "--stdin", source=probe, capture=True)
+    print(f"Full finite type checked for {args.full}.")
+    print("Checked common complement, reflected zeros, first differences and periodic-grid consequence.")
     if args.replay:
+        print("Starting fresh kernel replay.", flush=True)
         run("lake", "env", "leanchecker", "--fresh", "-v", "OrderFour")
         print("Fresh kernel replay passed.")
-    if args.full:
-        if args.full not in names:
-            fail("The requested full theorem is not in the audited inventory.")
-        # Direct type assignment. No local construction assumptions or tactics.
-        probe = read("Statements.lean") + "\nexample : OrderFour.Contract.Full := @" + args.full + "\n"
-        run(*lean, "--stdin", source=probe)
-        print(f"Full finite type checked for {args.full}.")
-    else:
-        print("All sizes: partition process, size formula and divisibility.")
-        print("All conclusions: m < 2q or N <= mp. General derivation assumes Paper.Remaining.")
-        print("No proof of the unrestricted finite claim has been certified by this run.")
+    print("Scope: the stated family of cyclic groups and its periodic-grid application.")
 
 
 if __name__ == "__main__":

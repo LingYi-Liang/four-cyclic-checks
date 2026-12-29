@@ -1,14 +1,17 @@
 # Proof coverage
 
-The identifiers below use the numbering in [the archived preprint](https://doi.org/10.5281/zenodo.25732070). Some arguments have been replaced by shorter implications. A reduction with an unproved input is different from a proof from the original hypotheses.
+The identifiers below use the numbering in [the archived preprint](https://doi.org/10.5281/zenodo.25732070). The proof establishes the full finite theorem and the stated real-line consequence under their original hypotheses. Several intermediate arguments take a different route. The [technical guide](PROOF.md) explains these choices.
 
-## What can be checked now
+## Endpoints
 
-- For **all** sizes in the paper, [Process.general_size](OrderFour/GeneralSize.lean) proves $m=2p^u q^v$ with $0\le u\le a$ and $0\le v\le b$. [Process.general_divisibility](OrderFour/GeneralSize.lean) proves $m\mid N$. Both start from the spectral pair and the congruence. There is no process hypothesis.
-- [Process.partition_process](OrderFour/PartitionProcess.lean) proves there is a finite journey of saturated partitions for each sign, from single columns to single rows. [Journey.reverse](OrderFour/ReverseJourney.lean) proves reversal. The journey does not yet supply the labelled records used in the later sections.
-- [Paper.outer](OrderFour/Paper.lean) proves the entire conjunction in Theorem 1.1 from the original spectral and congruence hypotheses with $m<2q$ or $mp\ge N$. The exponents are arbitrary positive integers. The lower range includes an independent ternary argument described in [RANGE.md](RANGE.md).
-- [Paper.outer_common](OrderFour/Paper.lean) fixes the spectrum and its explicit complement before quantifying over the partner. [Paper.outer_periodic](OrderFour/Paper.lean) proves the fibre application in these ranges.
-- [Paper.conditional](OrderFour/Paper.lean) covers all sizes **if supplied with** `Paper.Remaining`. The construction of its diagrams for every required pair is open in Lean.
+| Statement | Lean declaration |
+|---|---|
+| Theorem 1.1, precise finite type | [`Paper.full`](OrderFour/MainTheorem.lean) |
+| One choice before all partners | [`Paper.fixed_spectrum`](OrderFour/MainTheorem.lean) |
+| Finite theorem with explicit exponentials and remainder tests | [`Statement.theorem_one`](OrderFour/TheoremOne.lean) |
+| Periodic spectrum of a bounded measure-one set | [`Paper.periodic`](OrderFour/MainTheorem.lean), [`Statement.periodic_grid`](OrderFour/PeriodicGrid.lean) |
+| Existence of labelled records for each sign | [`Process.diagrams`](OrderFour/CompleteDiagram.lean) |
+| Examples realizing every possible size | [`Statement.realised`](OrderFour/Examples.lean) |
 
 ## Proof map
 
@@ -16,7 +19,7 @@ The identifiers below use the numbering in [the archived preprint](https://doi.o
 |---|---|---|
 | Theorem 1.1 | [Endpoint](OrderFour/Endpoint.lean), [Paper](OrderFour/Paper.lean) | Exact reflected zeros, their counts, size, separation in both orientations and tiling are derived from the first-difference property. The unrestricted property is equivalent to the finite claim. |
 | Section 2 | [Spectral](OrderFour/Spectral.lean), [Shears](OrderFour/Shears.lean), [Deformation](OrderFour/Deformation.lean), [Saturation](OrderFour/Saturation.lean), [Partitions](OrderFour/Partitions.lean) | Actual characters, two sign matrices, the area bound and wave identities. |
-| Proposition 2.1 | [Program](OrderFour/Program.lean), [Diagram](OrderFour/Diagram.lean) | [PartitionProcess](OrderFour/PartitionProcess.lean) proves existence of the unlabelled sequence. The passage from such a sequence to a complete record of cuts, marks and paths is missing. |
+| Proposition 2.1 | [Program](OrderFour/Program.lean), [Diagram](OrderFour/Diagram.lean) | [PartitionProcess](OrderFour/PartitionProcess.lean) proves existence of the unlabelled sequence. [Tape](OrderFour/Tape.lean) and [CompleteDiagram](OrderFour/CompleteDiagram.lean) derive the marks, paths, cuts and both entrances from that sequence. |
 | Lemmas 3.1–3.3, Corollaries 3.4–3.5 | [CompletePaths](OrderFour/CompletePaths.lean), [Grid](OrderFour/Grid.lean), [Intersection](OrderFour/Intersection.lean), [Uniqueness](OrderFour/Uniqueness.lean), [Targets](OrderFour/Targets.lean) | The two-tree proofs use valid selections on the labelled populations. |
 | Lemmas 4.1–4.2 | [Maximal](OrderFour/Maximal.lean), [Past](OrderFour/Past.lean), [Track](OrderFour/Track.lean) | A phase-ratio invariant replaces the last-meeting argument and suffices to propagate masks through a restoration. |
 | Proposition 4.3, Corollary 4.4 | [Completion](OrderFour/Completion.lean), [Arrival](OrderFour/Arrival.lean), [Cut](OrderFour/Cut.lean), [BlockAtCut](OrderFour/BlockAtCut.lean), [Entrance](OrderFour/Entrance.lean) | An unfiltered program produces the filtered runs. Fragments read up to the same cut prove the product description of passing entries. Initial trees supply the first visits. |
@@ -30,10 +33,12 @@ The identifiers below use the numbering in [the archived preprint](https://doi.o
 | Appendices C–D | [WholePattern](OrderFour/WholePattern.lean), [InteriorSplit](OrderFour/InteriorSplit.lean), [Restore](OrderFour/Restore.lean) | The parity pattern, several local comparisons and sign inversion are available. [WholeCases](OrderFour/WholeCases.lean) isolates the remaining alternatives with three or four colours. A repeated colour gives the detection lemma. [ParallelChange](OrderFour/ParallelChange.lean) proves the detected half-size test and [WidePosition](OrderFour/WidePosition.lean) proves the restoration step in D.1. [Matching](OrderFour/Matching.lean) and [DoubleLines](OrderFour/DoubleLines.lean) close the local diagonal alternative. [FullSheet](OrderFour/FullSheet.lean), [ParallelMove](OrderFour/ParallelMove.lean) and [ThreeFork](OrderFour/ThreeFork.lean) close the full table and every parallel case with a separated row pair of different colours. [LocalReduction](OrderFour/LocalReduction.lean) isolates the ternary line with no such pair, excluded below. |
 | Appendix E | [BoundaryMove](OrderFour/BoundaryMove.lean), [LastGrid](OrderFour/LastGrid.lean) | The one-axis alternatives and terminal switches are proved under the stage hypotheses. [BothTrees](OrderFour/BothTrees.lean) proves both arithmetic inductions for Lemma E.1 at the level of counts. [ResidueTrees](OrderFour/ResidueTrees.lean) derives the count laws from labelled residue data and the spectral equations. The assignments are constructed in [QPrefixes](OrderFour/QPrefixes.lean) and [ReturnParity](OrderFour/ReturnParity.lean). [HiddenRows](OrderFour/HiddenRows.lean) derives the pattern. [RebasedColumns](OrderFour/RebasedColumns.lean) changes origins. [InteriorProgress](OrderFour/InteriorProgress.lean) excludes the ternary case and gives a candidate at any reached two-axis group. See [LeastStage](OrderFour/LeastStage.lean) for the termination argument and [FinalDepth](OrderFour/FinalDepth.lean) for the last cut. |
 
-The examples and literature discussion are outside the proof target. This formalization concerns the stated family of cyclic groups and its periodic application. It does not settle the one-dimensional Fuglede conjecture.
+The illustrative examples and literature discussion in the PDF are outside the proof target. This formalization concerns the stated family of cyclic groups and its periodic application. It does not settle the one-dimensional Fuglede conjecture.
 
 ## How to read a successful run
 
-[Statements.lean](Statements.lean) type-checks the restricted statements and the general implication separately. It prints the extra construction input. [verify.py](verify.py) checks the import list, the public theorem inventory, and the output of the transitive axiom audit. It optionally replays the library with its dependencies in Lean's own kernel. This kernel replay is an additional check within Lean.
+[Statements.lean](Statements.lean) assigns `@OrderFour.Paper.full` to the original `OrderFour.Contract.Full` type. It checks the fixed-spectrum quantifier order, the conclusion for the first differences in each set’s own zero positions, both intermediate construction inputs and the periodic statement. The [alternative formulation](OrderFour/Literal.lean) uses no internal process records.
 
-For a full proof the audited library must also supply a theorem of the exact type `OrderFour.Contract.Full`. With the current library, passing `--full OrderFour.Paper.conditional` is a negative control. Lean rejects the assignment because the general implication still needs a construction and returns a conjunction. A future proof can expose the stated finite claim in a wrapper of the required type. The periodic consequence then follows from `Paper.FiniteClaim.periodic`.
+[verify.py](verify.py) checks the import list, the public theorem inventory, the output of the transitive axiom audit and the general target type. The extra `--replay` flag replays the library and its dependencies in a fresh Lean kernel environment. No additional model or external proof oracle is required.
+
+As a negative control, the older reduction `Paper.conditional` still fails the same direct assignment, since it expects a construction argument and returns a conjunction. [Paper.construction](OrderFour/MainTheorem.lean) now derives its input from the spectral data. The proof of `Paper.full` uses the general construction directly.

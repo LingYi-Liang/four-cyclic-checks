@@ -1,6 +1,6 @@
 # Reading the direction directly from signed rectangle covers
 
-This is the argument implemented by [DirectMask](OrderFour/DirectMask.lean) and [TwoSigns](OrderFour/TwoSigns.lean). It replaces the construction of global projections in the direction comparison. The input is a pair of signed rectangle covers for each sign matrix. Establishing those covers for every spectral pair is still a separate obligation.
+This is the argument implemented by [DirectMask](OrderFour/DirectMask.lean) and [TwoSigns](OrderFour/TwoSigns.lean). It replaces the construction of global projections in the direction comparison. The input is a pair of signed rectangle covers for each sign matrix. The covers are supplied by [CompleteDiagram](OrderFour/CompleteDiagram.lean) and [Paper.assemble](OrderFour/Paper.lean).
 
 ## Local calculation
 

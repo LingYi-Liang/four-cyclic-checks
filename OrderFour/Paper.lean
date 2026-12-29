@@ -74,8 +74,8 @@ theorem outer_periodic (h : Primes p q) (ha : 0<a) (hb : 0<b)
   exact OrderFour.Line.of_common hm bound mu (by positivity) (one_div_mul_cancel hp.ne')
     orth (outer_common h ha hb two out)
 
-theorem recorded (sp : Spectral A B) (two : B.card%4=2)
-    (make : ∀ e, Nonempty (Diagram h A B e)) : Hits h A B := by
+theorem assemble (sp : Spectral A B) (two : B.card%4=2)
+    (make : ∀ e, Nonempty (Diagram h A B e)) : Nonempty (Process h A B) := by
   have odd := Nat.coprime_two_left.mp ((h.cp.pow_right a).mul_right (h.cq.pow_right b))
   have eq := Nat.mul_assoc 4 (p^a) (q^b)
   have one (e : Bool) : ∃ t : OneSign h A B e,
@@ -88,10 +88,15 @@ theorem recorded (sp : Spectral A B) (two : B.card%4=2)
   obtain ⟨t,lr,rl⟩ := one false
   obtain ⟨u,_⟩ := one true
   obtain ⟨f⟩ := t.combine sp two u lr rl
-  obtain ⟨w⟩ := f.process sp
+  exact f.process sp
+
+theorem recorded (sp : Spectral A B) (two : B.card%4=2)
+    (make : ∀ e, Nonempty (Diagram h A B e)) : Hits h A B := by
+  obtain ⟨w⟩ := assemble sp two make
   exact w.hits sp
 
-/-- This construction problem is still open in the formalization. -/
+/-- The input of the earlier range-based argument. It is now proved
+by Paper.construction in MainTheorem. -/
 def Remaining (h : Primes p q) (a b : ℕ) : Prop :=
   ∀ A B : Finset (Cyclic p q a b), Spectral A B → B.card%4=2 →
     2*q ≤ B.card → B.card*p < 4*p^a*q^b →
