@@ -4,6 +4,7 @@ import OrderFour.Assembly
 import OrderFour.Atoms
 import OrderFour.AxisOnly
 import OrderFour.Balance
+import OrderFour.BelowSum
 import OrderFour.BinaryPanel
 import OrderFour.BlockAtCut
 import OrderFour.BlockCommute
@@ -28,6 +29,7 @@ import OrderFour.Cover
 import OrderFour.CoverFromChanges
 import OrderFour.CrossingExample
 import OrderFour.Cut
+import OrderFour.Cycles
 import OrderFour.Cylinder
 import OrderFour.Deformation
 import OrderFour.Digits
@@ -114,6 +116,7 @@ import OrderFour.Sector
 import OrderFour.SeparateRoots
 import OrderFour.Shears
 import OrderFour.Sheets
+import OrderFour.ShortSums
 import OrderFour.SignedCover
 import OrderFour.SignedProjection
 import OrderFour.Single

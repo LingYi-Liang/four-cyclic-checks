@@ -19,7 +19,9 @@ The current [Atoms](OrderFour/Atoms.lean) uses coordinate streams. Finite digits
 
 ## An unconditional range
 
-[Small](OrderFour/Small.lean) gives the full finite conclusions, the uniform complement and the real-line consequence for $m<q$ with arbitrary positive exponents. The declarations `OrderFour.Small.pair`, `OrderFour.Small.common` and `OrderFour.Small.periodic` do not depend on the construction hypothesis.
+[BelowSum](OrderFour/BelowSum.lean) gives **all finite conclusions, the common complement and the periodic-spectrum consequence** for $m<p+q$ with arbitrary positive exponents. The declarations `OrderFour.Small.below_sum`, `OrderFour.Small.below_sum_common` and `OrderFour.Small.below_sum_periodic` do not depend on the construction hypothesis.
+
+[Cycles](OrderFour/Cycles.lean) removes a complete $q$-cycle of actual character values. Below this threshold it would leave an odd vanishing sum with fewer than $p$ terms. [ShortSums](OrderFour/ShortSums.lean) uses the absence of a cycle in the signed additive table. This argument works for the one-sided first-difference condition at any size where no row difference sees such a cycle. [Small](OrderFour/Small.lean) gives a shorter argument when $m<q$.
 
 [SignedProjection](OrderFour/SignedProjection.lean) and [OmitAxis](OrderFour/OmitAxis.lean) prove that a character zero either gives the binary zero or forces all branches at a relevant odd digit to occur under one parent. [Residues](OrderFour/Residues.lean), [Branches](OrderFour/Branches.lean) and [FullDigit](OrderFour/FullDigit.lean) show when a full digit must give a pure zero. [Thin](OrderFour/Thin.lean) bounds the cardinality by encoding a point by its four-valued coordinate and the appropriate reflected digits. These arguments also give a structural criterion independent of the size bound.
 
@@ -100,7 +102,7 @@ lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 726 public theorem declarations across 145 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 739 public theorem declarations across 148 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 

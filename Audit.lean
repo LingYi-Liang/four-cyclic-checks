@@ -52,6 +52,14 @@ import OrderFour
 #print axioms OrderFour.Balance.Complete.equalChildren
 #print axioms OrderFour.Balance.Complete.zero
 
+-- BelowSum
+#print axioms OrderFour.Small.Free.bound
+#print axioms OrderFour.Small.Free.hits
+#print axioms OrderFour.Small.sum_hits
+#print axioms OrderFour.Small.below_sum
+#print axioms OrderFour.Small.below_sum_common
+#print axioms OrderFour.Small.below_sum_periodic
+
 -- BinaryPanel
 #print axioms OrderFour.Changes.binary_fibre
 #print axioms OrderFour.Changes.Switch.split_eq
@@ -231,6 +239,11 @@ import OrderFour
 #print axioms OrderFour.History.Cut.pre
 #print axioms OrderFour.History.Cut.post
 #print axioms OrderFour.History.Cut.product
+
+-- Cycles
+#print axioms OrderFour.Small.Cycle.remove
+#print axioms OrderFour.Small.bin_even
+#print axioms OrderFour.Small.no_cycle
 
 -- Cylinder
 #print axioms OrderFour.Selections.conflict
@@ -828,6 +841,12 @@ import OrderFour
 #print axioms OrderFour.Selections.Sheet.path
 #print axioms OrderFour.Selections.Sheet.pass
 #print axioms OrderFour.Selections.Sheet.opening
+
+-- ShortSums
+#print axioms OrderFour.Small.per_q
+#print axioms OrderFour.Small.bin_or_full
+#print axioms OrderFour.Small.off
+#print axioms OrderFour.Small.mono_p
 
 -- SignedCover
 #print axioms OrderFour.Direct.Cover.expand
