@@ -35,6 +35,12 @@ import OrderFour
 #print axioms OrderFour.Advance.Aligned.kernel
 #print axioms OrderFour.Advance.Aligned.uniform
 
+-- Anchor
+#print axioms OrderFour.Ternary.Anchor.even
+#print axioms OrderFour.Ternary.Anchor.odd
+#print axioms OrderFour.Ternary.initial
+#print axioms OrderFour.Ternary.Invariant.no_even
+
 -- Arithmetic
 #print axioms OrderFour.Contrast.tally_char
 #print axioms OrderFour.Contrast.mask_iff
@@ -148,6 +154,12 @@ import OrderFour
 #print axioms OrderFour.Filtering.Sparse.column
 #print axioms OrderFour.Filtering.Sparse.row
 #print axioms OrderFour.Filtering.Sparse.follow
+
+-- BothTrees
+#print axioms OrderFour.Ternary.no_extra
+#print axioms OrderFour.Ternary.ForwardTree.locate
+#print axioms OrderFour.Ternary.ForwardTree.witness
+#print axioms OrderFour.Ternary.obstruction
 
 -- BoundaryMove
 #print axioms OrderFour.Advance.Boundary.ann
@@ -291,6 +303,13 @@ import OrderFour
 #print axioms OrderFour.two_terms
 #print axioms OrderFour.size_two_hit
 #print axioms OrderFour.size_two
+
+-- Concentration
+#print axioms OrderFour.Ternary.Release.part
+#print axioms OrderFour.Ternary.Focus.keep
+#print axioms OrderFour.Ternary.Focus.odd_column
+#print axioms OrderFour.Ternary.Focus.unique_colour
+#print axioms OrderFour.Ternary.Focus.off_counts
 
 -- Condition
 #print axioms OrderFour.Selections.tail_next
@@ -1083,6 +1102,11 @@ import OrderFour
 
 -- Pool
 
+-- Pooled
+#print axioms OrderFour.Ternary.vanish_pool
+#print axioms OrderFour.Ternary.parity_sum
+#print axioms OrderFour.Ternary.preserve_vectors
+
 -- Population
 #print axioms OrderFour.Histories.Axis.root
 #print axioms OrderFour.Histories.Readings.root
@@ -1245,6 +1269,15 @@ import OrderFour
 #print axioms OrderFour.Advance.LastTable.relative
 #print axioms OrderFour.Advance.LastTable.group_line
 
+-- Release
+#print axioms OrderFour.Ternary.positive_cell
+#print axioms OrderFour.Ternary.collected
+#print axioms OrderFour.Ternary.Release.first
+#print axioms OrderFour.Ternary.Release.other
+#print axioms OrderFour.Ternary.Release.concentrated
+#print axioms OrderFour.Ternary.Release.both
+#print axioms OrderFour.Ternary.Release.winner
+
 -- Repeated
 #print axioms OrderFour.Advance.repeated
 
@@ -1394,6 +1427,16 @@ import OrderFour
 #print axioms OrderFour.Selections.AxisTests.valid
 #print axioms OrderFour.Selections.AxisTests.compare
 
+-- Slopes
+#print axioms OrderFour.Ternary.labels_live
+#print axioms OrderFour.Ternary.linear_E
+#print axioms OrderFour.Ternary.linear_O
+#print axioms OrderFour.Ternary.linear_T
+#print axioms OrderFour.Ternary.slopes
+#print axioms OrderFour.Ternary.persist
+#print axioms OrderFour.Ternary.persist_T
+#print axioms OrderFour.Ternary.both_parities
+
 -- Small
 #print axioms OrderFour.Small.Thin.hits
 #print axioms OrderFour.Small.results
@@ -1468,6 +1511,10 @@ import OrderFour
 #print axioms OrderFour.Terminal.Together.join
 #print axioms OrderFour.Terminal.Together.fixed
 
+-- TernaryTree
+#print axioms OrderFour.Ternary.ReturnTree.advance
+#print axioms OrderFour.Ternary.ReturnTree.impossible
+
 -- Thin
 #print axioms OrderFour.Small.of_card
 #print axioms OrderFour.Small.erase_binary
@@ -1506,6 +1553,12 @@ import OrderFour
 #print axioms OrderFour.History.Track.symm
 #print axioms OrderFour.History.clash_insert
 #print axioms OrderFour.History.Track.line
+
+-- TransferTernary
+#print axioms OrderFour.Ternary.empty_release
+#print axioms OrderFour.Ternary.concentrated_release
+#print axioms OrderFour.Ternary.Release.move
+#print axioms OrderFour.Ternary.Release.persist
 
 -- Transit
 #print axioms OrderFour.Changes.Transit.id
@@ -1593,6 +1646,13 @@ import OrderFour
 #print axioms OrderFour.Uniform.Stops.highEven
 #print axioms OrderFour.Uniform.Stops.allLow
 #print axioms OrderFour.Uniform.homogeneous
+
+-- UniformRelease
+#print axioms OrderFour.Ternary.scale_count
+#print axioms OrderFour.Ternary.other_digit
+#print axioms OrderFour.Ternary.divide_mod
+#print axioms OrderFour.Ternary.divide_parity
+#print axioms OrderFour.Ternary.Release.uniform
 
 -- Uniqueness
 #print axioms OrderFour.Selections.packing
