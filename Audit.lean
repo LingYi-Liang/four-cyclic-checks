@@ -377,6 +377,8 @@ import OrderFour
 -- EdgeDepth
 #print axioms OrderFour.Advance.Boundary.div
 #print axioms OrderFour.Advance.Boundary.parent
+#print axioms OrderFour.Advance.Boundary.divisor
+#print axioms OrderFour.Advance.Boundary.shape
 #print axioms OrderFour.Advance.Boundary.rel
 #print axioms OrderFour.Advance.Boundary.same_col
 #print axioms OrderFour.Advance.Boundary.address
@@ -571,6 +573,29 @@ import OrderFour
 #print axioms OrderFour.Selections.on_subset
 #print axioms OrderFour.Selections.same_on_low
 
+-- Interior
+#print axioms OrderFour.Advance.Interior.first
+#print axioms OrderFour.Advance.Interior.second
+#print axioms OrderFour.Advance.Interior.parent
+#print axioms OrderFour.Advance.Interior.order
+#print axioms OrderFour.Advance.Interior.divisor
+#print axioms OrderFour.Advance.Interior.shape
+#print axioms OrderFour.Advance.Interior.rel
+#print axioms OrderFour.Advance.Interior.address
+
+-- InteriorSplit
+#print axioms OrderFour.Advance.Interior.ann
+#print axioms OrderFour.Advance.Interior.relative
+#print axioms OrderFour.Advance.Interior.split
+#print axioms OrderFour.Advance.Interior.odd_full
+#print axioms OrderFour.Advance.Interior.separate
+
+-- InteriorWeights
+#print axioms OrderFour.Advance.Interior.additive
+#print axioms OrderFour.Advance.Interior.single
+#print axioms OrderFour.Advance.Interior.absent
+#print axioms OrderFour.Advance.Interior.shape_at
+
 -- Intersection
 #print axioms OrderFour.Histories.Readings.pos
 #print axioms OrderFour.Histories.Readings.good
@@ -611,6 +636,9 @@ import OrderFour
 #print axioms OrderFour.Advance.via_third
 #print axioms OrderFour.Advance.LastTable.same_support
 #print axioms OrderFour.Advance.LastTable.same_sign
+
+-- LineThrough
+#print axioms OrderFour.Advance.take_line
 
 -- LocalPeriod
 #print axioms OrderFour.Advance.prime_periodic
@@ -750,6 +778,12 @@ import OrderFour
 #print axioms OrderFour.Selections.ExactOne.fixed
 #print axioms OrderFour.Selections.ExactOne.dichotomy
 
+-- OneColour
+#print axioms OrderFour.Advance.same_sign
+#print axioms OrderFour.Advance.one_rank
+#print axioms OrderFour.Advance.Interior.solid
+#print axioms OrderFour.Advance.Interior.find_line
+
 -- Opening
 #print axioms OrderFour.Selections.Walk.seed
 #print axioms OrderFour.Selections.Seed.relabel
@@ -767,6 +801,11 @@ import OrderFour
 #print axioms OrderFour.Tables.Square.all
 #print axioms OrderFour.Tables.signed_additive
 #print axioms OrderFour.Tables.signed_classification
+
+-- OrbitLetters
+#print axioms OrderFour.Advance.orbit_ne
+#print axioms OrderFour.Advance.orbit_low
+#print axioms OrderFour.Advance.assign
 
 -- OverlapCycles
 #print axioms OrderFour.Small.phase_iff
@@ -790,6 +829,13 @@ import OrderFour
 -- Pairing
 #print axioms OrderFour.Selections.split_card
 #print axioms OrderFour.Selections.pair_targets
+
+-- Palette
+#print axioms OrderFour.Advance.small_palette
+#print axioms OrderFour.Advance.many
+#print axioms OrderFour.Advance.Interior.saturated_colour
+#print axioms OrderFour.Advance.Interior.proper
+#print axioms OrderFour.Advance.Interior.original
 
 -- Panel
 #print axioms OrderFour.Direct.part_sum
@@ -952,6 +998,10 @@ import OrderFour
 #print axioms OrderFour.Selections.At.skip
 #print axioms OrderFour.Selections.At.read
 
+-- RealLine
+#print axioms OrderFour.Advance.shared
+#print axioms OrderFour.Advance.realize
+
 -- Recovery
 #print axioms OrderFour.Rect.two_direction_recovery
 #print axioms OrderFour.Rect.restore_state
@@ -1111,6 +1161,10 @@ import OrderFour
 #print axioms OrderFour.Small.common
 #print axioms OrderFour.Small.periodic
 
+-- SolidMove
+#print axioms OrderFour.Advance.Interior.marked
+#print axioms OrderFour.Advance.Interior.solid_move
+
 -- Spectral
 #print axioms OrderFour.Spectral.symm
 
@@ -1135,6 +1189,13 @@ import OrderFour
 -- Successive
 #print axioms OrderFour.Changes.low_high
 #print axioms OrderFour.Changes.same_direction
+
+-- Support
+#print axioms OrderFour.Advance.transpose_shear
+#print axioms OrderFour.Advance.shape
+#print axioms OrderFour.Advance.same_class
+#print axioms OrderFour.Advance.proper_colours
+#print axioms OrderFour.Advance.rectangle_divisor
 
 -- Switch
 #print axioms OrderFour.Changes.Switch.reverse
@@ -1225,6 +1286,11 @@ import OrderFour
 #print axioms OrderFour.Changes.Switch.four_corner
 #print axioms OrderFour.Changes.Switch.column_sum
 #print axioms OrderFour.Changes.Switch.double
+
+-- TwoOrders
+#print axioms OrderFour.Advance.digit_order
+#print axioms OrderFour.Advance.two_orders
+#print axioms OrderFour.Advance.cross_pair
 
 -- TwoSigns
 #print axioms OrderFour.Selections.Oriented.population

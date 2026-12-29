@@ -95,6 +95,10 @@ The [direct direction proof](DIRECTION.md) replaces the paper's global projectio
 
 When two coordinates remain, [ParityWeights](OrderFour/ParityWeights.lean) and [WholePattern](OrderFour/WholePattern.lean) give the Boolean pattern of whole waves under the group and uniqueness hypotheses. This is the classification preceding the case analysis. It does not yet establish legal advancement of every two-coordinate table.
 
+[Support](OrderFour/Support.lean) proves that a proper row support has odd size, is a union of colour classes and uses at most two colours. The one-axis and two-axis group statements use this lemma. [TwoOrders](OrderFour/TwoOrders.lean), [Interior](OrderFour/Interior.lean), [InteriorSplit](OrderFour/InteriorSplit.lean) and [InteriorWeights](OrderFour/InteriorWeights.lean) connect the two-digit orders, saturation, uniqueness of a wave on each row of a reduced label, and the coefficients of the local signed comparison. [Palette](OrderFour/Palette.lean) proves that a whole wave on at least three colours is also saturated in the original fourth-root matrix.
+
+[OrbitLetters](OrderFour/OrbitLetters.lean), [RealLine](OrderFour/RealLine.lean) and [LineThrough](OrderFour/LineThrough.lean) turn compatible lines in the coefficient table into actual physical lines and identify the members of the partition. [SolidMove](OrderFour/SolidMove.lean) proves the two-axis choice of a legal skip or line for a one-colour parent. Both projections and arbitrary positive lengths are supported.
+
 ### At full odd depth
 
 [Terminal](OrderFour/Terminal.lean) uses the binary cyclotomic bound to prove that a complete odd label supports at most two rows. [FinalPair](OrderFour/FinalPair.lean) finds the unique mate of every two-row rectangle in an actual saturated partition. [FinishSwitch](OrderFour/FinishSwitch.lean) proves that these pairs admit a binary change and [Close](OrderFour/Close.lean) applies the changes on disjoint supports. [LastGrid](OrderFour/LastGrid.lean) converts arrival at full odd depth into a completed program and recovers the common counts on both axes. The argument is valid at arbitrary allowed cardinalities.
@@ -129,7 +133,7 @@ lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 907 public theorem declarations across 189 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 951 public theorem declarations across 200 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 

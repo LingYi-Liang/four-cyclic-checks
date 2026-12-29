@@ -1,4 +1,5 @@
 import OrderFour.DigitOrder
+import OrderFour.Support
 set_option autoImplicit false
 noncomputable section
 namespace OrderFour.Advance
@@ -26,13 +27,13 @@ structure Boundary (M q b : ℕ) (A B D : Finset (ZMod N)) (e : Bool)
   eq : N=4*M
   size : M=p^a*q^b
   odd : Odd M
+  two : B.card%4=2
   partition : Partition A B (twisted (shearPhase e)) P Q
   repr : ∀ i, f i ∈ Q i
   dep : Depths p q a b P Q
   level : ∀ i, j.rev.val+b ≤ dep.l i+dep.r i
   sub : D ⊆ A
   whole : WholeAt p q j.rev.val b A D
-  shape : ∀ i, AtDepth dep j D i → (P i).card%2=1 ∨ P i=D
 
 variable (t : Boundary M q b A B D e P Q f π j)
 
@@ -51,6 +52,19 @@ omit [NeZero p] in
 theorem Boundary.parent (hx : x ∈ D) (hz : z ∈ D) :
     Same p j.rev.val x z ∧ Same q b x z :=
   (t.whole x hx z (t.sub hz)).mp hz
+
+
+omit [NeZero p] in
+theorem Boundary.divisor (g : AtDepth t.dep j D i)
+    (hx : x ∈ D) (hz : z ∈ D) (hy : y ∈ Q i) (hw : w ∈ Q i) :
+    (↑M:ZMod N) ∣ (x-z)*(y-w) :=
+  rectangle_divisor t.dep t.cop t.size ((t.parent hx hz).1.before g.1.le)
+    ((t.parent hx hz).2.before g.2.1.le) hy hw
+
+omit [NeZero p] in
+theorem Boundary.shape (i : ι) (g : AtDepth t.dep j D i) : (P i).card%2=1 ∨ P i=D :=
+  Advance.shape t.sp t.eq t.odd (t.partition.sat i) g.2.2 t.sub
+    (fun _ hx _ hz _ hy _ hw => t.divisor g hx hz hy hw) t.two
 
 theorem Boundary.rel (dx : x ∈ D) (_dz : z ∈ D)
     (ne : digitsOf π x j.rev.val ≠ digitsOf π z j.rev.val) (hx : x ∈ P i) (hz : z ∈ P i) :
