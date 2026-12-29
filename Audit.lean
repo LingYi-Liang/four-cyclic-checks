@@ -12,6 +12,11 @@ import OrderFour
 #print axioms OrderFour.Contrast.integer_iff
 #print axioms OrderFour.Contrast.IntegerCase.first
 
+-- Arrival
+#print axioms OrderFour.History.Sweep.total
+#print axioms OrderFour.History.Sweep.blocks
+#print axioms OrderFour.History.Arrives.data
+
 -- Assembly
 #print axioms OrderFour.flip_binary
 #print axioms OrderFour.Process.card
@@ -54,6 +59,13 @@ import OrderFour
 #print axioms OrderFour.Changes.same_high
 #print axioms OrderFour.Changes.Switch.half_rule
 #print axioms OrderFour.Changes.Switch.panel
+
+-- BlockAtCut
+#print axioms OrderFour.History.third
+#print axioms OrderFour.History.Cut.row_pass
+#print axioms OrderFour.History.Cut.col_pass
+#print axioms OrderFour.History.Cut.rows_together
+#print axioms OrderFour.History.Cut.cols_together
 
 -- BlockCommute
 #print axioms OrderFour.Direct.commute_transfer
@@ -139,6 +151,13 @@ import OrderFour
 #print axioms OrderFour.Selections.reach_full
 #print axioms OrderFour.Selections.Valid.finish
 
+-- Completion
+#print axioms OrderFour.History.sink_filter
+#print axioms OrderFour.History.Sweep.apply
+#print axioms OrderFour.History.Sweep.counts
+#print axioms OrderFour.History.raw_size
+#print axioms OrderFour.History.two_fibres
+
 -- Components
 #print axioms OrderFour.cofactor_kernel
 #print axioms OrderFour.cofactor_order
@@ -194,6 +213,12 @@ import OrderFour
 #print axioms OrderFour.Example.formula
 #print axioms OrderFour.Example.cut_mem
 #print axioms OrderFour.Example.two_per_atom
+
+-- Cut
+#print axioms OrderFour.History.Cut.test
+#print axioms OrderFour.History.Cut.pre
+#print axioms OrderFour.History.Cut.post
+#print axioms OrderFour.History.Cut.product
 
 -- Cylinder
 #print axioms OrderFour.Selections.conflict
@@ -272,11 +297,23 @@ import OrderFour
 #print axioms OrderFour.Line.gram.injective
 #print axioms OrderFour.Line.gram.spectral
 
+-- FilterBinary
+#print axioms OrderFour.History.Box.mem
+#print axioms OrderFour.History.restrict_cols
+#print axioms OrderFour.History.restrict_rows
+#print axioms OrderFour.History.binary_run
+
 -- FilterKernel
 #print axioms OrderFour.Filtering.matched
 #print axioms OrderFour.Filtering.rows
 #print axioms OrderFour.Filtering.columns
 #print axioms OrderFour.Filtering.switch
+
+-- FilterLine
+#print axioms OrderFour.History.Line.cover
+#print axioms OrderFour.History.Line.tracked
+#print axioms OrderFour.History.Line.match
+#print axioms OrderFour.History.Line.run
 
 -- FirstCuts
 #print axioms OrderFour.Selections.Primes_bounds
@@ -425,6 +462,23 @@ import OrderFour
 #print axioms OrderFour.Direct.low_commute
 #print axioms OrderFour.Direct.Cover.forward
 
+-- Matcher
+#print axioms OrderFour.History.inv_inv
+#print axioms OrderFour.History.line_reverse
+#print axioms OrderFour.History.test_both
+#print axioms OrderFour.History.asTarget_iff
+#print axioms OrderFour.History.move_row
+#print axioms OrderFour.History.unique_match
+
+-- Maximal
+#print axioms OrderFour.History.initial
+#print axioms OrderFour.History.Maximal.full
+#print axioms OrderFour.History.Maximal.restrict
+#print axioms OrderFour.History.advance
+#print axioms OrderFour.History.split
+#print axioms OrderFour.History.restore
+#print axioms OrderFour.History.at_restoration
+
 -- Mixed
 #print axioms OrderFour.single_axis
 #print axioms OrderFour.mixed_order
@@ -509,6 +563,12 @@ import OrderFour
 #print axioms OrderFour.Tables.signed_additive
 #print axioms OrderFour.Tables.signed_classification
 
+-- Packets
+#print axioms OrderFour.History.read_flip
+#print axioms OrderFour.History.Frozen.move
+#print axioms OrderFour.History.Box.live
+#print axioms OrderFour.History.Box.sub
+
 -- Pairing
 #print axioms OrderFour.Selections.split_card
 #print axioms OrderFour.Selections.pair_targets
@@ -529,6 +589,13 @@ import OrderFour
 #print axioms OrderFour.Rect.start
 #print axioms OrderFour.Rect.Partition.identity
 #print axioms OrderFour.Rect.advance
+
+-- Past
+#print axioms OrderFour.History.Past.valid
+#print axioms OrderFour.History.Past.on_half
+#print axioms OrderFour.History.restoration_history
+#print axioms OrderFour.History.restore_invariant
+#print axioms OrderFour.History.split_invariant
 
 -- Periodic
 #print axioms OrderFour.Line.freq_inj
@@ -580,6 +647,11 @@ import OrderFour
 #print axioms OrderFour.Histories.productAxis
 #print axioms OrderFour.Histories.productReadings
 
+-- Program
+#print axioms OrderFour.History.Program.filter
+#print axioms OrderFour.History.source_tracked
+#print axioms OrderFour.History.source_filter
+
 -- Pure
 #print axioms OrderFour.Pure.primitive
 #print axioms OrderFour.Pure.mem_flip
@@ -596,6 +668,12 @@ import OrderFour
 -- Quarter
 #print axioms OrderFour.Quarter.integralQuarter
 #print axioms OrderFour.Quarter.balance
+
+-- RawBinary
+#print axioms OrderFour.History.Preserves.split
+#print axioms OrderFour.History.Preserves.restore
+#print axioms OrderFour.History.transport_clash
+#print axioms OrderFour.History.Preserves.relabel
 
 -- Reach
 #print axioms OrderFour.Selections.Local.swap
@@ -779,11 +857,34 @@ import OrderFour
 #print axioms OrderFour.Tiling.collision
 #print axioms OrderFour.Tiling.common
 
+-- Track
+#print axioms OrderFour.History.Track.start
+#print axioms OrderFour.History.Track.skip
+#print axioms OrderFour.History.Track.split
+#print axioms OrderFour.History.Track.before_restore
+#print axioms OrderFour.History.Track.restore
+
+-- TrackLine
+#print axioms OrderFour.History.Track.symm
+#print axioms OrderFour.History.clash_insert
+#print axioms OrderFour.History.Track.line
+
 -- Transport
 #print axioms OrderFour.Reduction.reduce_transport
 #print axioms OrderFour.Reduction.on_different
 #print axioms OrderFour.Reduction.commute_low
 #print axioms OrderFour.Reduction.zero_gram
+
+-- TransportPath
+#print axioms OrderFour.History.Tracked.batch_iff
+#print axioms OrderFour.History.Tracked.two
+#print axioms OrderFour.History.Preserves.id
+#print axioms OrderFour.History.Preserves.trans
+#print axioms OrderFour.History.Preserves.add
+#print axioms OrderFour.History.Preserves.skip
+#print axioms OrderFour.History.Preserves.line
+#print axioms OrderFour.History.Box.filter_swap
+#print axioms OrderFour.History.Preserves.swap
 
 -- Trials
 #print axioms OrderFour.Selections.Trials.gate
@@ -826,6 +927,16 @@ import OrderFour
 
 -- Weights
 #print axioms OrderFour.Contrast.weighted
+
+-- Width
+#print axioms OrderFour.History.width_swap
+#print axioms OrderFour.History.Line.width_step
+#print axioms OrderFour.History.width_half
+#print axioms OrderFour.History.width_both
+#print axioms OrderFour.History.odd_half
+#print axioms OrderFour.History.width_one
+#print axioms OrderFour.History.Program.width
+#print axioms OrderFour.History.source_width
 
 -- Window
 #print axioms OrderFour.Line.window

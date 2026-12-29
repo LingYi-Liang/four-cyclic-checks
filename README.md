@@ -60,6 +60,14 @@ The [direct direction proof](DIRECTION.md) replaces the paper's global projectio
 
 [Successive](OrderFour/Successive.lean) excludes a change in the other direction when the smaller support meets both earlier halves on the relevant shore. [Ledger](OrderFour/Ledger.lean) propagates the type along a path and sums the alternating signs. [CoverFromChanges](OrderFour/CoverFromChanges.lean) obtains both signed covers from these geometric data.
 
+### Filtering an ordinary sequence of operations
+
+[Maximal](OrderFour/Maximal.lean) uses a local invariant for two columns with no previously selected separating digit. Their packet has even width and its row set is maximal for their phase ratio inside the parent. [Past](OrderFour/Past.lean) and [Track](OrderFour/Track.lean) then apply the two-tree theorem on each odd half. This proves equality of past masks across a restoration, including the entries that cancel. [TrackLine](OrderFour/TrackLine.lean) treats full odd lines.
+
+[Program](OrderFour/Program.lean) contains **no test permutations**. [FilterLine](OrderFour/FilterLine.lean), [RawBinary](OrderFour/RawBinary.lean) and [TransportPath](OrderFour/TransportPath.lean) prove that one program works for all choices of permutations. [Completion](OrderFour/Completion.lean) connects the source and sink to the physical labels. [Width](OrderFour/Width.lean) and [Arrival](OrderFour/Arrival.lean) give the selected counts, the total size and the two-element fibres.
+
+[Cut](OrderFour/Cut.lean) describes two fragments of a process read from opposite ends to the same binary change. [Matcher](OrderFour/Matcher.lean) turns each system of permutations into parent targets. The two fragments have one passing point in each half, and the passing cells at the change are exactly their Cartesian product. [BlockAtCut](OrderFour/BlockAtCut.lean) proves that any other passing point in the same row or column belongs to that change and uses the other half.
+
 ### Current boundary of the formal proof
 
 Start with [Certification](OrderFour/Certification.lean). The three declarations `Changes.Exhaustion.pair`, `Changes.Exhaustion.common` and `Changes.Exhaustion.periodic` have an **explicit construction hypothesis**. It asks for an operational record for each sign separately. [TwoSigns](OrderFour/TwoSigns.lean) and [DirectMask](OrderFour/DirectMask.lean) compare the two records. The divisibility, reflected masks, tiling and analytic results then follow. This is not an unconditional verification of the whole preprint.
@@ -68,7 +76,7 @@ The unproved general statement `Changes.Exhaustion` is to produce the following 
 
 1. A terminating rectangle process, including the exhaustive local advancement argument of Appendices B–E.
 2. Its actual ordered binary changes and their nesting and half-intersection properties, as specified in `Changes.Ledger`.
-3. Its two initial paths, per-edge counts, legal filtered runs, block membership and last-gate prefixes, as specified in `Selections.Single` and `Selections.Last`. This includes recovering consistent histories through restorations.
+3. Its two initial paths, per-edge counts, legal filtered runs, block membership and last-gate prefixes, as specified in `Selections.Single` and `Selections.Last`. The program lemmas above now supply counts, filtering, restoration consistency and block membership given the corresponding unfiltered schedule and its cuts.
 
 The integer target and this construction are alternative routes to the same conclusions. Neither is asserted as an axiom. A successful build of the implications does not certify their antecedents.
 
@@ -84,7 +92,7 @@ lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 605 public theorem declarations across 119 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 684 public theorem declarations across 135 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 
