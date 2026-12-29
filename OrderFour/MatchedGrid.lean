@@ -92,7 +92,7 @@ theorem DoublePattern.ray :
 /-- Realize an occupied colour by its own whole wave or by the
 specified half of the column set after a valid restoration. -/
 theorem DoublePattern.select {c : ZMod 4} (entry : SeenAt t i c u s) :
-    ∃ T, Available M A B D e P Q T ∧ Saturated A B (twisted (shearPhase e)) D T ∧
+    ∃ T, Available M A B D e P Q (sameGroup t.dep j k D) T ∧ Saturated A B (twisted (shearPhase e)) D T ∧
       (∀ y ∈ T, colour t.eq y=c ∧ (y.val:ZMod (index p q j k))=location t i u s) ∧
       (u=0 → s=0 → T=Q i) := by
   obtain ⟨m,gm,lab,mx⟩ := entry
@@ -105,7 +105,7 @@ theorem DoublePattern.select {c : ZMod 4} (entry : SeenAt t i c u s) :
     subst n
     have sat := t.partition.sat m
     rw [whole] at sat
-    refine ⟨Q m,Or.inl ⟨m,whole,rfl⟩,sat,fun z hz => ?_,?_⟩
+    refine ⟨Q m,Or.inl ⟨m,gm,whole,rfl⟩,sat,fun z hz => ?_,?_⟩
     · exact ⟨(g.same_column whole z hz).trans (g.same_column whole y hy).symm,
         (t.address gm hz).trans lab⟩
     rintro rfl rfl
@@ -113,9 +113,9 @@ theorem DoublePattern.select {c : ZMod 4} (entry : SeenAt t i c u s) :
   obtain ⟨v,hv⟩ := onto_bool blocks.rows (g.col s)
   obtain ⟨w,hw⟩ := onto_bool blocks.cols (g.row u)
   have hole : OpenCorner g m u v s w := ⟨gm,lab,eq,hv,hw.symm⟩
-  obtain ⟨⟨n,pn,qn⟩,r,b,gate,l,h⟩ := hole.restorable pr
+  obtain ⟨⟨n,gn,pn,qn⟩,r,b,gate,l,h⟩ := hole.restorable pr
   have mem : y ∈ half (Q m) b (b y) := mem_filter.mpr ⟨hy,rfl⟩
-  refine ⟨_,Or.inr ⟨m,n,qn,r,b,gate,l,h.trans pn.symm,b y,rfl⟩,gate.cols (b y),?_,?_⟩
+  refine ⟨_,Or.inr ⟨m,n,gm,gn,qn,r,b,gate,l,h.trans pn.symm,b y,rfl⟩,gate.cols (b y),?_,?_⟩
   · intro z hz
     exact ⟨many t.eq (gate.cols _).rank g.many hz mem,(t.address gm (mem_filter.mp hz).1).trans lab⟩
   rintro rfl rfl

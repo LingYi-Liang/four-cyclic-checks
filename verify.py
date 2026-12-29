@@ -95,7 +95,8 @@ def main():
         run(*lean, "--stdin", source=probe)
         print(f"Full finite type checked for {args.full}.")
     else:
-        print("Scope: m < 2q or N <= mp. General derivation assumes Paper.Remaining.")
+        print("All sizes: partition process, size formula and divisibility.")
+        print("All conclusions: m < 2q or N <= mp. General derivation assumes Paper.Remaining.")
         print("No proof of the unrestricted finite claim has been certified by this run.")
 
 

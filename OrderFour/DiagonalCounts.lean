@@ -47,7 +47,7 @@ theorem OpenCorner.within (pr : Primes p q) (pair : Joint t x z)
   · rw [← a0.key,t.single g.reduced pair.hx pair.left pair.right a0.group mx,
       same_weight t mx (rel.mp mx) same,a0.twice]
     push_cast;rfl
-  obtain ⟨⟨l,pl,ql⟩,_⟩ := a0.restorable pr
+  obtain ⟨⟨l,_,pl,ql⟩,_⟩ := a0.restorable pr
   have xl : x ∈ P l := pl ▸ (mem_sdiff.mpr ⟨pair.hx,mx⟩ : x ∈ D \ P m)
   have zl : z ∈ P l := pl ▸ (mem_sdiff.mpr ⟨pair.hz,mt rel.mpr mx⟩ : z ∈ D \ P m)
   have gl := t.rel pair.hx pair.left pair.right xl zl

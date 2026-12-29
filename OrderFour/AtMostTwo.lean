@@ -28,9 +28,9 @@ variable [Fintype ι]
 
 /-- The target wave itself is included. The restored case uses
 only two-state changes on the indicated positions. -/
-def NextMove (_t : Interior M A B D e P Q f π ρ j k) (i : ι) :=
+def NextMove (t : Interior M A B D e P Q f π ρ j k) (i : ι) :=
   Move M A B D e P Q i π ρ j k ∨
-  (P i=D ∧ (PreparedLine M q b A B D e P Q i π j ∨ PreparedLine M p a A B D e P Q i ρ k))
+  (P i=D ∧ (PreparedLine M q b A B D e P Q (sameGroup t.dep j k D) i π j ∨ PreparedLine M p a A B D e P Q (sameGroup t.dep j k D) i ρ k))
 
 theorem Interior.at_whole (p0 : Primes p q) (red : t.Reduced)
     (count : (palette t.eq D).card≤2) (gi : sameGroup t.dep j k D i) (pi : P i=D) :

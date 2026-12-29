@@ -70,7 +70,7 @@ theorem OpenCorner.no_wide (pr : Primes p q) (mono : ¬mixedColours t m)
   obtain ⟨l,other,lx,_⟩ := a0.other joint same alone
   have pm := fill other.group other.half lx
   have mix : mixedColours t l := ⟨r,pm ▸ hr,b,pm ▸ hb,dx⟩
-  obtain ⟨⟨n,pn,qn⟩,_⟩ := other.mixed pr mix
+  obtain ⟨⟨n,_,pn,qn⟩,_⟩ := other.mixed pr mix
   rw [pm,Finset.sdiff_sdiff_eq_self sub] at pn
   obtain ⟨y,hy,w,hw,pair,eq⟩ := a0.witness
   have zero := a0.none_across pair eq hy hw
@@ -109,7 +109,7 @@ theorem OpenCorner.small_columns (small : (palette t.eq (Q m)).card≤2) :
   exact (Rect.recover (Pairing.signed t.sp t.eq e) sat t.sub a0.group.2.2 a0.half un dj v0 v1).2.2
 
 theorem OpenCorner.restorable (pr : Primes p q) :
-    (∃ n, P n=D \ P m ∧ Q n=Q m) ∧ ∃ r s, Changes.Switch M A B e D (Q m) r s ∧
+    (∃ n, sameGroup t.dep j k D n ∧ P n=D \ P m ∧ Q n=Q m) ∧ ∃ r s, Changes.Switch M A B e D (Q m) r s ∧
       Changes.half D r false=P m ∧ Changes.half D r true=D \ P m := by
   by_cases pair : mixedColours t m
   · exact a0.mixed pr pair

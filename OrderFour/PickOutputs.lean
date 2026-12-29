@@ -36,7 +36,7 @@ variable {g} (aux : Extra g s n x y)
 
 structure CompatibleOutput (g : OppositeBlocks t i) (n : ι) (y : ZMod N)
     (u : Fin p) (T : Finset (ZMod N)) : Prop where
-  member : Available M A B D e P Q T
+  member : Available M A B D e P Q (sameGroup t.dep j k D) T
   sat : Saturated A B (twisted (shearPhase e)) D T
   label : ∀ w ∈ T, (w.val:ZMod (index p q j k))=location t i u 0
   first : ∀ w ∈ T, contrast M e g.x g.z w=contrast M e g.x g.z (f i)
@@ -48,7 +48,7 @@ include aux red pr
 theorem Extra.at_first (nz : g.H u 0≠0) : ∃ T, CompatibleOutput g n y u T := by
   obtain ⟨m,gm,lab,pm⟩ := g.at_label red nz
   obtain ⟨g'⟩ := g.shift gm lab pm
-  obtain ⟨_,⟨o,po,qo⟩,r,b,gate,m1,m2⟩ := g'.partner red pr
+  obtain ⟨_,⟨o,go,po,qo⟩,r,b,gate,m1,m2⟩ := g'.partner red pr
   have dx := g.data.group.2.2 g.data.hx
   have dy := aux.used.2.2 aux.hy
   have mx : g.x ∈ P m := by rw [pm];exact g.data.hx
@@ -62,8 +62,8 @@ theorem Extra.at_first (nz : g.H u 0≠0) : ∃ T, CompatibleOutput g n y u T :=
   obtain ⟨h,hs⟩ := select_side t gate dx dy eq (-contrast M e g.x y (f n))
     (by have := pair_values g.x y (f n) M e;omega)
   have sub : half (Q m) b h ⊆ Q m := filter_subset _ _
-  have avail : Available M A B D e P Q (half (Q m) b h) :=
-    Or.inr ⟨m,o,qo,r,b,gate,m1,m2.trans po.symm,h,rfl⟩
+  have avail : Available M A B D e P Q (sameGroup t.dep j k D) (half (Q m) b h) :=
+    Or.inr ⟨m,o,gm,go,qo,r,b,gate,m1,m2.trans po.symm,h,rfl⟩
   refine ⟨_,avail,gate.cols h,fun _ hw => (t.address gm (sub hw)).trans lab,
     fun _ hw => g.on_sign red nz gm lab pm (sub hw),hs,?_⟩
   intro hu
@@ -94,8 +94,8 @@ theorem Extra.at_second (zero : g.H u 0=0) : ∃ T, CompatibleOutput g n y u T :
   obtain ⟨b0,v⟩ := select_side t gate dx dz split _ (pair_values g.x g.z (f i) M e)
   have col := Interior.same_columns gl gm (g.none _ gl _ _ el) (g.none _ gm _ _ lab)
     (el.trans lab.symm)
-  have available : Available M A B D e P Q (half (Q l) b b0) :=
-    Or.inr ⟨l,o,ql.symm,r,b,gate,fst,snd,b0,rfl⟩
+  have available : Available M A B D e P Q (sameGroup t.dep j k D) (half (Q l) b b0) :=
+    Or.inr ⟨l,o,gl,go,ql.symm,r,b,gate,fst,snd,b0,rfl⟩
   have sub : half (Q l) b b0 ⊆ Q m := (filter_subset _ _).trans (subset_of_eq col)
   exact ⟨_,available,gate.cols b0,fun _ hw => (t.address gm (sub hw)).trans lab,
     v,fun _ hw => aux.off_sign red zero gm lab pm (sub hw),

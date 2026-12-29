@@ -10,6 +10,21 @@ import OrderFour
 #print axioms OrderFour.Advance.OppositeBlocks.middle
 #print axioms OrderFour.Advance.projected_binary
 
+-- Actions
+#print axioms OrderFour.Process.Action.sections
+#print axioms OrderFour.Process.Action.apply_to
+#print axioms OrderFour.Process.Journey.trans
+#print axioms OrderFour.Process.Journey.valid
+
+-- ActionSymmetry
+#print axioms OrderFour.Process.exchange_twice
+#print axioms OrderFour.Process.mirror_twice
+#print axioms OrderFour.Process.exchange_mirror
+#print axioms OrderFour.Process.Action.swap
+#print axioms OrderFour.Process.reverse_strip
+#print axioms OrderFour.Process.Action.reverse
+#print axioms OrderFour.Process.Journey.swap
+
 -- Adjacent
 #print axioms OrderFour.Advance.near
 #print axioms OrderFour.Advance.Interior.near_p
@@ -165,6 +180,13 @@ import OrderFour
 #print axioms OrderFour.Filtering.Sparse.row
 #print axioms OrderFour.Filtering.Sparse.follow
 
+-- BlockSections
+#print axioms OrderFour.Process.distinct_classes
+#print axioms OrderFour.Process.vertical_inj
+#print axioms OrderFour.Process.horizontal_inj
+#print axioms OrderFour.Process.column_section
+#print axioms OrderFour.Process.row_section
+
 -- BothMarginals
 #print axioms OrderFour.Advance.Opposite.uniform_p
 #print axioms OrderFour.Advance.moves_in_large
@@ -180,6 +202,12 @@ import OrderFour
 #print axioms OrderFour.Advance.Boundary.ann
 #print axioms OrderFour.Advance.Boundary.split
 #print axioms OrderFour.Advance.Boundary.move
+
+-- BoundaryStage
+#print axioms OrderFour.Process.exchange_member
+#print axioms OrderFour.Process.shallow.swap
+#print axioms OrderFour.Process.Dynamic.not_fixed
+#print axioms OrderFour.Process.Least.boundary
 
 -- BoxTotals
 #print axioms OrderFour.Ternary.in_box
@@ -304,6 +332,17 @@ import OrderFour
 #print axioms OrderFour.Advance.from_mod
 #print axioms OrderFour.Advance.cast_residue
 #print axioms OrderFour.Advance.address
+
+-- ColumnSizes
+#print axioms OrderFour.Process.Sized.swap
+#print axioms OrderFour.Process.sizes_swap
+#print axioms OrderFour.Process.Sized.pure
+#print axioms OrderFour.Process.Sized.even
+#print axioms OrderFour.Process.Sized.grow
+#print axioms OrderFour.Process.Bypass.sizes
+#print axioms OrderFour.Process.StripMove.sizes
+#print axioms OrderFour.Process.Gate.double_size
+#print axioms OrderFour.Process.Gate.halve_size
 
 -- CommonOrder
 #print axioms OrderFour.Small.Gap.no_drop
@@ -649,6 +688,17 @@ import OrderFour
 #print axioms OrderFour.Ternary.two_columns
 #print axioms OrderFour.Ternary.empty_neighbour
 
+-- Families
+#print axioms OrderFour.Process.mem_family
+#print axioms OrderFour.Process.in_family
+#print axioms OrderFour.Process.family_size
+#print axioms OrderFour.Process.family_sum
+#print axioms OrderFour.Process.family_map
+#print axioms OrderFour.Process.family_exchange
+#print axioms OrderFour.Process.section_family
+#print axioms OrderFour.Process.place_single
+#print axioms OrderFour.Process.SectionAt.exchange
+
 -- Fibre
 #print axioms OrderFour.Line.gram.card
 #print axioms OrderFour.Line.gram.injective
@@ -681,6 +731,13 @@ import OrderFour
 #print axioms OrderFour.Advance.equal_address
 #print axioms OrderFour.Advance.Boundary.unique
 #print axioms OrderFour.Advance.Boundary.choose
+
+-- FinalDepth
+#print axioms OrderFour.Process.cyclic_setting
+#print axioms OrderFour.Process.Least.final_level
+#print axioms OrderFour.Process.Least.terminal
+#print axioms OrderFour.Process.Least.single
+#print axioms OrderFour.Process.Least.terminal_cell
 
 -- FinalPair
 #print axioms OrderFour.Terminal.LastStage.cap
@@ -715,6 +772,13 @@ import OrderFour
 #print axioms OrderFour.Selections.Trials.valid
 #print axioms OrderFour.Selections.Trials.opening_data
 #print axioms OrderFour.Selections.Trials.population
+
+-- ForcedPrefix
+#print axioms OrderFour.Process.pin
+#print axioms OrderFour.Process.Dynamic.pin
+#print axioms OrderFour.Process.Dynamic.mono
+#print axioms OrderFour.Process.Lowest.active
+#print axioms OrderFour.Process.Setting.gate
 
 -- FourthCorner
 #print axioms OrderFour.Advance.Exchange.supply
@@ -766,6 +830,20 @@ import OrderFour
 #print axioms OrderFour.Small.Gap.dq
 #print axioms OrderFour.Small.Gap.long
 #print axioms OrderFour.Small.Gap.both
+
+-- GateActions
+#print axioms OrderFour.Process.Gate.flip
+#print axioms OrderFour.Process.Gate.col_inj
+#print axioms OrderFour.Process.Gate.row_inj
+#print axioms OrderFour.Process.Gate.cols
+#print axioms OrderFour.Process.Gate.rows
+#print axioms OrderFour.Process.Gate.exchange
+#print axioms OrderFour.Process.Gate.from_both
+
+-- GeneralSize
+#print axioms OrderFour.Process.general_size
+#print axioms OrderFour.Process.general_divisibility
+#print axioms OrderFour.Process.fixed_size
 
 -- Geometry
 #print axioms OrderFour.Rect.two_neighbours
@@ -970,6 +1048,18 @@ import OrderFour
 #print axioms OrderFour.Ternary.Layout.size_ternary
 #print axioms OrderFour.Ternary.Layout.impossible
 
+-- LeastStage
+#print axioms OrderFour.Process.least_value
+#print axioms OrderFour.Process.reachable_least
+#print axioms OrderFour.Process.Lowest.swap
+#print axioms OrderFour.Process.Least.swap
+#print axioms OrderFour.Process.Lowest.bound
+#print axioms OrderFour.Process.Lowest.keep
+#print axioms OrderFour.Process.Lowest.no_skip
+#print axioms OrderFour.Process.Lowest.changes
+#print axioms OrderFour.Process.Lowest.no_line
+#print axioms OrderFour.Process.Least.no_cut
+
 -- Ledger
 #print axioms OrderFour.Changes.Alternates.sum
 #print axioms OrderFour.Changes.along
@@ -989,6 +1079,14 @@ import OrderFour
 
 -- LineThrough
 #print axioms OrderFour.Advance.take_line
+
+-- Listed
+#print axioms OrderFour.Process.Listed.swap
+#print axioms OrderFour.Process.Listed.find
+#print axioms OrderFour.Process.Gate.find_rows
+#print axioms OrderFour.Process.Gate.find_cols
+#print axioms OrderFour.Process.StripMove.find
+#print axioms OrderFour.Process.Lowest.refuse
 
 -- LocalLine
 #print axioms OrderFour.Advance.local_line
@@ -1064,6 +1162,10 @@ import OrderFour
 #print axioms OrderFour.Advance.Window.if_wrong
 #print axioms OrderFour.Advance.DoublePattern.if_wrong
 #print axioms OrderFour.Advance.Window.matches
+
+-- MateDepth
+#print axioms OrderFour.Advance.Interior.depth_test
+#print axioms OrderFour.Advance.Interior.neighbour_mate
 
 -- Maximal
 #print axioms OrderFour.History.initial
@@ -1344,6 +1446,11 @@ import OrderFour
 #print axioms OrderFour.Advance.width_odd
 #print axioms OrderFour.Advance.compression
 
+-- PartitionProcess
+#print axioms OrderFour.Process.Least.endpoints
+#print axioms OrderFour.Process.partition_process
+#print axioms OrderFour.Process.both_directions
+
 -- Partitions
 #print axioms OrderFour.Rect.Pairing.reverse
 #print axioms OrderFour.Rect.Pairing.character
@@ -1439,6 +1546,17 @@ import OrderFour
 #print axioms OrderFour.Histories.Readings.root
 #print axioms OrderFour.Atoms.Model.population
 
+-- Positions
+#print axioms OrderFour.Process.Root.common
+#print axioms OrderFour.Process.Root.exchange
+#print axioms OrderFour.Process.Root.unique
+#print axioms OrderFour.Process.ValidWing.exchange
+#print axioms OrderFour.Process.ValidWing.common
+#print axioms OrderFour.Process.Valid.exchange
+#print axioms OrderFour.Process.Valid.mirror
+#print axioms OrderFour.Process.Valid.row_eq
+#print axioms OrderFour.Process.root_around
+
 -- PrefixPhase
 #print axioms OrderFour.Rect.Same.before
 #print axioms OrderFour.Rect.Same.symm
@@ -1455,6 +1573,11 @@ import OrderFour
 -- PreparedLine
 #print axioms OrderFour.Advance.ready
 #print axioms OrderFour.Advance.Witness.prepare
+
+-- PrepareStages
+#print axioms OrderFour.Process.Listed.keep
+#print axioms OrderFour.Process.ReadyAt.keep
+#print axioms OrderFour.Process.Lowest.restore_at
 
 -- PrimeSamples
 #print axioms OrderFour.Advance.prime_samples
@@ -1545,6 +1668,10 @@ import OrderFour
 #print axioms OrderFour.Selections.axis
 #print axioms OrderFour.Selections.readings
 
+-- ReachDepth
+#print axioms OrderFour.Process.Least.interior
+#print axioms OrderFour.Process.Least.final_depth
+
 -- Readout
 #print axioms OrderFour.Readout.eraseLow
 #print axioms OrderFour.Readout.detect
@@ -1561,6 +1688,10 @@ import OrderFour
 #print axioms OrderFour.Selections.At.split
 #print axioms OrderFour.Selections.At.skip
 #print axioms OrderFour.Selections.At.read
+
+-- RealizeStrip
+#print axioms OrderFour.Process.realize_choices
+#print axioms OrderFour.Process.Lowest.no_prepared
 
 -- RealLine
 #print axioms OrderFour.Advance.shared
@@ -1714,10 +1845,25 @@ import OrderFour
 #print axioms OrderFour.Selections.skip_back
 #print axioms OrderFour.Selections.Sheet.open_all
 
+-- ReverseJourney
+#print axioms OrderFour.Process.inverse_update
+#print axioms OrderFour.Process.Journey.reverse
+#print axioms OrderFour.Process.SectionAt.mirror_stage
+
 -- ReverseLine
 #print axioms OrderFour.Advance.Band.transit
 #print axioms OrderFour.Advance.skipped
 #print axioms OrderFour.Advance.unique_child
+
+-- RootDigit
+#print axioms OrderFour.Process.one_more
+#print axioms OrderFour.Process.Root.child
+#print axioms OrderFour.Process.part_of_root
+#print axioms OrderFour.Process.Root.unique_containing
+#print axioms OrderFour.Process.around_contains
+#print axioms OrderFour.Process.Root.whole_of_fixed
+#print axioms OrderFour.Process.Root.parent
+#print axioms OrderFour.Process.Root.shrink
 
 -- Roots
 #print axioms OrderFour.Roots.Rules.center
@@ -1768,6 +1914,13 @@ import OrderFour
 #print axioms OrderFour.Advance.Identified.halves
 #print axioms OrderFour.Advance.Identified.second
 #print axioms OrderFour.Advance.visible_polarity
+
+-- Sections
+#print axioms OrderFour.Process.SectionAt.same
+#print axioms OrderFour.Process.SectionAt.partition
+#print axioms OrderFour.Process.SectionAt.outside
+#print axioms OrderFour.Process.SectionAt.clear
+#print axioms OrderFour.Process.SectionAt.replace
 
 -- Sector
 #print axioms OrderFour.Changes.Switch.actual_column
@@ -1839,6 +1992,19 @@ import OrderFour
 #print axioms OrderFour.Advance.Interior.monochrome
 #print axioms OrderFour.Advance.Interior.singleton_move
 
+-- SizeInduction
+#print axioms OrderFour.Process.Action.sizes
+#print axioms OrderFour.Process.Journey.sizes
+#print axioms OrderFour.Process.origin_sizes
+#print axioms OrderFour.Process.Journey.final_size
+
+-- SkipActions
+#print axioms OrderFour.Process.Bypass.reverse
+#print axioms OrderFour.Process.Bypass.transit
+#print axioms OrderFour.Process.Bypass.before
+#print axioms OrderFour.Process.Bypass.after
+#print axioms OrderFour.Process.Valid.skip
+
 -- SliceCompare
 #print axioms OrderFour.Selections.seq_prefix
 #print axioms OrderFour.Selections.clash_digit
@@ -1879,6 +2045,28 @@ import OrderFour
 -- Spectral
 #print axioms OrderFour.Spectral.symm
 
+-- StageColours
+#print axioms OrderFour.Process.admissible_swap
+#print axioms OrderFour.Process.StripMove.colours
+#print axioms OrderFour.Process.Action.colours
+#print axioms OrderFour.Process.Journey.colours
+
+-- StageOffers
+#print axioms OrderFour.Process.Level.listed
+#print axioms OrderFour.Process.Level.exchanged
+#print axioms OrderFour.Process.Least.dynamic
+#print axioms OrderFour.Process.Least.forbid_gate
+#print axioms OrderFour.Process.Least.ready
+#print axioms OrderFour.Process.ReadyAt.swapped
+
+-- StartingStage
+#print axioms OrderFour.Process.begin_inj
+#print axioms OrderFour.Process.top_root
+#print axioms OrderFour.Process.around_self
+#print axioms OrderFour.Process.Setting.start
+#print axioms OrderFour.Process.Setting.standard
+#print axioms OrderFour.Process.Setting.finish
+
 -- Stops
 #print axioms OrderFour.Histories.Readings.leftConsistent
 #print axioms OrderFour.Histories.Readings.rightConsistent
@@ -1900,6 +2088,16 @@ import OrderFour
 -- StrictHalf
 #print axioms OrderFour.Advance.not_opposite
 #print axioms OrderFour.Advance.strict_half
+
+-- StripActions
+#print axioms OrderFour.Process.Setting.swap
+#print axioms OrderFour.Process.Setting.turn
+#print axioms OrderFour.Process.Setting.divleft
+#print axioms OrderFour.Process.Setting.odd
+#print axioms OrderFour.Process.StripMove.before_inj
+#print axioms OrderFour.Process.StripMove.after_inj
+#print axioms OrderFour.Process.StripMove.before
+#print axioms OrderFour.Process.StripMove.after
 
 -- Successive
 #print axioms OrderFour.Changes.low_high
@@ -2114,6 +2312,10 @@ import OrderFour
 #print axioms OrderFour.Selections.compare
 #print axioms OrderFour.Selections.unique
 
+-- UseCandidate
+#print axioms OrderFour.Process.Least.same_rows
+#print axioms OrderFour.Process.Least.no_candidate
+
 -- VisibleChange
 #print axioms OrderFour.Advance.ManyColours.horizontal
 #print axioms OrderFour.Advance.ManyColours.vertical
@@ -2185,6 +2387,16 @@ import OrderFour
 #print axioms OrderFour.Advance.Window.same_half
 #print axioms OrderFour.Advance.Window.across
 #print axioms OrderFour.Advance.Window.invisible
+
+-- WorkMeasure
+#print axioms OrderFour.Process.work_swap
+#print axioms OrderFour.Process.double_swap
+#print axioms OrderFour.Process.replaced_sum
+#print axioms OrderFour.Process.Action.balance
+#print axioms OrderFour.Process.StripMove.less
+#print axioms OrderFour.Process.Bypass.less
+#print axioms OrderFour.Process.Gate.level
+#print axioms OrderFour.Process.Gate.fewer
 
 -- ZeroBlocks
 #print axioms OrderFour.Direct.forward_gram

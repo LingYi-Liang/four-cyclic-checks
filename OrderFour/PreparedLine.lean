@@ -25,9 +25,9 @@ open Changes
 variable {t} {r s : ZMod N → Bool}
 
 def PreparedLine (M q b : ℕ) (A B D : Finset (ZMod N)) (e : Bool)
-    (P Q : ι → Finset (ZMod N)) (i : ι) (π : ZMod N →+* ZMod (p^a)) (j : Fin a) :=
+    (P Q : ι → Finset (ZMod N)) (good : ι → Prop) (i : ι) (π : ZMod N →+* ZMod (p^a)) (j : Fin a) :=
   ∃ W, Nonempty (Band A B D D W M q b e π j) ∧
-    (∃ k, Q i=part π W j k) ∧ ∀ k, Available M A B D e P Q (part π W j k)
+    (∃ k, Q i=part π W j k) ∧ ∀ k, Available M A B D e P Q good (part π W j k)
 
 omit [NeZero p] [NeZero q] in
 theorem ready {L : ZMod (index p q j k)} (t : Interior M A B D e P Q f π ρ j k)
@@ -41,7 +41,7 @@ theorem ready {L : ZMod (index p q j k)} (t : Interior M A B D e P Q f π ρ j k
     (sg : RankOne (vertical M e) D (matchedSet t i x z))
     (choice : ∀ a : Fin p', ∃ U, Offered t i x z (L+a.val •
       (↑(index p q j k/p'):ZMod (index p q j k))) U ∧ (a=0 → U=Q i)) :
-    PreparedLine M q' b' A B D e P Q i π' j' := by
+    PreparedLine M q' b' A B D e P Q (sameGroup t.dep j k D) i π' j' := by
   have : NeZero (index p q j k) := ⟨mul_ne_zero
     (pow_ne_zero _ t.hp.ne_zero) (pow_ne_zero _ t.hq.ne_zero)⟩
   choose U ok first using choice
@@ -66,7 +66,7 @@ variable [Fintype ι]
 
 theorem Witness.prepare (v : Witness t i x z) (red : t.Reduced) (full : P i=D)
     (g : Restoration t i x z) :
-    PreparedLine M q b A B D e P Q i π j ∨ PreparedLine M p a A B D e P Q i ρ k := by
+    PreparedLine M q b A B D e P Q (sameGroup t.dep j k D) i π j ∨ PreparedLine M p a A B D e P Q (sameGroup t.dep j k D) i ρ k := by
   have sg := v.compatible
   rw [full] at sg
   rcases v.offered_line red full g with p0|q0

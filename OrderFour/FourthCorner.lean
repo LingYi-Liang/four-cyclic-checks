@@ -82,7 +82,7 @@ theorem Corners.available_q (g : Exchange t (location t i 0 s))
 
 theorem OppositeBlocks.partner (g : OppositeBlocks t i) (red : t.Reduced) (pr : Primes p q) :
     D.card=2*(P i).card ∧
-    (∃ m, P m=D \ P i ∧ Q m=Q i) ∧
+    (∃ m, sameGroup t.dep j k D m ∧ P m=D \ P i ∧ Q m=Q i) ∧
     ∃ r s, Switch M A B e D (Q i) r s ∧ half D r false=P i ∧ half D r true=D \ P i := by
   obtain ⟨u,s,c⟩ := g.corners red
   obtain ⟨size,lp,lq⟩ := c.exchange pr.odd (pr.odd.trans pr.lt) g
@@ -97,9 +97,31 @@ theorem OppositeBlocks.partner (g : OppositeBlocks t i) (red : t.Reduced) (pr : 
   have odd : (D \ P i).card%2=1 := by
     have k := (t.proper c.group g.proper).1
     rw [card_sdiff_of_subset inc];omega
-  apply available_neighbours (t.eq.trans (congrArg (4*·) t.size)) pr t.sp
-    t.partition t.dep i _ _ pair odd (c.available_p lp) (c.available_q lq)
-  · rw [c.group.1,c.group.2.1];exact t.level
-  · rw [c.group.1,c.group.2.1];exact t.whole
+  obtain ⟨n,pn,qn⟩ := available_neighbours (t.eq.trans (congrArg (4*·) t.size)) pr t.sp
+    t.partition t.dep i (by rw [c.group.1,c.group.2.1];exact t.level)
+    (by rw [c.group.1,c.group.2.1];exact t.whole) pair odd (c.available_p lp) (c.available_q lq)
+  have sub : P n ⊆ D := by rw [pn];exact sdiff_subset
+  have away {l r : ℕ} (h : ∀ y ∈ Q i, AvailableNeighbour p q l r A B D
+      (twisted (shearPhase e)) P Q t.dep i y)
+      (bad : j.rev.val<t.dep.l n ∨ k.rev.val<t.dep.r n) :
+      ∃ y ∈ Q n, ∃ w ∈ B, w ∉ Q n ∧ Same p l y w ∧ Same q r y w := by
+    obtain ⟨x,hx⟩ := (t.partition.sat n).nr
+    obtain ⟨y,hy⟩ := pair.nt
+    obtain ⟨a,ha,lo,hi,V,subV,_,w,hw,lw,rw⟩ := h y hy x (sub hx)
+    have diff : a≠n := by
+      rintro rfl
+      rw [c.group.1] at lo
+      rw [c.group.2.1] at hi
+      omega
+    exact ⟨y,by rw [qn];exact hy,w,(t.partition.sat a).cols (subV hw),
+      disjoint_left.mp (t.partition.disjoint_on_row ha hx diff) (subV hw),lw,rw⟩
+  have left := away (c.available_p lp)
+  have right := away (c.available_q lq)
+  rw [c.group.1,c.group.2.1,show a-j.rev.val-1=j.val by rw [Fin.val_rev];omega,
+    show b-k.rev.val=k.val+1 by rw [Fin.val_rev];omega] at left
+  rw [c.group.1,c.group.2.1,show a-j.rev.val=j.val+1 by rw [Fin.val_rev];omega,
+    show b-k.rev.val-1=k.val by rw [Fin.val_rev];omega] at right
+  exact ⟨n,t.depth_test pr sub (by rw [pn];exact odd)
+    (fun h => left (Or.inl h)) (fun h => right (Or.inr h)),pn,qn⟩
 
 end OrderFour.Advance

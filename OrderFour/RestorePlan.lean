@@ -31,7 +31,7 @@ open Changes
 def Restorable (t : Interior M A B D e P Q f π ρ j k) (L : ZMod (index p q j k))
     (c : ZMod 4) :=
   ∃ m n, sameGroup t.dep j k D m ∧ t.key m=L ∧ P m=patch t.eq D c ∧
-    P n=D \ P m ∧ Q n=Q m ∧
+    sameGroup t.dep j k D n ∧ P n=D \ P m ∧ Q n=Q m ∧
     ∃ r s, Switch M A B e D (Q m) r s ∧ half D r false=P m ∧ half D r true=P n
 
 /-- Both rectangle indices at each restoration refer to members
@@ -69,9 +69,9 @@ theorem Witness.plan (p0 : Primes p q) (diff : colour t.eq x≠colour t.eq z) :
       exact mul_ne_zero (Int.natCast_ne_zero.mpr (card_pos.mpr (t.partition.sat i).nt).ne')
         (by decide)
     obtain ⟨m,gm,eq,pc,_⟩ := v.off_diag red full hy hw l r zero nz
-    obtain ⟨⟨n,pp,qq⟩,a,b,z,l,r⟩ := v.restore red full diag scale p0 gm pc
+    obtain ⟨⟨n,gn,pp,qq⟩,a,b,z,l,r⟩ := v.restore red full diag scale p0 gm pc
       (by rw [pc];exact equal) eq
-    exact ⟨m,n,gm,eq,pc,pp,qq,a,b,z,l,r.trans pp.symm⟩
+    exact ⟨m,n,gm,eq,pc,gn,pp,qq,a,b,z,l,r.trans pp.symm⟩
   · obtain ⟨u,u',s,s',a,b,c,d⟩ := diag.corners
     have val (i k) : (g i k=0 ∨ g i k=1) ∧ (h i k=0 ∨ h i k=1) ∧ H i k=g i k-h i k :=
       ⟨(details i k).1,(details i k).2.1,(details i k).2.2.1⟩

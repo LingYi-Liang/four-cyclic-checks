@@ -79,7 +79,7 @@ theorem OpenCorner.neighbours (y : ZMod N) (hy : y ∈ Q m) :
 
 theorem OpenCorner.recover (pr : Primes p q)
     (extra : Saturated A B (twisted (shearPhase e)) (D \ P m) (Q m)) :
-    (∃ n, P n=D \ P m ∧ Q n=Q m) ∧ ∃ r s, Changes.Switch M A B e D (Q m) r s ∧
+    (∃ n, sameGroup t.dep j k D n ∧ P n=D \ P m ∧ Q n=Q m) ∧ ∃ r s, Changes.Switch M A B e D (Q m) r s ∧
       Changes.half D r false=P m ∧ Changes.half D r true=D \ P m := by
   have ann := fun a ha b hb y hy w hw => t.divisor a0.group (x:=a) (z:=b) (y:=y) (w:=w)
     ha hb hy hw
@@ -89,15 +89,12 @@ theorem OpenCorner.recover (pr : Primes p q)
     have h := a0.half
     rw [card_sdiff_of_subset inc];omega
   refine ⟨?_,reverse_split t.sp t.eq t.odd inc (t.partition.sat m) extra ann⟩
-  apply two_neighbours (t.eq.trans (congrArg (4*·) t.size)) pr t.sp t.partition t.dep m
-    _ _ inc extra odd
+  apply t.neighbour_mate pr a0.group extra odd
   · exact fun y hy => (a0.neighbours y hy).1
   · exact fun y hy => (a0.neighbours y hy).2
-  · rw [a0.group.1,a0.group.2.1];exact t.level
-  · rw [a0.group.1,a0.group.2.1];exact t.whole
 
 theorem OpenCorner.mixed (pr : Primes p q) (mix : mixedColours t m) :
-    (∃ n, P n=D \ P m ∧ Q n=Q m) ∧ ∃ r s, Changes.Switch M A B e D (Q m) r s ∧
+    (∃ n, sameGroup t.dep j k D n ∧ P n=D \ P m ∧ Q n=Q m) ∧ ∃ r s, Changes.Switch M A B e D (Q m) r s ∧
       Changes.half D r false=P m ∧ Changes.half D r true=D \ P m := by
   apply a0.recover pr
   exact (two_direction_recovery t.eq t.odd t.sp (t.partition.sat m) t.sub

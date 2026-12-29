@@ -1,3 +1,4 @@
+import OrderFour.MateDepth
 import OrderFour.CornerNeighbours
 set_option autoImplicit false
 noncomputable section
@@ -86,7 +87,7 @@ include v red full diag scale in
 theorem Witness.restore (p0 : Primes p q) (gm : sameGroup t.dep j k D m)
     (pc : P m=patch t.eq D c) (size : D.card=2*(P m).card) {u : Fin p} {s : Fin q}
     (pos : t.key m=location t i u s) :
-    (∃ m', P m'=D \ P m ∧ Q m'=Q m) ∧
+    (∃ m', sameGroup t.dep j k D m' ∧ P m'=D \ P m ∧ Q m'=Q m) ∧
       ∃ a b, Switch M A B e D (Q m) a b ∧ half D a false=P m ∧ half D a true=D \ P m := by
   have extra := v.complement full gm pc size
   have odd : (D \ P m).card%2=1 := by
@@ -96,11 +97,8 @@ theorem Witness.restore (p0 : Primes p q) (gm : sameGroup t.dep j k D m)
     rw [card_sdiff_of_subset gm.2.2];omega
   refine ⟨?_,reverse_split t.sp t.eq t.odd gm.2.2 (t.partition.sat m) extra
     (fun _ hx _ hz _ hy _ hw => t.divisor gm hx hz hy hw)⟩
-  have eq := t.eq.trans (congrArg (4*·) t.size)
-  apply two_neighbours eq p0 t.sp t.partition t.dep m _ _ gm.2.2 extra odd
+  apply t.neighbour_mate p0 gm extra odd
   · exact fun y hy => (v.adjacent red full diag scale gm pos y hy).1
   · exact fun y hy => (v.adjacent red full diag scale gm pos y hy).2
-  · rw [gm.1,gm.2.1];exact t.level
-  · rw [gm.1,gm.2.1];exact t.whole
 
 end OrderFour.Advance

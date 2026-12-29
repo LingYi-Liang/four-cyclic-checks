@@ -51,12 +51,12 @@ theorem prepare_colour {L : ZMod (index p q j k)} (t : Interior M A B D e P Q f 
     (left : ∀ x ∈ D, ∀ y ∈ D, prefixOf (digitsOf π' x) j'.rev.val =
       prefixOf (digitsOf π' y) j'.rev.val)
     (other : ∀ x ∈ D, ∀ y ∈ D, Same q' (b'-m) x y)
-    (choice : ∀ a : Fin p', ∃ U, Available M A B D e P Q U ∧
+    (choice : ∀ a : Fin p', ∃ U, Available M A B D e P Q (sameGroup t.dep j k D) U ∧
        Saturated A B (twisted (shearPhase e)) D U ∧
        (∀ y ∈ U, colour t.eq y=colour t.eq (f i) ∧ (y.val:ZMod (index p q j k))=
          L+a.val • (↑(index p q j k/p'):ZMod (index p q j k))) ∧
        (a=0 → U=Q i)) :
-    PreparedLine M q' b' A B D e P Q i π' j' := by
+    PreparedLine M q' b' A B D e P Q (sameGroup t.dep j k D) i π' j' := by
   have : NeZero (index p q j k) := ⟨mul_ne_zero
     (pow_ne_zero _ t.hp.ne_zero) (pow_ne_zero _ t.hq.ne_zero)⟩
   choose U avail sat mem first using choice
@@ -76,7 +76,7 @@ theorem prepare_colour {L : ZMod (index p q j k)} (t : Interior M A B D e P Q f 
 
 include blocks pr
 theorem DoublePattern.prepare :
-    PreparedLine M q b A B D e P Q i π j ∨ PreparedLine M p a A B D e P Q i ρ k := by
+    PreparedLine M q b A B D e P Q (sameGroup t.dep j k D) i π j ∨ PreparedLine M p a A B D e P Q (sameGroup t.dep j k D) i ρ k := by
   rcases blocks.ray pr with l|r
   · left
     refine prepare_colour (m:=k.val+1) (L:=t.key i) t i t.hp t.cop π j rfl ?_ ?_ ?_

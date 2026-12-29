@@ -42,7 +42,7 @@ theorem EmptyComparison.mate
     (perp : Perpendicular t l L β) (along : Along t H L α)
     (d : Fork t x z x' z') (a : Identified t m l n L x z)
     (b : Identified t o n l H x' z') :
-    ∃ k, P k=D \ P m ∧ Q k=Q m := by
+    ∃ b, sameGroup t.dep j k D b ∧ P b=D \ P m ∧ Q b=Q m := by
   obtain ⟨hx,hz,ne⟩ := d.shares a.1 b.1
   obtain ⟨hx',hz',ne'⟩ := d.invert.shares b.1 a.1
   have bal := along _ _ _ _ _ _ b.1 a.1 ne' hx'
@@ -63,7 +63,7 @@ theorem EmptyComparison.mate
   have j0 := test u (mem_sdiff.mp un).1 v (mem_sdiff.mp vn).1 d1 d2
   have cmp := a.1.exterior a.2.2 a.2.1 un vn dif
   rcases c.obtain_wave ⟨j0,dif,cmp⟩ with ⟨k,t0⟩|⟨k,t0⟩
-  · exact ⟨k,a.1.mate g.reduced t0.1 (mem_sdiff.mp un).2⟩
+  · exact ⟨k,t0.1.group,a.1.mate g.reduced t0.1 (mem_sdiff.mp un).2⟩
   have id := t.separate g.reduced t0.1.group b.1.group (t0.1.pos.trans b.1.pos.symm) t0.1.hx uo
   exact (vu (id ▸ t0.1.hz)).elim
 
@@ -71,14 +71,14 @@ theorem EmptyComparison.restore
     (hp : 2<p') (hq : 2<q')
     (test : ∀ u ∈ D, ∀ v ∈ D, α u≠α v → β u≠β v → Joint t u v)
     (perp : Perpendicular t l L β) (along : Along t H L α) (d : Twin t l n) :
-    ∃ T, Available M A B D e P Q T ∧ Saturated A B (twisted (shearPhase e)) D T ∧
+    ∃ T, Available M A B D e P Q (sameGroup t.dep j k D) T ∧ Saturated A B (twisted (shearPhase e)) D T ∧
       ∀ y ∈ T, colour t.eq y=colour t.eq (f l) ∧ (y.val:ZMod (index p q j k))=L := by
   obtain ⟨m,o,x,z,x',z',h,fst,snd⟩ := c.opposite_halves d
-  obtain ⟨m',pm,qm⟩ := c.mate hp hq test perp along h fst snd
+  obtain ⟨m',gm',pm,qm⟩ := c.mate hp hq test perp along h fst snd
   obtain ⟨r,s,gate,u,v⟩ := fst.1.split
   obtain ⟨y,hy,ky⟩ := mem_image.mp fst.2.1
   have mem : y ∈ half (Q m) s (s y) := mem_filter.mpr ⟨hy,rfl⟩
-  refine ⟨_,Or.inr ⟨m,m',qm,r,s,gate,u,v.trans pm.symm,s y,rfl⟩,gate.cols (s y),?_⟩
+  refine ⟨_,Or.inr ⟨m,m',fst.1.group,gm',qm,r,s,gate,u,v.trans pm.symm,s y,rfl⟩,gate.cols (s y),?_⟩
   intro w hw
   exact ⟨(many t.eq (gate.cols _).rank g.many hw mem).trans ky,
     (t.address fst.1.group (mem_filter.mp hw).1).trans fst.1.pos⟩

@@ -2,7 +2,7 @@
 
 Supplementary Lean 4 proofs for Jiahui Liang, *Common tiling complements for spectra of size 2 modulo 4 in cyclic groups of order $4p^a q^b$* ([Zenodo preprint](https://doi.org/10.5281/zenodo.25732070), 2026).
 
-The paper considers distinct odd primes $p,q$, positive exponents $a,b$, and a fixed spectrum $Y$ with $|Y| \equiv 2 \pmod 4$. It constructs one tiling complement for **every** spectral partner of $Y$. **Lean verifies all conclusions for $m<2q$ or $mp\ge N$.** The proof for arbitrary $m$ in the stated congruence class still has an explicit construction hypothesis. The original supplementary files cited in the paper remain available at [v1.0.0](https://github.com/LingYi-Liang/four-cyclic-checks/tree/v1.0.0).
+The paper considers distinct odd primes $p,q$, positive exponents $a,b$, and a fixed spectrum $Y$ with $|Y| \equiv 2 \pmod 4$. It constructs one tiling complement for **every** spectral partner of $Y$. **Lean proves $m=2p^u q^v$ and $m\mid N$ at every allowed size.** It also proves the existence of the unlabelled partition process for both signs. **Lean verifies all conclusions for $m<2q$ or $mp\ge N$.** The proof for arbitrary $m$ in the stated congruence class still has an explicit construction hypothesis. The original supplementary files cited in the paper remain available at [v1.0.0](https://github.com/LingYi-Liang/four-cyclic-checks/tree/v1.0.0).
 
 [Proof map by section and lemma](COVERAGE.md) · [Explicit target types](Statements.lean) · [Reproducible checks](#reproduce-the-checks)
 
@@ -140,11 +140,21 @@ In [ThreeFork](OrderFour/ThreeFork.lean), a single separated pair of different c
 
 [ResidueDigits](OrderFour/ResidueDigits.lean), [ResidueFace](OrderFour/ResidueFace.lean), [SlotOrder](OrderFour/SlotOrder.lean) and [BoxTotals](OrderFour/BoxTotals.lean) implement the CRT cells. [CollapsedFace](OrderFour/CollapsedFace.lean) and [PhysicalAnchor](OrderFour/PhysicalAnchor.lean) include the drop in ternary order at the matching anchor. [QPrefixes](OrderFour/QPrefixes.lean) builds the forward tree. [HigherParity](OrderFour/HigherParity.lean), [ReturnMass](OrderFour/ReturnMass.lean) and [ReturnParity](OrderFour/ReturnParity.lean) construct the return tree when both column parities occur. [DenseOrigin](OrderFour/DenseOrigin.lean), [EmptyFirst](OrderFour/EmptyFirst.lean) and [OriginColumns](OrderFour/OriginColumns.lean) compute the starting packets. [TernaryObstruction](OrderFour/TernaryObstruction.lean) applies both inductions.
 
-[InteriorProgress](OrderFour/InteriorProgress.lean) rules out the exceptional run directly. Its local progress theorem takes a reached partition and a group at minimum depth. It returns a candidate for an operation, possibly involving prior restorations. Passing from this local result to a full process requires checking the depths of the pieces used in every operation, updating the partition, and proving termination.
+[InteriorProgress](OrderFour/InteriorProgress.lean) rules out the exceptional run directly. Its local progress theorem takes a reached partition and a group at minimum depth. It returns a candidate for an operation, possibly involving prior restorations. The global argument is given below.
 
 ### At full odd depth
 
 [Terminal](OrderFour/Terminal.lean) uses the binary cyclotomic bound to prove that a complete odd label supports at most two rows. [FinalPair](OrderFour/FinalPair.lean) finds the unique mate of every two-row rectangle in an actual saturated partition. [FinishSwitch](OrderFour/FinishSwitch.lean) proves that these pairs admit a binary change and [Close](OrderFour/Close.lean) applies the changes on disjoint supports. [LastGrid](OrderFour/LastGrid.lean) converts arrival at full odd depth into a completed program and recovers the common counts on both axes. The argument is valid at arbitrary allowed cardinalities.
+
+### Existence of a partition process and the unrestricted size formula
+
+[PartitionProcess](OrderFour/PartitionProcess.lean) constructs a finite sequence from single columns to single rows on the original spectral pair. The ordering of the two odd primes is used only in the case analysis. [Actions](OrderFour/Actions.lean) gives the six legal steps. Each step changes an actual subfamily of the stage. [Sections](OrderFour/Sections.lean) proves that the replacement preserves the partition. [ActionSymmetry](OrderFour/ActionSymmetry.lean) and [ReverseJourney](OrderFour/ReverseJourney.lean) reverse the same changes. [StageColours](OrderFour/StageColours.lean) propagates the evenness condition on supports with more than two colours.
+
+The proof takes a reachable stage minimizing the sum of the two unread depths over all states, breaking ties by minimizing the number of even row supports. [LeastStage](OrderFour/LeastStage.lean) excludes skips, complete lines, and preliminary splits at such a stage. A restoration preserves the first minimum, so after any number of restorations a complete line is still impossible. [MateDepth](OrderFour/MateDepth.lean) and [FourthCorner](OrderFour/FourthCorner.lean) check the depths of both halves. [ForcedPrefix](OrderFour/ForcedPrefix.lean) proves the complementary prefix constraints using primary orders. [PrepareStages](OrderFour/PrepareStages.lean) and [RealizeStrip](OrderFour/RealizeStrip.lean) show that all the indicated preparatory restorations can actually be made. Preparing one digit does not destroy the choices for another digit.
+
+[BoundaryStage](OrderFour/BoundaryStage.lean), [UseCandidate](OrderFour/UseCandidate.lean) and [ReachDepth](OrderFour/ReachDepth.lean) show that any unread digit contradicts minimality. [FinalDepth](OrderFour/FinalDepth.lean) excludes a two-row state at a minimum by producing one more binary split. Thus the last partition is exactly the transpose of the initial partition for the other orientation.
+
+The column size of a state at depths $r,s$ is $p^i q^j$ or twice this number, with $i\le r$ and $j\le s$. [ColumnSizes](OrderFour/ColumnSizes.lean) and [SizeInduction](OrderFour/SizeInduction.lean) prove this invariant. The last state gives the unrestricted size formula and divisibility in [GeneralSize](OrderFour/GeneralSize.lean). The result uses no labelled history, full-process assumption or bound on $m$.
 
 ### Current boundary of the formal proof
 
@@ -156,7 +166,7 @@ The general endpoint `Paper.conditional` still takes the **unproved hypothesis**
 
 The outstanding task is to construct a `History.Diagram` for each sign from an arbitrary spectral pair in the remaining range. The relevant inputs are the following.
 
-1. Reach the last odd depth via legal rectangle operations in both orientations. The one-axis and two-axis local choices, including the ternary obstruction, have been proved. Their global execution and termination are pending.
+1. Decorate the unlabelled sequence with selected physical digits and counts. Verify the two resulting annotated programs.
 2. Supply the actual cuts, their two fragments, their positions in the initial reading trees, and the matching of the physical labels between the two orientations.
 3. Record the intervening changes in the supports of a cell along its route. This includes the restriction and enlargement laws for the odd steps, their odd multipliers and the incidence list of changes.
 
@@ -179,7 +189,7 @@ lake env lean -DwarningAsError=true Statements.lean
 
 Alternatively, after preparing the dependencies, run `python verify.py` with Python 3. For an additional kernel replay use `python verify.py --replay`. The verifier displays the restricted and conditional types, checks every entry of the axiom report and reports the scope separately. [COVERAGE.md](COVERAGE.md) explains the negative control for the unrestricted theorem.
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 1507 public theorem declarations across 343 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 1661 public theorem declarations across 372 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 

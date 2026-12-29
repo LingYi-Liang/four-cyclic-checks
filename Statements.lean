@@ -12,6 +12,15 @@ def Full : Prop :=
 
 variable {p q a b : ℕ} [NeZero p] [NeZero q] (h : Primes p q) (ha : 0<a) (hb : 0<b)
 
+include h in
+example (X Y : Finset (Cyclic p q a b)) (two : Y.card%4=2) (sp : Spectral X Y) :
+    Y.card ∣ 4*p^a*q^b ∧ ∃ u ≤ a, ∃ v ≤ b, Y.card=2*p^u*q^v :=
+  ⟨Process.general_divisibility h sp two,Process.general_size h sp two⟩
+
+example (X Y : Finset (Cyclic p q a b)) (two : Y.card%4=2) (sp : Spectral X Y) (e : Bool) :
+    Process.ProcessExists h X Y e ∧ Process.ProcessExists h Y X e :=
+  Process.both_directions h sp two e
+
 include ha hb
 
 example (Y : Finset (Cyclic p q a b)) (two : Y.card%4=2)
@@ -36,6 +45,8 @@ example (extra : Remaining h a b) : FiniteClaim h a b ∧ PeriodicClaim h a b :=
 
 end OrderFour.Contract
 
+#check OrderFour.Process.general_size
+#check OrderFour.Process.partition_process
 #check OrderFour.Paper.outer
 #check OrderFour.Paper.conditional
 #print OrderFour.Paper.Remaining

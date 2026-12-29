@@ -38,10 +38,10 @@ variable {g} (aux : Extra g s n x y)
 after restoring pairs in the current partition. The column supports
 for different letters are disjoint and the origin uses the specified
 column support. The original wave may be one half of a restoration. -/
-def RestoredLine (_t : Interior M A B D e P Q f π ρ j k) (i : ι) :=
+def RestoredLine (t : Interior M A B D e P Q f π ρ j k) (i : ι) :=
   ∃ W, Nonempty (Band A B D D W M q b e π j) ∧
     (∃ l, (part π W j l) ⊆ Q i) ∧
-    ∀ l, Available M A B D e P Q (part π W j l)
+    ∀ l, Available M A B D e P Q (sameGroup t.dep j k D) (part π W j l)
 
 include g red pr in
 theorem OppositeBlocks.prepared : RestoredLine t i := by
@@ -72,7 +72,7 @@ theorem OppositeBlocks.prepared : RestoredLine t i := by
   · exact (subset_of_eq (match' 0).symm).trans ((ok 0).start rfl)
   intro l
   obtain ⟨m,rfl⟩ := τ.surjective l
-  change Available M A B D e P Q (part π (univ.biUnion fun k => U (id k)) j (τ m))
+  change Available M A B D e P Q (sameGroup t.dep j k D) (part π (univ.biUnion fun k => U (id k)) j (τ m))
   rw [← match']
   exact (ok m).member
 

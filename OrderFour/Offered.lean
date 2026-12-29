@@ -27,14 +27,14 @@ variable {t} {r s : ZMod N → Bool}
 /-- Either the entire wave is already available or a single binary
 restoration on two specified members produces it and its mate. -/
 def Available (M : ℕ) (A B D : Finset (ZMod N)) (e : Bool)
-    (P Q : ι → Finset (ZMod N)) (U : Finset (ZMod N)) :=
-  (∃ m, P m=D ∧ Q m=U) ∨
-    ∃ m n, Q n=Q m ∧ ∃ r s, Switch M A B e D (Q m) r s ∧
+    (P Q : ι → Finset (ZMod N)) (good : ι → Prop) (U : Finset (ZMod N)) :=
+  (∃ m, good m ∧ P m=D ∧ Q m=U) ∨
+    ∃ m n, good m ∧ good n ∧ Q n=Q m ∧ ∃ r s, Switch M A B e D (Q m) r s ∧
       half D r false=P m ∧ half D r true=P n ∧ ∃ l, U=half (Q m) s l
 
 def Offered (t : Interior M A B D e P Q f π ρ j k) (i : ι) (x z : ZMod N)
     (L : ZMod (index p q j k)) (U : Finset (ZMod N)) :=
-  Available M A B D e P Q U ∧ Saturated A B (twisted (shearPhase e)) D U ∧
+  Available M A B D e P Q (sameGroup t.dep j k D) U ∧ Saturated A B (twisted (shearPhase e)) D U ∧
     U ⊆ matchedSet t i x z ∧ ∀ y ∈ U, (y.val:ZMod (index p q j k))=L
 
 variable [Fintype ι] (v : Witness t i x z) (red : t.Reduced) (full : P i=D)
@@ -51,7 +51,7 @@ theorem Witness.direct {u : Fin p} {s : Fin q}
   have sat := t.partition.sat m
   rw [pm,full] at sat
   have sub := (v.copy red m gm (by rw [pm]) (by rw [eq];exact agree.trans base)).2
-  refine ⟨Q m,⟨Or.inl ⟨m,pm.trans full,rfl⟩,sat,sub,fun _ hy =>
+  refine ⟨Q m,⟨Or.inl ⟨m,gm,pm.trans full,rfl⟩,sat,sub,fun _ hy =>
     (t.address gm hy).trans eq⟩,?_⟩
   rintro rfl rfl
   have key : t.key m=t.key i := by simpa [location] using eq
@@ -71,9 +71,9 @@ theorem Witness.offer (u : Fin p) (s : Fin q)
   case neg =>
     apply v.direct red full
     rw [k,h,show g.plus u s=g.plus 0 0 by omega,show g.minus u s=g.minus 0 0 by omega]
-  obtain ⟨m,n,gm,eq,_,_,qt,r,t0,gate,l,f⟩ := g.restore u s mix.1 mix.2
+  obtain ⟨m,n,gm,eq,_,gn,_,qt,r,t0,gate,l,f⟩ := g.restore u s mix.1 mix.2
   obtain ⟨b0,sub⟩ := v.pick gate full
-  refine ⟨half (Q m) t0 b0,⟨Or.inr ⟨m,n,qt,r,t0,gate,l,f,b0,rfl⟩,
+  refine ⟨half (Q m) t0 b0,⟨Or.inr ⟨m,n,gm,gn,qt,r,t0,gate,l,f,b0,rfl⟩,
     gate.cols b0,sub,fun _ hy => (t.address gm (mem_filter.mp hy).1).trans eq⟩,?_⟩
   rintro rfl rfl
   exact (o (mix.1.trans mix.2.symm)).elim

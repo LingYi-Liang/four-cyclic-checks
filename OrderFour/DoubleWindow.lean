@@ -54,7 +54,7 @@ variable {a0} (W₀ : Window a0 l n)
 theorem OpenCorner.window (a0 : OpenCorner g m u v s w') (pr : Primes p q)
     (hl : StateAt t i l v s) (hn : StateAt t i n u w') :
     Nonempty (Window a0 l n) := by
-  obtain ⟨⟨m',pm,qm⟩,r,b,h,fst,snd⟩ := a0.restorable pr
+  obtain ⟨⟨m',_,pm,qm⟩,r,b,h,fst,snd⟩ := a0.restorable pr
   exact ⟨⟨hl,hn,r,b,h,fst,m',snd.trans pm.symm,qm⟩⟩
 
 omit [Fintype ι] [NeZero p] [NeZero q] in

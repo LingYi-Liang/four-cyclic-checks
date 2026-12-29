@@ -23,7 +23,7 @@ variable (c : EmptyComparison g l n L H)
 
 def Supply (t : Interior M A B D e P Q f π ρ j k) (l : ι)
     (L : ZMod (index p q j k)) (u : Prop) :=
-  ∃ T, Available M A B D e P Q T ∧ Saturated A B (twisted (shearPhase e)) D T ∧
+  ∃ T, Available M A B D e P Q (sameGroup t.dep j k D) T ∧ Saturated A B (twisted (shearPhase e)) D T ∧
     (∀ y ∈ T, colour t.eq y=colour t.eq (f l) ∧ (y.val:ZMod (index p q j k))=L) ∧
     (u → T=Q l)
 
@@ -72,7 +72,7 @@ theorem ManyColours.supply
     (eq _ _ fork.left)) (g.stable_tone gl pl gn pn gm pm go po fork.right b (eq _ _ fork.right))
   have sat := t.partition.sat m
   rw [pm] at sat
-  exact ⟨_,Or.inl ⟨m,pm,rfl⟩,sat,fun y hy =>
+  exact ⟨_,Or.inl ⟨m,gm,pm,rfl⟩,sat,fun y hy =>
     ⟨(g.same_column pm y hy).trans same,(t.address gm hy).trans ml⟩,
     fun h => congrArg Q (g.reduced m gm pm l gl pl (ml.trans (initial h).symm))⟩
 
