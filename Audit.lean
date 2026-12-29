@@ -315,6 +315,10 @@ import OrderFour
 #print axioms OrderFour.History.Line.match
 #print axioms OrderFour.History.Line.run
 
+-- FirstChange
+#print axioms OrderFour.History.Stops.together
+#print axioms OrderFour.History.Stops.split
+
 -- FirstCuts
 #print axioms OrderFour.Selections.Primes_bounds
 #print axioms OrderFour.Selections.from_openings
@@ -759,6 +763,14 @@ import OrderFour
 #print axioms OrderFour.Rect.bound
 #print axioms OrderFour.Rect.Saturated.outside
 #print axioms OrderFour.Rect.Saturated.disjoint
+
+-- Schedule
+#print axioms OrderFour.History.transpose_live
+#print axioms OrderFour.History.Stops.last
+#print axioms OrderFour.History.Schedulable.exhaust
+#print axioms OrderFour.History.Schedulable.pair
+#print axioms OrderFour.History.Schedulable.common
+#print axioms OrderFour.History.Schedulable.periodic
 
 -- Sector
 #print axioms OrderFour.Changes.Switch.actual_column

@@ -70,13 +70,15 @@ The [direct direction proof](DIRECTION.md) replaces the paper's global projectio
 
 ### Current boundary of the formal proof
 
-Start with [Certification](OrderFour/Certification.lean). The three declarations `Changes.Exhaustion.pair`, `Changes.Exhaustion.common` and `Changes.Exhaustion.periodic` have an **explicit construction hypothesis**. It asks for an operational record for each sign separately. [TwoSigns](OrderFour/TwoSigns.lean) and [DirectMask](OrderFour/DirectMask.lean) compare the two records. The divisibility, reflected masks, tiling and analytic results then follow. This is not an unconditional verification of the whole preprint.
+[FirstChange](OrderFour/FirstChange.lean) derives a single system of filters from the first binary changes, the odd paths leading to them and the unfiltered operations. [Schedule](OrderFour/Schedule.lean) proves the last-gate prefixes by applying the cut calculation to the reverse permutations. It constructs the input of [Certification](OrderFour/Certification.lean) for each sign.
 
-The unproved general statement `Changes.Exhaustion` is to produce the following from spectral orthogonality alone for sets of size at least six in the range of the preprint.
+The current endpoints are `History.Schedulable.pair`, `History.Schedulable.common` and `History.Schedulable.periodic`. **Their construction hypothesis remains open.** It asks for the following data separately for each sign of each spectral pair with size at least six in the specified congruence class.
 
-1. A terminating rectangle process, including the exhaustive local advancement argument of Appendices B–E.
-2. Its actual ordered binary changes and their nesting and half-intersection properties, as specified in `Changes.Ledger`.
-3. Its two initial paths, per-edge counts, legal filtered runs, block membership and last-gate prefixes, as specified in `Selections.Single` and `Selections.Last`. The program lemmas above now supply counts, filtering, restoration consistency and block membership given the corresponding unfiltered schedule and its cuts.
+1. A terminating sequence of unfiltered rectangle operations. A complete proof must in particular justify exhaustive advancement, including the exceptional ternary configuration of the appendices.
+2. Its ordered binary changes, with nesting and half intersections as in `Changes.Ledger`.
+3. Its forward and backward sweeps and first-change descriptions as in `History.Stops`. At a first change these include the geometry of the two prefixes, the unfiltered fragments and their marks. The first-change paths follow skips and complete odd lines.
+
+There are no input test permutations, Gram identities, passing point counts, half-separation tests or last-gate conclusions in `History.Schedule`. The compatibility of two separate signs is also derived.
 
 The integer target and this construction are alternative routes to the same conclusions. Neither is asserted as an axiom. A successful build of the implications does not certify their antecedents.
 
@@ -92,7 +94,7 @@ lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 684 public theorem declarations across 135 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 692 public theorem declarations across 137 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 

@@ -40,6 +40,7 @@ import OrderFour.Fibre
 import OrderFour.FilterBinary
 import OrderFour.FilterKernel
 import OrderFour.FilterLine
+import OrderFour.FirstChange
 import OrderFour.FirstCuts
 import OrderFour.ForcedHalves
 import OrderFour.FromFilters
@@ -103,6 +104,7 @@ import OrderFour.Roots
 import OrderFour.SameType
 import OrderFour.Samples
 import OrderFour.Saturation
+import OrderFour.Schedule
 import OrderFour.Sector
 import OrderFour.SeparateRoots
 import OrderFour.Shears
