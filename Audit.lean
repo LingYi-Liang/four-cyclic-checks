@@ -84,6 +84,18 @@ import OrderFour
 #print axioms OrderFour.order_difference
 #print axioms OrderFour.component_hit
 
+-- Children
+#print axioms OrderFour.Selections.Exact.size
+#print axioms OrderFour.Selections.Plan.clash_later
+#print axioms OrderFour.Selections.Valid.branch
+#print axioms OrderFour.Selections.Valid.skip
+#print axioms OrderFour.Selections.Valid.move
+
+-- Choice
+#print axioms OrderFour.Selections.clash_if_skip
+#print axioms OrderFour.Selections.Valid.fixed
+#print axioms OrderFour.Selections.Valid.ready
+
 -- Circuit
 #print axioms OrderFour.Filtering.packets_sum
 #print axioms OrderFour.Filtering.Run.invariant
@@ -99,6 +111,15 @@ import OrderFour
 #print axioms OrderFour.Rect.two_colours
 #print axioms OrderFour.Rect.constant_colour
 
+-- CompletePaths
+#print axioms OrderFour.Selections.trace_length
+#print axioms OrderFour.Selections.trace_digits
+#print axioms OrderFour.Selections.trace_mem
+#print axioms OrderFour.Selections.Valid.exhausted
+#print axioms OrderFour.Selections.in_trace
+#print axioms OrderFour.Selections.reach_full
+#print axioms OrderFour.Selections.Valid.finish
+
 -- Components
 #print axioms OrderFour.cofactor_kernel
 #print axioms OrderFour.cofactor_order
@@ -108,6 +129,17 @@ import OrderFour
 #print axioms OrderFour.size_two_hit
 #print axioms OrderFour.size_two
 
+-- Condition
+#print axioms OrderFour.Selections.tail_next
+#print axioms OrderFour.Selections.tail_number
+#print axioms OrderFour.Selections.node_cons
+#print axioms OrderFour.Selections.ExactOne.branch
+#print axioms OrderFour.Selections.ExactOne.skip
+#print axioms OrderFour.Selections.fixedChild
+#print axioms OrderFour.Selections.GoodOne.next
+#print axioms OrderFour.Selections.GoodOne.step
+#print axioms OrderFour.Selections.GoodOne.deep
+
 -- Contrast
 #print axioms OrderFour.Contrast.ext_zero
 #print axioms OrderFour.Contrast.coeff_diff
@@ -115,6 +147,14 @@ import OrderFour
 #print axioms OrderFour.Contrast.galois
 #print axioms OrderFour.Contrast.compare
 #print axioms OrderFour.Contrast.table
+
+-- Cover
+#print axioms OrderFour.Selections.room
+#print axioms OrderFour.Selections.Valid.unique
+#print axioms OrderFour.Selections.Valid.exact
+#print axioms OrderFour.Selections.Exact.symm
+#print axioms OrderFour.Selections.Exact.fixRight
+#print axioms OrderFour.Selections.ExactOne.size
 
 -- CrossingExample
 #print axioms OrderFour.Example.empty_match
@@ -124,6 +164,13 @@ import OrderFour
 #print axioms OrderFour.Example.formula
 #print axioms OrderFour.Example.cut_mem
 #print axioms OrderFour.Example.two_per_atom
+
+-- Cylinder
+#print axioms OrderFour.Selections.conflict
+#print axioms OrderFour.Selections.parents_card
+#print axioms OrderFour.Selections.Plan.subkeys
+#print axioms OrderFour.Selections.event_full
+#print axioms OrderFour.Selections.event_count
 
 -- Deformation
 #print axioms OrderFour.weighted_zero
@@ -265,6 +312,17 @@ import OrderFour
 #print axioms OrderFour.Rect.same_area
 #print axioms OrderFour.Rect.Partition.neighbour
 
+-- OneAxis
+#print axioms OrderFour.Selections.Plan.selfPass
+#print axioms OrderFour.Selections.pass_set
+#print axioms OrderFour.Selections.pass_skip
+#print axioms OrderFour.Selections.Plan.common
+#print axioms OrderFour.Selections.prefix_agree
+#print axioms OrderFour.Selections.ExactOne.clash
+#print axioms OrderFour.Selections.ExactOne.if_skip
+#print axioms OrderFour.Selections.ExactOne.fixed
+#print axioms OrderFour.Selections.ExactOne.dichotomy
+
 -- Orbit
 #print axioms OrderFour.Tables.Square.symm
 #print axioms OrderFour.Tables.Square.scaled
@@ -335,12 +393,30 @@ import OrderFour
 #print axioms OrderFour.Quarter.integralQuarter
 #print axioms OrderFour.Quarter.balance
 
+-- Reach
+#print axioms OrderFour.Selections.Local.swap
+#print axioms OrderFour.Selections.Fixed.all
+#print axioms OrderFour.Selections.Reach.swap
+#print axioms OrderFour.Selections.Reach.ok
+#print axioms OrderFour.Selections.axis
+#print axioms OrderFour.Selections.readings
+
 -- Readout
 #print axioms OrderFour.Readout.eraseLow
 #print axioms OrderFour.Readout.detect
 #print axioms OrderFour.Readout.shear
 #print axioms OrderFour.Readout.oddClass
 #print axioms OrderFour.Readout.halfObstruction
+
+-- Realize
+#print axioms OrderFour.Selections.At.swap
+#print axioms OrderFour.Selections.current_fits
+#print axioms OrderFour.Selections.current_next
+#print axioms OrderFour.Selections.At.produce
+#print axioms OrderFour.Selections.At.nonempty
+#print axioms OrderFour.Selections.At.split
+#print axioms OrderFour.Selections.At.skip
+#print axioms OrderFour.Selections.At.read
 
 -- Recovery
 #print axioms OrderFour.Rect.two_direction_recovery
@@ -364,6 +440,11 @@ import OrderFour
 #print axioms OrderFour.Roots.Rules.center
 #print axioms OrderFour.Roots.Rules.choose
 
+-- Samples
+#print axioms OrderFour.Selections.Valid.swap
+#print axioms OrderFour.Selections.Valid.conditional
+#print axioms OrderFour.Selections.sum_counts
+
 -- Saturation
 #print axioms OrderFour.Rect.character_unit
 #print axioms OrderFour.Rect.actual
@@ -384,6 +465,14 @@ import OrderFour
 #print axioms OrderFour.low_sub
 #print axioms OrderFour.low_mul
 #print axioms OrderFour.separate
+
+-- SliceCompare
+#print axioms OrderFour.Selections.seq_prefix
+#print axioms OrderFour.Selections.clash_digit
+#print axioms OrderFour.Selections.AxisTests.within
+#print axioms OrderFour.Selections.AxisTests.card
+#print axioms OrderFour.Selections.AxisTests.valid
+#print axioms OrderFour.Selections.AxisTests.compare
 
 -- Spectral
 #print axioms OrderFour.Spectral.symm
@@ -427,6 +516,14 @@ import OrderFour
 #print axioms OrderFour.Uniform.Stops.highEven
 #print axioms OrderFour.Uniform.Stops.allLow
 #print axioms OrderFour.Uniform.homogeneous
+
+-- Uniqueness
+#print axioms OrderFour.Selections.packing
+#print axioms OrderFour.Selections.finite_bound
+#print axioms OrderFour.Selections.finite_count
+#print axioms OrderFour.Selections.finite_chosen
+#print axioms OrderFour.Selections.compare
+#print axioms OrderFour.Selections.unique
 
 -- WaveTable
 #print axioms OrderFour.Rect.wave_zero

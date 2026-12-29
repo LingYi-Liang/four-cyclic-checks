@@ -30,6 +30,12 @@ The current [Atoms](OrderFour/Atoms.lean) uses coordinate streams. Finite digits
 
 [FilterKernel](OrderFour/FilterKernel.lean), [Circuit](OrderFour/Circuit.lean) and [Blocks](OrderFour/Blocks.lean) give a Gram kernel invariant under local filtered switches, including restorations, and prove the resulting support is a union of two-by-two blocks. [Physical](OrderFour/Physical.lean) and [Edge](OrderFour/Edge.lean) compare actual cyclic characters in two runs ending with the same live columns and deduce the physical digit test. [Population](OrderFour/Population.lean) recovers the population size from a reached node by looking back to the root.
 
+### Realizing the two-tree comparison
+
+The comparison of two complete readings is derived from the hypotheses of Section 3. [Cylinder](OrderFour/Cylinder.lean) and [Cover](OrderFour/Cover.lean) count passing target assignments and prove exact coverage. [OneAxis](OrderFour/OneAxis.lean), [Condition](OrderFour/Condition.lean) and [Samples](OrderFour/Samples.lean) construct the conditional trees, including multiplicity and coprimality. [Choice](OrderFour/Choice.lean) and [Children](OrderFour/Children.lean) produce a next digit and pass validity to its children. [Reach](OrderFour/Reach.lean), [Realize](OrderFour/Realize.lean) and [CompletePaths](OrderFour/CompletePaths.lean) construct complete histories. [Uniqueness](OrderFour/Uniqueness.lean) proves `Selections.unique` from valid selections on the same population. [SliceCompare](OrderFour/SliceCompare.lean) applies this argument to the physical digits of the two binary slices.
+
+The inputs `Process.row` and `Process.col` use intersections of the two objects' selected positions. The two comparisons needed by `Marked` now follow inside the proof. They are no longer fields in `Process`.
+
 ### Current boundary of the formal proof
 
 [Assembly](OrderFour/Assembly.lean) packages the remaining input as `Construction`. Given this input, `Construction.finite` proves the full finite conclusion and `Construction.real` proves the stated real-line tiling. These are **conditional theorems**. The open task is to produce a `Process` from every allowed spectral pair of size at least six. It includes the following obligations.
@@ -52,7 +58,7 @@ lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 326 public theorem declarations across 59 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 399 public theorem declarations across 71 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 
