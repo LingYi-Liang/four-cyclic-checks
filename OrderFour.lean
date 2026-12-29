@@ -3,10 +3,12 @@ import OrderFour.Assembly
 import OrderFour.Atoms
 import OrderFour.AxisOnly
 import OrderFour.Balance
+import OrderFour.BinaryPanel
 import OrderFour.BlockCommute
 import OrderFour.Blocks
 import OrderFour.Bridge
 import OrderFour.Capacity
+import OrderFour.Certification
 import OrderFour.Character
 import OrderFour.Children
 import OrderFour.Choice
@@ -18,6 +20,7 @@ import OrderFour.Condition
 import OrderFour.Continue
 import OrderFour.Contrast
 import OrderFour.Cover
+import OrderFour.CoverFromChanges
 import OrderFour.CrossingExample
 import OrderFour.Cylinder
 import OrderFour.Deformation
@@ -45,6 +48,7 @@ import OrderFour.Hybrid
 import OrderFour.Intersection
 import OrderFour.Join
 import OrderFour.LastGate
+import OrderFour.Ledger
 import OrderFour.Lift
 import OrderFour.LocalProjection
 import OrderFour.LocalTables
@@ -55,6 +59,7 @@ import OrderFour.Mixed
 import OrderFour.Mutual
 import OrderFour.NativeMatrix
 import OrderFour.Neighbours
+import OrderFour.Nested
 import OrderFour.NoSplit
 import OrderFour.Obstruction
 import OrderFour.OddRing
@@ -67,6 +72,7 @@ import OrderFour.Partitions
 import OrderFour.Periodic
 import OrderFour.Permutations
 import OrderFour.Physical
+import OrderFour.Polarity
 import OrderFour.Pool
 import OrderFour.Population
 import OrderFour.PrefixPhase
@@ -85,6 +91,7 @@ import OrderFour.Roots
 import OrderFour.SameType
 import OrderFour.Samples
 import OrderFour.Saturation
+import OrderFour.Sector
 import OrderFour.SeparateRoots
 import OrderFour.Shears
 import OrderFour.Sheets
@@ -95,11 +102,14 @@ import OrderFour.Spectral
 import OrderFour.Stops
 import OrderFour.StopsFromPaths
 import OrderFour.StreamCounts
+import OrderFour.Successive
+import OrderFour.Switch
 import OrderFour.Synchronized
 import OrderFour.Targets
 import OrderFour.Tiling
 import OrderFour.Transport
 import OrderFour.Trials
+import OrderFour.Twice
 import OrderFour.TwoSigns
 import OrderFour.Uniform
 import OrderFour.Uniqueness

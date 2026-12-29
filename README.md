@@ -54,13 +54,21 @@ Start at [FromFilters](OrderFour/FromFilters.lean). The implications `Selections
 
 The [direct direction proof](DIRECTION.md) replaces the paper's global projection construction. [DirectMask](OrderFour/DirectMask.lean) derives the common type from signed covers of individual binary panels in the two orientations. It uses actual matrix entries and a nonzero quotient ring constructed in [OddRing](OrderFour/OddRing.lean). The alternative route in [Direction](OrderFour/Direction.lean) uses the unreduced projection relations explicitly.
 
+### From binary changes to signed covers
+
+[Switch](OrderFour/Switch.lean), [Polarity](OrderFour/Polarity.lean) and [BinaryPanel](OrderFour/BinaryPanel.lean) use the four actual saturated rectangles and the odd-prefix annihilator. At least one shore splits according to its low bit. This gives the halves needed by the local calculation. [Sector](OrderFour/Sector.lean) and [Twice](OrderFour/Twice.lean) derive both doubling identities on the original character labels. [Nested](OrderFour/Nested.lean) derives divisibility by four for a high change followed by a low one. Equal rectangles exclude both types at the same change.
+
+[Successive](OrderFour/Successive.lean) excludes a change in the other direction when the smaller support meets both earlier halves on the relevant shore. [Ledger](OrderFour/Ledger.lean) propagates the type along a path and sums the alternating signs. [CoverFromChanges](OrderFour/CoverFromChanges.lean) obtains both signed covers from these geometric data.
+
 ### Current boundary of the formal proof
 
-The general implication is still **conditional**. The target `Selections.OneSignConstruction` in [TwoSigns](OrderFour/TwoSigns.lean) asks for a system of operations on one deformed matrix at a time for any spectral pair in the paper's range and of size at least six. The verified implication `OneSignConstruction.filters` produces the input to the proof above. In particular, agreement of the two systems is no longer an input.
+Start with [Certification](OrderFour/Certification.lean). The three declarations `Changes.Exhaustion.pair`, `Changes.Exhaustion.common` and `Changes.Exhaustion.periodic` have an **explicit construction hypothesis**. It asks for an operational record for each sign separately. [TwoSigns](OrderFour/TwoSigns.lean) and [DirectMask](OrderFour/DirectMask.lean) compare the two records. The divisibility, reflected masks, tiling and analytic results then follow. This is not an unconditional verification of the whole preprint.
 
-1. Construct the sign-matrix processes. The table identities, area and neighbour arguments and several recovery rules are proved. The exhaustive existence proof in Appendices B–E remains open in Lean.
-2. Derive the filtered runs in each orientation, the count labels, the initial paths and the last-gate geometry from those processes. This requires history consistency through restorations.
-3. Prove that the actual binary operations give the signed panel covers, with the required direction along each route.
+The unproved general statement `Changes.Exhaustion` is to produce the following from spectral orthogonality alone for sets of size at least six in the range of the preprint.
+
+1. A terminating rectangle process, including the exhaustive local advancement argument of Appendices B–E.
+2. Its actual ordered binary changes and their nesting and half-intersection properties, as specified in `Changes.Ledger`.
+3. Its two initial paths, per-edge counts, legal filtered runs, block membership and last-gate prefixes, as specified in `Selections.Single` and `Selections.Last`. This includes recovering consistent histories through restorations.
 
 The integer target and this construction are alternative routes to the same conclusions. Neither is asserted as an axiom. A successful build of the implications does not certify their antecedents.
 
@@ -76,7 +84,7 @@ lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 566 public theorem declarations across 109 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
+The cache download is optional if you build Mathlib locally. [Audit.lean](Audit.lean) lists the transitive axiom dependencies of all 605 public theorem declarations across 119 modules. The only axioms expected anywhere in that output are `propext`, `Classical.choice` and `Quot.sound`. Some results use fewer or none.
 
 ## Guide to the original local proofs
 

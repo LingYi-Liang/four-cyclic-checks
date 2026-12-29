@@ -47,6 +47,14 @@ import OrderFour
 #print axioms OrderFour.Balance.Complete.equalChildren
 #print axioms OrderFour.Balance.Complete.zero
 
+-- BinaryPanel
+#print axioms OrderFour.Changes.binary_fibre
+#print axioms OrderFour.Changes.Switch.split_eq
+#print axioms OrderFour.Changes.Switch.classify
+#print axioms OrderFour.Changes.same_high
+#print axioms OrderFour.Changes.Switch.half_rule
+#print axioms OrderFour.Changes.Switch.panel
+
 -- BlockCommute
 #print axioms OrderFour.Direct.commute_transfer
 #print axioms OrderFour.Direct.remove_low
@@ -79,6 +87,12 @@ import OrderFour
 #print axioms OrderFour.Hits.exact
 #print axioms OrderFour.Hits.bijective
 #print axioms OrderFour.Hits.tiles
+
+-- Certification
+#print axioms OrderFour.Changes.Exhaustion.systems
+#print axioms OrderFour.Changes.Exhaustion.pair
+#print axioms OrderFour.Changes.Exhaustion.common
+#print axioms OrderFour.Changes.Exhaustion.periodic
 
 -- Character
 #print axioms OrderFour.primitiveChar
@@ -168,6 +182,9 @@ import OrderFour
 #print axioms OrderFour.Selections.Exact.symm
 #print axioms OrderFour.Selections.Exact.fixRight
 #print axioms OrderFour.Selections.ExactOne.size
+
+-- CoverFromChanges
+#print axioms OrderFour.Changes.Ledger.agree
 
 -- CrossingExample
 #print axioms OrderFour.Example.empty_match
@@ -362,6 +379,12 @@ import OrderFour
 #print axioms OrderFour.Selections.Oriented.combine
 #print axioms OrderFour.Selections.Twin.filters
 
+-- Ledger
+#print axioms OrderFour.Changes.Alternates.sum
+#print axioms OrderFour.Changes.along
+#print axioms OrderFour.Changes.Next.same
+#print axioms OrderFour.Changes.Ledger.account
+
 -- Lift
 #print axioms OrderFour.Line.integers
 #print axioms OrderFour.Line.lift_at
@@ -434,6 +457,12 @@ import OrderFour
 #print axioms OrderFour.Rect.Partition.odd_overlap
 #print axioms OrderFour.Rect.same_area
 #print axioms OrderFour.Rect.Partition.neighbour
+
+-- Nested
+#print axioms OrderFour.Changes.sum_full
+#print axioms OrderFour.Changes.integral_term
+#print axioms OrderFour.Changes.nested
+#print axioms OrderFour.Changes.Switch.unique
 
 -- NoSplit
 #print axioms OrderFour.Selections.Mutual.label_constant
@@ -521,6 +550,13 @@ import OrderFour
 #print axioms OrderFour.Filtering.physical
 #print axioms OrderFour.Filtering.cross_product
 #print axioms OrderFour.Filtering.retained
+
+-- Polarity
+#print axioms OrderFour.Changes.halves_union
+#print axioms OrderFour.Changes.halves_disjoint
+#print axioms OrderFour.Changes.Switch.distinct
+#print axioms OrderFour.Changes.bits_equal
+#print axioms OrderFour.Changes.Switch.directions
 
 -- Pool
 
@@ -646,6 +682,13 @@ import OrderFour
 #print axioms OrderFour.Rect.Saturated.outside
 #print axioms OrderFour.Rect.Saturated.disjoint
 
+-- Sector
+#print axioms OrderFour.Changes.Switch.actual_column
+#print axioms OrderFour.Changes.Switch.restricted
+#print axioms OrderFour.Changes.block_swap
+#print axioms OrderFour.Changes.block_shift
+#print axioms OrderFour.Changes.block_unit
+
 -- SeparateRoots
 #print axioms OrderFour.Selections.Free.exhausted
 #print axioms OrderFour.Selections.free_from_distinct
@@ -707,6 +750,16 @@ import OrderFour
 #print axioms OrderFour.Atoms.singletonReadings
 #print axioms OrderFour.Atoms.inhabited_model
 
+-- Successive
+#print axioms OrderFour.Changes.low_high
+#print axioms OrderFour.Changes.same_direction
+
+-- Switch
+#print axioms OrderFour.Changes.Switch.reverse
+#print axioms OrderFour.Changes.Switch.equal_card
+#print axioms OrderFour.Changes.Switch.odd
+#print axioms OrderFour.Changes.Switch.same_colour
+
 -- Synchronized
 #print axioms OrderFour.same_history
 #print axioms OrderFour.Compared.same
@@ -737,6 +790,12 @@ import OrderFour
 #print axioms OrderFour.Selections.Trials.outputs
 #print axioms OrderFour.Selections.binary_labels
 #print axioms OrderFour.Selections.Trials.different
+
+-- Twice
+#print axioms OrderFour.Changes.opposite_bit
+#print axioms OrderFour.Changes.Switch.four_corner
+#print axioms OrderFour.Changes.Switch.column_sum
+#print axioms OrderFour.Changes.Switch.double
 
 -- TwoSigns
 #print axioms OrderFour.Selections.Oriented.population
